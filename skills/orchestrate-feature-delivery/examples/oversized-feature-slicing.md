@@ -44,7 +44,7 @@ Replace the single F6 row; the slices are cells, so no new columns.
 ## 4. Run the split
 
 1. The orchestrator delineates the seam and confirms the four IDs and waves with the user in one pass.
-2. The **planner** retires the original `plan.md` and writes one plan per slice into `billing-service/invoice-csv/`, `.../invoice-export-job/`, and so on; all four become **planned**.
+2. The **planner** retires the original `plan.md` and writes one plan per slice into `billing-service/invoice-csv/`, `.../invoice-export-job/`, and so on; the four rows stay **unplanned** until each plan passes **plan-intake-check**.
 3. The index is rewritten and passed through **Finalise**.
 4. **orchestrate-delivery** runs from F6.1; each slice executes, verifies, and merges before the next.
 

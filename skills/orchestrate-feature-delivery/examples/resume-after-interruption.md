@@ -19,9 +19,9 @@
 |---|---|---|
 | shared-contracts/F1 | **skip** | done |
 | order-service/F2 | **resume** | continue execution from step 4 in plan.md, skipping ✅ and ⏭ |
-| api-gateway/F3 | **amend** | failed — compile errors from a missing planned step; rung 4 (plan defect): planner amends the same plan, no new folder |
-| order-service/F4 | **wait** | blocked-by F2 + F3 |
-| api-gateway/F4 | **wait** | blocked-by F2 + F3 |
+| api-gateway/F3 | **amend** | failed — compile errors from a missing planned step; rung 3 (re-route): planner amends the same plan, no new folder |
+| order-service/F4 | **wait** | wave 2 — develops once F2 and F3 are planned; stays **unplanned** |
+| api-gateway/F4 | **wait** | wave 2 — develops once F2 and F3 are planned; stays **unplanned** |
 
 ## 3. Dispatch
 
@@ -37,13 +37,13 @@
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| shared-contracts/F1 | 1234-f1-contracts | #1 | a1b2c3d | done | executor-A | deliveries/wallet-migration/shared-contracts/wallet-contracts/ |
+| shared-contracts/F1 | 1234-f1-contracts | #1 | a1b2c3d | done | code-reviewer-A | deliveries/wallet-migration/shared-contracts/wallet-contracts/ |
 | order-service/F2 | 1234-f2-wallet | — | d4e5f6a | in-progress | executor-A | deliveries/wallet-migration/order-service/wallet-service/ |
 | api-gateway/F3 | 1234-f3-gateway | — | — | in-progress | planner-B | deliveries/wallet-migration/api-gateway/wallet-api-gateway/ |
-| order-service/F4 | — | — | — | blocked | — | — |
-| api-gateway/F4 | — | — | — | blocked | — | — |
+| order-service/F4 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/order-wallet-integration/ |
+| api-gateway/F4 | — | — | — | unplanned | — | deliveries/wallet-migration/api-gateway/order-wallet-integration/ |
 
-Both F4 cells are now recorded **blocked** — their dependency merges are pending, moving them off **unplanned**.
+Both F4 cells stay **unplanned** — a pending dependency merge is a wait, never **blocked**; **blocked** is reserved for a cell that cannot proceed.
 F2 resumes at step 4; F3's execution follows the amendment under executor-B.
 
 ## 5. Reported to the user

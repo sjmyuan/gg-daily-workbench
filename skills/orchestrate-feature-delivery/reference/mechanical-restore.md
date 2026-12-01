@@ -46,3 +46,5 @@ Prefer reverting commits over restoring a path when unrelated commits touched it
 - Restoring, then refactoring the result — an unrequested change that leaves the ref.
 - Pinning a branch name as `Ref` — the branch moves; the target state becomes nondeterministic.
 - Skipping validation for `no-op` — run the receipt and the tests.
+
+Worked example: **examples/mechanical-restore.md** — routing a revert request through classification, the rework file, and the gate.

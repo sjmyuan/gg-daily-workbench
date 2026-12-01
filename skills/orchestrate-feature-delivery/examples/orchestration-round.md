@@ -64,7 +64,7 @@ F2 and F3 become develop-ready (F1 planned; contract-first allows planning in pa
 | Executor A asks whether the envelope version may bump | **1 Answer** | Solution-doc §3 fixes the contract as additive; reply with the digest and let it continue — no re-plan, no user |
 | Planner B searched the repo for the branch convention | **3 Re-brief** | The brief omitted it; send the detected convention and base ref back; Planner B keeps its drafted plan |
 | Executor A cannot locate the envelope codegen entry point | **2 Do** | The orchestrator greps for it — one bounded read — and replies with `file:line`; Executor A resumes at the failed step. A repo-wide hunt would be dispatched instead |
-| Executor A needs a serializer helper beside the planned DTOs | **4 Re-route** | Enabling, additive, same repo and ADR — approve; the planner amends `plan.md` and the delta joins the verifier brief |
+| Executor A needs a serializer helper beside the planned DTOs | **Delegated** (not a rung) | Enabling, additive, same repo and ADR — approve; the planner amends `plan.md` and the delta joins the verifier brief |
 | Planner C asks to fold the ledger migration into F3 | **Escalate** | It changes F3's scope and agreed done means — ask the user with the trail, options, and a recommendation |
 
 No rung restarted a cell or re-ran a completed step; the helper was recorded as `Scope +serializer helper (delegated)` and the user was interrupted only for the epic-level scope question.
@@ -85,8 +85,8 @@ Per **delivery-layout**'s branch conventions, the executor returns the branch un
 | shared-contracts/F1 | 1234-f1-contracts | #1 | a1b2c3d | **done** | code-reviewer-A | deliveries/wallet-migration/shared-contracts/wallet-contracts/ |
 | order-service/F2 | 1234-f2-wallet | — | — | **planned** | planner-B | deliveries/wallet-migration/order-service/wallet-service/ |
 | api-gateway/F3 | 1234-f3-gateway | — | — | **planned** | planner-C | deliveries/wallet-migration/api-gateway/wallet-api-gateway/ |
-| order-service/F4 | — | — | — | unplanned | — | — |
-| api-gateway/F4 | — | — | — | unplanned | — | — |
+| order-service/F4 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/order-wallet-integration/ |
+| api-gateway/F4 | — | — | — | unplanned | — | deliveries/wallet-migration/api-gateway/order-wallet-integration/ |
 
 ## 7. Next actions
 

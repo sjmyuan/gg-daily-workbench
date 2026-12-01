@@ -41,15 +41,19 @@ Same shape as `examples/post-implementation-rework.md` §4, with these differenc
 |---|---|---|
 | Timeout maps to the documented error code | checkout timeout test | pass |
 
+## Risk
+- A second timeout path may map to the same wrong code → step 1's test
+- **Expected to break first**: step 2 — the mapping edit
+
 ## Steps
 1. Write the failing timeout test (generate) — reproduce the wrong error code.
 2. Fix the mapping (edit) — `CheckoutErrorMapper.java`.
-3. Quality gate (no-op) — linting, formatting, type checking, full suite exit 0.
+3. Exit gate (no-op) — every gate command exits 0.
 ```
 
 *(Steps abridged — each becomes a full six-field block per **plan-file-format**.)*
 
-The rework file carries only the delta — trigger, Scope Boundary, Done means, changed steps. It inherits the cell's charter by reference and never creates a second `context.md`.
+The rework file carries only the delta — trigger, Scope Boundary, Done means, Risk, changed steps. It inherits the cell's charter by reference and never creates a second `context.md`.
 
 `context.md` gains a `## Reworks` manifest row:
 

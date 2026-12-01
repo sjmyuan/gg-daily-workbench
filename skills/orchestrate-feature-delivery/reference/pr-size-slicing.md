@@ -53,8 +53,8 @@ The only legal re-decomposition. It runs when all three hold:
 - No executor has pushed; no PR exists.
 
 1. Delineate the seam per **Slice shapes**; confirm the slice IDs and new waves with the user in one pass.
-2. Dispatch the **planner** to retire the original `plan.md` and write one plan per slice into its folder; each plan is verified before its executor runs.
-3. Rewrite the index: replace the row with `F3.1…`, then waves and edges; run **Finalise**.
+2. Dispatch the **planner** to retire the original `plan.md` and write one plan per slice into its folder; a slice stays **unplanned** until its plan passes **plan-intake-check**.
+3. Rewrite the index: replace the row with `F3.1…` rows, each **unplanned**, then waves and edges; run **Finalise**.
 4. Continue **orchestrate-delivery** from slice 1.
 
 - The union of slices equals the original cell — a split never widens scope.

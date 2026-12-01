@@ -54,10 +54,10 @@ A **sliced** feature gets one row per slice — `F3.1`, `F3.2` — in wave order
 ## Cell plan status
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| repo-a/F1 | 1234-f1-api | — | — | planned | agent-A | deliveries/<epic-name>/repo-a/wallet-contracts/ |
-| repo-b/F2 | f2-schema | #42 | e5f6a7b | in-progress | agent-B | deliveries/<epic-name>/repo-b/wallet-service/ |
+| repo-a/F1 | 1234-f1-api | — | — | planned | planner-A | deliveries/<epic-name>/repo-a/wallet-contracts/ |
+| repo-b/F2 | f2-schema | #42 | e5f6a7b | in-progress | executor-B | deliveries/<epic-name>/repo-b/wallet-service/ |
 | repo-c/F3 | 1234-f3-gateway | #43 | c7d8e9f | verified | code-reviewer-A | deliveries/<epic-name>/repo-c/wallet-api-gateway/ |
-| repo-c/F4 | — | — | — | unplanned | — | — |
+| repo-c/F4 | — | — | — | unplanned | — | deliveries/<epic-name>/repo-c/wallet-rollout/ |
 
 ## Notes
 - [current decision or blocker + date; ≤5 lines]
@@ -67,9 +67,10 @@ A **sliced** feature gets one row per slice — `F3.1`, `F3.2` — in wave order
 A **gate waiver** is a `## Notes` line in that exact form; it is the only place the index records one.
 A **recovery** is a `## Notes` line — `<cell> — <cause> → <rung>` — only when it changed the cell's status; detail stays in the plan, rework file, and git.
 
-Plan locations use the feature's **kebab-case name** (`wallet-contracts`), never its ID (`F1`).
+Plan locations use the feature's **kebab-case name** (`wallet-contracts`), never its ID (`F1`); they are relative to the artifact base in the header, and every brief resolves them absolute.
 **Branch**, **PR**, and **Commit** are pointers, always tracked and easy to verify; work history stays in `plan.md` / git.
 The branch is recorded when the cell is planned, the head **Commit** from the first execution handoff, the **PR** reference once opened — `—` until then.
+**Agent** is the cell's latest dispatch — `planner-A`, `executor-B`, `code-reviewer-A`; the letter numbers that agent's session.
 
 The index tracks **status only**: verification findings go straight to the planner/executor and the `rework.md` file is their record (see **verify-cell**).
 Statuses, transitions, and readiness predicates: **reference/state-machine.md**.
@@ -87,6 +88,7 @@ Each cell carries a brief that seeds **plan-development-task** and every later d
 - **Dependency context**: what must merge before this cell's PR, plus the **delivered contract surface** of any planned/done dependency (interfaces, endpoints, PR, head) as a digest
 - **Known locations**: `file:line` and symbols already located for this cell — never re-searched by the agent
 - **Ruled out**: rungs already failed, options already rejected, questions already answered for this cell
+- **Assumptions**: `Assumption (user-accepted, unverified)` — one line each, never in `context.md`
 - **Constraints**: one PR per cell — a slice is a cell (`F3.1`), never a sub-PR; may merge with other features when convenient
 - **Delegated scope**: enabling-work bumps approved during delivery — `Scope +<what> (delegated, <date>)`; passed to the planner and the verifier
 - **Branch**: the branch name for this cell, per the repo's convention; created during the agent's Prepare Environment step, pushed only after user confirmation
@@ -105,8 +107,8 @@ ADRs are **versionless** — drift comes from the **code-analyst** return or the
 Routing by status: **reference/orchestration-guide.md** (ADR changes); record each cell's re-route in the index before dispatching.
 
 Rework adds no work history.
-**Post-merge** (cell **done**) adds a rework feature `F2-r1` in a new wave with `**Rework of**: F2` and its plan location pointing at `rework-<date>.md`; the original stays **done**.
-**Pre-merge** (cell **in-progress**) changes no index row.
+**Post-merge** (cell **done**) adds a rework feature `F2-r1` in a new wave with its `Rework of` column set to `F2` and its plan location pointing at `rework-<date>.md`; the original stays **done**.
+**Pre-merge** (cell **in-progress** or **verified**) changes no index row; a **verified** cell returns to **in-progress** until it re-passes the gate.
 Modes and lineage: **reference/rework-modes.md**.
 
 ## Finalise

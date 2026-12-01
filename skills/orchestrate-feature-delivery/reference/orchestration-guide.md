@@ -106,6 +106,7 @@ ADRs are **versionless** — drift is signaled by the **code-analyst** return or
 | unplanned | No action — planned against the current ADR when dispatched |
 | planned | Re-plan in place (**plan-development-task**) — nothing implemented, no history to preserve |
 | in-progress | Amend pending steps in place if only unexecuted work is affected; pre-merge rework if executed work is affected |
+| verified | Pre-merge rework — the work has not merged, so it rides the cell's branch and file |
 | done | Post-merge rework (new feature `F2-r1`) |
 | poc cell | Surface to the user — the change may invalidate the success criteria |
 

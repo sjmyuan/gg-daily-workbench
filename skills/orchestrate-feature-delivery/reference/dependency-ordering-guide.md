@@ -8,6 +8,7 @@ Detailed rules for **order-feature-delivery** in `orchestrate-feature-delivery`.
 |---|---|---|---|---|
 | **merge-blocked** (hard) | B consumes a concrete artifact that exists only after A's PR merges | B calls a new endpoint added by A | after A's contract is defined | only after A merges |
 | **contract-first** (soft) | A and B agree on the interface up front; B builds against stubs | B implements against an interface A will provide | in parallel | B after A |
+| **poc-gated** (decision) | A POC decides the shape; B ships whichever option is adopted | B builds Redis or in-process per the adopted POC | after the POC decision | after the adopted POC merges |
 | **conflict** | both change the same files in the same repo | both edit `auth/service.go` | serialize or split | — |
 | **independent** | no coupling between the features | unrelated modules | parallel | any order |
 
@@ -19,6 +20,7 @@ Prefer **contract-first** (agreed interface + stubs) to maximize parallelism. Es
 2. `Wave(A) = 0` if A has no incoming edges; otherwise `1 + max(Wave(dependencies of A))`.
 3. All features in the same wave run in parallel; a feature in wave *n* waits only for its own dependencies in earlier waves.
 4. The longest dependency chain (highest wave count) is the rollout's **critical path** — flag it to the user.
+5. POC cells sit in Wave 0, siblings in parallel; a **poc-gated** cell takes the next wave, planned after the decision.
 
 ## Develop vs merge
 

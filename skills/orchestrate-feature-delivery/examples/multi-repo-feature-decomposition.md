@@ -46,7 +46,7 @@ Written to `deliveries/wallet-migration/index.md` (see **delivery-layout**); pla
 ```markdown
 # Delivery Index: Wallet Migration
 
-Artifact base: `~/work/my-work` · migrate wallet services out of the monolith
+Artifact base: `/work/acme` · migrate wallet services out of the monolith
 
 ## Summary
 4 features · 3 repos · 3 waves · critical path: F1 → F2/F3 → F4

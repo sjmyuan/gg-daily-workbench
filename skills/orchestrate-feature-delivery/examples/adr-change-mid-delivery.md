@@ -34,8 +34,8 @@ Rework mechanics — sibling file, append-only steps, execution — are walked t
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| order-service/F2 | 1234-f2-wallet | #42 (merged) | e5f6a7b | done | — | deliveries/wallet-migration/order-service/wallet-service/ |
-| order-service/F2-r1 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/wallet-service/rework-2026-08-24.md |
+| order-service/F2 | 1234-f2-wallet | #42 (merged) | d4e5f6a | done | code-reviewer-A | deliveries/wallet-migration/order-service/wallet-service/ |
+| order-service/F2-r1 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/wallet-service/rework-2026-08-08.md |
 | api-gateway/F3 | 1234-f3-gateway | — | — | planned | planner-A | deliveries/wallet-migration/api-gateway/wallet-api-gateway/ |
 | order-service/F4 | 1234-f4 | — | d4e5f6a | in-progress | executor-B | deliveries/wallet-migration/order-service/order-wallet-integration/ |
 

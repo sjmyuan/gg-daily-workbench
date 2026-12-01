@@ -3,7 +3,7 @@
 **Scenario**: `order-service/F2` is **done** (merged).
 Integration testing reveals a defect: the delivered checkout flow mishandles partial payment failures.
 The decision in `adr-wallet-01-payment-failure-handling.md` assumed the payment gateway rejects atomically, which is false.
-The user says: "We found an issue in the delivered checkout rework — investigate and fix it."
+The user says: "We found an issue in the delivered checkout work — investigate and fix it."
 
 **Applies**: **handle-post-implementation-issue** → **update-delivery-index**
 
@@ -32,7 +32,7 @@ The user says: "We found an issue in the delivered checkout rework — investiga
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| order-service/F2 | 1234-f2-wallet | #42 (merged) | e5f6a7b | done | — | deliveries/wallet-migration/order-service/wallet-service/ |
+| order-service/F2 | 1234-f2-wallet | #42 (merged) | d4e5f6a | done | code-reviewer-A | deliveries/wallet-migration/order-service/wallet-service/ |
 | order-service/F2-r1 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/wallet-service/rework-2026-08-08.md |
 
 The index records state + pointers: F2 stays **done** with its branch and merged PR, and the Features table records `Rework of: F2` for `F2-r1`.
@@ -63,6 +63,10 @@ New **Wave 3**: `F2-r1` (after F2 merged). The rework traces to the revised `adr
 | Criterion | Verification | Pass rule |
 |---|---|---|
 | Partial failure rolls back atomically | checkout integration test | pass |
+
+## Risk
+- The second timeout path may bypass compensation → Step 1's gateway test
+- **Expected to break first**: Step 4 — gateway error mapping
 
 ## Steps
 
@@ -98,16 +102,16 @@ New **Wave 3**: `F2-r1` (after F2 merged). The rework traces to the revised `adr
 **Validation**: Gateway test passes; existing gateway tests green.
 **Status**: ⏳ Pending
 
-### Step 5: Quality gate ⏳
-**Objective**: Confirm the delta meets repo quality gates.
+### Step 5: Exit gate ⏳
+**Objective**: Prove the build, full suite, and static checks are green.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: Run linting, formatting, type checking, and the full suite.
-**Validation**: All checks exit 0.
+**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Validation**: Every gate command exits 0, zero failures.
 **Status**: ⏳ Pending
 ```
 
-The rework file carries only the delta and opens per **plan-development-task**'s rework convention — mode, cell, branch, ADR focus, inherited gate, Scope Boundary, Done means, then the delta steps.
+The rework file carries only the delta and opens per **plan-development-task**'s rework convention — mode, cell, branch, ADR focus, inherited gate, Scope Boundary, Done means, Risk, then the delta steps.
 It inherits the cell's charter (`Why`, `Must hold`, `Pointers`) by reference and never creates a second `context.md`.
 
 `context.md` gains a `## Reworks` manifest row:

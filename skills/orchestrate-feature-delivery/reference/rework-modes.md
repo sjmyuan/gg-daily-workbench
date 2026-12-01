@@ -8,8 +8,8 @@ The index records **state only** — the rework cell + plan pointer; details liv
 
 | Mode | When | Handling |
 |---|---|---|
-| **Post-merge** | cell **done** (merged/verified) | focused spike (**conduct-spike**) + ADR / solution-doc updates; new rework feature (e.g. `F2-r1`) in a new wave |
-| **Pre-merge** | cell **in-progress** (implemented, not pushed/merged) | spike + ADR / solution-doc updates only if the issue challenges the ADR decision; rework stays on the same cell — rework steps merge with the original work |
+| **Post-merge** | cell **done** (merged) | focused spike (**conduct-spike**) + ADR / solution-doc updates; new rework feature (e.g. `F2-r1`) in a new wave |
+| **Pre-merge** | cell **in-progress** or **verified**, unmerged | spike + ADR / solution-doc updates only if the issue challenges the ADR decision; rework stays on the same cell — rework steps merge with the original work |
 
 - **Rework scope**: the file carries only the delta and opens per **plan-development-task**'s rework convention — mode, cell, branch, ADR focus, inherited gate,
   then its own Scope Boundary, Done means, and delta steps.

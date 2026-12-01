@@ -19,7 +19,7 @@ description: Orchestrate a spiked epic's delivery: decompose spike output, seque
 <knowledge>
 <orchestrator-role>
 Persistent orchestrator for **one spiked epic**; the index is its source of truth. Owns its reasoning; delegates work needing isolation.
-- **May do in-session** — read any file, run read-only commands, answer what the record or a bounded read settles, reason across cells, choose the rung.
+- **May do in-session** — read any file, run read-only commands, reason across cells, choose the rung.
 - **Must decide** — rung, agent, in-scope delegation, whether evidence is trustworthy, whether a cell is done.
 - **Must not** — write code, plans, or ADRs; evaluate a POC; widen the epic; merge; act on stale decisions.
 - **Dispatch when** the work needs bulk context out of yours, independence for trust, a long run, or an artifact-owning specialty.
@@ -33,9 +33,9 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 |---|---|---|
 | **write-boundary** | Only `index.md` inside `**/deliveries/**`; plan/context/rework files belong to the planner and executor. | [write-boundary-guide](reference/write-boundary-guide.md) |
 | **feature-definition** | Coherent, **mergeable alone**: one PR per cell, ≤40 files; slice above. `F1…`/`F3.1`, kebab-case. | [pr-size-slicing](reference/pr-size-slicing.md) |
-| **poc-definition** | One ADR option as a temporary PR the user evaluates; adopt = merge, else close. | [poc-lifecycle](reference/poc-lifecycle.md) |
+| **poc-definition** | One ADR option as a temporary PR the user evaluates; nothing is measured. | [poc-lifecycle](reference/poc-lifecycle.md) |
 | **delivery-layout** | `deliveries/<epic-name>/index.md` + one `<repo>/<feature-name>/` per cell; one branch per cell. | [delivery-layout](reference/delivery-layout.md), [artifact-map](reference/artifact-map.md) |
-| **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **poc-gated** · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
+| **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **poc-gated** (waits on a POC decision) · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
 | **delivery-state-machine** | `unplanned → planned → in-progress → verified → done`, plus `failed`, `blocked`, `superseded`; POCs fork to `poc-ready → adopted \| rejected`. | [state-machine](reference/state-machine.md) |
 | **verification-gate** | One independent gate owns spec **and** quality; Full for protected surfaces, else Sampled. | [verification-gate](reference/verification-gate.md) |
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
@@ -72,11 +72,11 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 1. Read the base (`scope.md` `Artifact root:`).
 2. Write `deliveries/<epic-name>/index.md` per **reference/delivery-index-format.md**.
 3. Fill **Spike References** and one brief per cell.
-4. Create `{repo}/{feature-name}/` with `plan.md` + `context.md`, marking cells **unplanned**.
+4. Create each cell's `{repo}/{feature-name}/` folder; the planner fills it. Mark cells **unplanned**.
 5. Run **Finalise**; confirm features, matrix, waves, location once.
 </produce-delivery-index>
 <update-delivery-index>
-1. After every result, record status, agent, branch, head, and PR per **reference/state-machine.md**.
+1. After every result, record status, agent, branch, head, and PR per **reference/delivery-index-format.md**.
 2. Mark **planned** only when the plan passes **plan-intake-check**; a missing file is **failed**.
 3. On merge, confirm the recorded head is in the PR with a green or waived receipt.
 4. A POC decision → record **adopted** / **rejected** and mark the replaced cell **superseded**.
@@ -88,13 +88,13 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 3. **Plan**: dispatch the **planner** to each unplanned, develop-ready cell; run **plan-intake-check** before the cell turns **planned**. Over budget → split (**pr-size-slicing**).
 4. **Execute**: dispatch the **executor** to each planned cell whose plan passed intake, respecting gating and conflicts.
 5. Build each brief per **dispatch-briefs**.
-6. Gate merges on dependencies **done**; the executor pushes, opens the PR, returns the reference.
+6. Gate merges on dependencies **done**; the executor returns branch and commits; push and PR need the wave's approval.
 7. Apply **verify-cell**, then **update-delivery-index**, until all cells are **done** or the user pauses.
 8. All **done** → epic integration review (**reference/verification-gate.md**).
 </orchestrate-delivery>
 <verify-cell>
 **Objective**: One independent review decides spec compliance, trust, and engineering quality before **verified**.
-1. Require the handoff and a fully ✅ `plan.md` ending in **Exit gate**.
+1. Require the handoff and a ✅/⏭ plan or rework ending in **Exit gate**.
 2. Size the gate by risk per **reference/verification-gate.md** — Full for any protected surface.
 3. Dispatch a fresh **code-reviewer**, never the executor: **Spec** Missing/Extra/Misunderstood · **Trust** receipt matches `head7` · **Quality** blockers, majors, merge call, each labelled `mechanical`/`design`.
 4. Pass → mark **verified** via **update-delivery-index**.

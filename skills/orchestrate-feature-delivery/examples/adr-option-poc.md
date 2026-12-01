@@ -13,7 +13,7 @@ Decomposition marks two POC cells (Wave 0, parallel) and one **poc-gated** imple
 |---|---|---|---|---|---|---|---|---|---|---|
 | F5a | cache-redis | 0 | order-service | — | adr-caching-01 | — | poc | — | F5b | Redis option |
 | F5b | cache-in-process | 0 | order-service | — | adr-caching-01 | — | poc | — | F5a | In-process option |
-| F5 | cache-productionize | 1 | order-service | F5a (poc-gated) | adr-caching-01 | — | feature | — | — | Ship the chosen option |
+| F5 | cache-productionize | 1 | order-service | F5a (poc-gated) | adr-caching-01 | — | — | — | — | Ship the chosen option |
 
 `Replaces` names the existing feature the POC's adoption supersedes — filled only when one exists.
 
