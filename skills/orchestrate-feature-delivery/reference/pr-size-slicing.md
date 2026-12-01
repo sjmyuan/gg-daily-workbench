@@ -60,7 +60,7 @@ The only legal re-decomposition. It runs when all three hold:
 - The union of slices equals the original cell — a split never widens scope.
 - Retiring the original plan matters: it still describes every slice, and an executor given it would build the whole cell at once.
 - Once execution starts the window closes: finish the cell, record the oversize in `## Notes`, and route any remainder as a new feature — never re-split an open PR.
-- A rework is not a slice; a POC is not a slice; an issue is not a slice.
+- A rework is not a slice; an issue is not a slice.
 
 ## Gate per slice
 

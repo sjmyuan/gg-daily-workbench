@@ -69,7 +69,7 @@ A stall, question, or failure is the orchestrator's problem before it is the use
 
 - The **epic's** scope changes: feature set, wave order, a cell's done-means, priority, or an accepted `Assumption`.
 - A governing ADR decision is challenged, or a trade-off needs choosing — **code-analyst** drafts, the user decides.
-- POC **adopted** / **rejected**; a gate waiver; push, PR, or merge approval.
+- A gate waiver; push, PR, or merge approval.
 - Credentials, access, cost, or capacity you cannot obtain.
 - An irreversible or destructive action outside the plan.
 - Evidence conflict that an independent verifier cannot settle.
@@ -108,9 +108,8 @@ ADRs are **versionless** — drift is signaled by the **code-analyst** return or
 | in-progress | Amend pending steps in place if only unexecuted work is affected; pre-merge rework if executed work is affected |
 | verified | Pre-merge rework — the work has not merged, so it rides the cell's branch and file |
 | done | Post-merge rework (new feature `F2-r1`) |
-| poc cell | Surface to the user — the change may invalidate the success criteria |
 
-Never dispatch a planned cell on a stale decision. POC rules: **reference/poc-lifecycle.md**; rework rules: **reference/rework-modes.md**.
+Never dispatch a planned cell on a stale decision. Rework rules: **reference/rework-modes.md**.
 
 ## Recording results
 

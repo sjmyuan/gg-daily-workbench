@@ -42,7 +42,6 @@ Artifact base: `[<base>]` · [one-line epic scope]
 | F1 | wallet-contracts | 0 | repo-a | — | adr-wallet-01 | — | Wallet DTOs + envelope |
 | F2 | wallet-service | 1 | repo-b | F1 (merge-blocked) | adr-wallet-01 | — | Wallet service + ledger |
 
-POC feature rows add `Type`, `Replaces`, and `Compare` columns — see **POC cells** below.
 A **sliced** feature gets one row per slice — `F3.1`, `F3.2` — in wave order; `Dependencies` names the slice. No new columns (**reference/pr-size-slicing.md**).
 
 ## Waves
@@ -94,12 +93,6 @@ Each cell carries a brief that seeds **plan-development-task** and every later d
 - **Branch**: the branch name for this cell, per the repo's convention; created during the agent's Prepare Environment step, pushed only after user confirmation
 - **Integration**: return the branch and commits under `Push: batched`; push and open the PR after the wave's approval; return the PR reference in the executor handoff
 - **PR / Commit**: recorded **after** work, from the handoff — never dispatch context
-
-## POC cells
-
-A POC feature row fills the three extra columns: `Type: poc`, `Replaces: <feature ID this one supersedes on adoption>`, and `Compare: <sibling POC IDs>` — both blank when unused.
-The cell's `plan.md` header carries `**Type**`, `**ADR**`, `**Option**`, and the optional `**Success criteria**`; `context.md` holds the ADR/solution pointers.
-Lifecycle, decision gate, and adoption: **reference/poc-lifecycle.md**.
 
 ## ADR changes and rework
 

@@ -31,5 +31,5 @@ Needs:  <amendment request, only when NEEDS_CONTEXT>
 
 - Record the actual range; drift from the plan is not a failure.
 - Deferred concerns belong in `## Open concerns`, never in the handoff.
-- A POC's MR is the user's evaluation vehicle; merging waits for their decision.
+- A delivered MR is the user's review vehicle; merging waits for their decision.
 - Never restate the charter, the plan's steps, or the execution log.

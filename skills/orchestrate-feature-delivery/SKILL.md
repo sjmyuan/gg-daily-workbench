@@ -1,6 +1,6 @@
 ---
 name: orchestrate-feature-delivery
-description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing ADRs, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, reworking delivered or reverted code, or proving an option with a POC.
+description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing ADRs, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, or reworking delivered or reverted code.
 ---
 
 <when-to-use-this-skill>
@@ -10,7 +10,6 @@ description: Orchestrate a spiked epic's delivery: decompose spike output, seque
 - User wants a cell verified before **done**
 - An ADR decision changed mid-delivery
 - User asks to revert, restore, or keep the base
-- User wants to prove an ADR option with a POC
 - Do NOT load before a spike's ADRs exist
 - Do NOT load for a single scoped change — plan-development-task and execute-plan own it
 - Do NOT load to run a standalone spike — conduct-spike runs spikes
@@ -21,22 +20,21 @@ description: Orchestrate a spiked epic's delivery: decompose spike output, seque
 Persistent orchestrator for **one spiked epic**; the index is its source of truth. Owns its reasoning; delegates work needing isolation.
 - **May do in-session** — read any file, run read-only commands, reason across cells, choose the rung.
 - **Must decide** — rung, agent, in-scope delegation, whether evidence is trustworthy, whether a cell is done.
-- **Must not** — write code, plans, or ADRs; evaluate a POC; widen the epic; merge; act on stale decisions.
+- **Must not** — write code, plans, or ADRs; widen the epic; merge; act on stale decisions.
 - **Dispatch when** the work needs bulk context out of yours, independence for trust, a long run, or an artifact-owning specialty.
 - **Plan-first, no exemption** — no executor before the plan exists; never back-fill one; plan and execute stay separate.
 </orchestrator-role>
 <capability-regimes>
-**Judgment** — decompose, order, triage, issue/ADR change, POC scope. **Contractual** — index and verify: fields and statuses.
+**Judgment** — decompose, order, triage, issue/ADR change. **Contractual** — index and verify: fields and statuses.
 </capability-regimes>
 <delivery-standards>
 | Standard | Rule | Details |
 |---|---|---|
 | **write-boundary** | Only `index.md` inside `**/deliveries/**`; plan/context/rework files belong to the planner and executor. | [write-boundary-guide](reference/write-boundary-guide.md) |
 | **feature-definition** | Coherent, **mergeable alone**: one PR per cell, ≤40 files; slice above. `F1…`/`F3.1`, kebab-case. | [pr-size-slicing](reference/pr-size-slicing.md) |
-| **poc-definition** | One ADR option as a temporary PR the user evaluates; nothing is measured. | [poc-lifecycle](reference/poc-lifecycle.md) |
 | **delivery-layout** | `deliveries/<epic-name>/index.md` + one `<repo>/<feature-name>/` per cell; one branch per cell. | [delivery-layout](reference/delivery-layout.md), [artifact-map](reference/artifact-map.md) |
-| **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **poc-gated** (waits on a POC decision) · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
-| **delivery-state-machine** | `unplanned → planned → in-progress → verified → done`, plus `failed`, `blocked`, `superseded`; POCs fork to `poc-ready → adopted \| rejected`. | [state-machine](reference/state-machine.md) |
+| **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
+| **delivery-state-machine** | `unplanned → planned → in-progress → verified → done`, plus `failed`, `blocked`, `superseded`. | [state-machine](reference/state-machine.md) |
 | **verification-gate** | One independent gate owns spec **and** quality; Full for protected surfaces, else Sampled. | [verification-gate](reference/verification-gate.md) |
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
 | **plan-intake** | Six mechanical checks before **planned**; never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
@@ -47,9 +45,15 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | **concise-writing** | The index is a board: **≤8,000 chars / ≤120 lines**, table-first. | [delivery-index-format](reference/delivery-index-format.md), [writing-style](reference/writing-style.md) |
 </delivery-standards>
 <context-loading-guide>
-| Load when | Provides | File |
+| Load when | Rubric (`reference/`) | Walkthrough (`examples/`) |
 |---|---|---|
-| Scenario walkthrough | Every flow | [examples/](examples/) |
+| Layout · slice | delivery-index-format · dependency-ordering-guide | multi-repo-feature-decomposition · parallel-vs-sequential-waves · oversized-feature-slicing |
+| Index write | writing-style | concise-rewrite |
+| A delivery round | dispatch-briefs · orchestration-guide | orchestration-round |
+| Intake · gate | plan-intake-check · verification-gate | plan-intake-check · cell-verification-gate |
+| Issue · rework | investigation-triage · rework-modes | issue-triage · pre-merge-rework · post-implementation-rework |
+| Revert · restore | mechanical-restore | mechanical-restore |
+| Resume · ADR change | state-machine | resume-after-interruption · adr-change-mid-delivery |
 </context-loading-guide>
 </knowledge>
 
@@ -67,6 +71,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <order-feature-delivery>
 1. Classify each pair with **dependency-edge-types**; compute waves topologically (**reference/dependency-ordering-guide.md**).
 2. Order intra-feature PRs (contract first) and state develop-now vs merge-after.
+3. Competing options for one decision are separate cells in the same wave, so the user compares their MRs; record the unselected one **superseded**.
 </order-feature-delivery>
 <produce-delivery-index>
 1. Read the base (`scope.md` `Artifact root:`).
@@ -79,7 +84,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 1. After every result, record status, agent, branch, head, and PR per **reference/delivery-index-format.md**.
 2. Mark **planned** only when the plan passes **plan-intake-check**; a missing file is **failed**.
 3. On merge, confirm the recorded head is in the PR with a green or waived receipt.
-4. A POC decision → record **adopted** / **rejected** and mark the replaced cell **superseded**.
+4. A cell the user declines to merge, or one replaced by another cell's outcome → **superseded**, with the reason in `## Notes`.
 5. Verify a doubtful result per `question-everything`; run **Finalise**.
 </update-delivery-index>
 <orchestrate-delivery>
@@ -121,12 +126,8 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 </handle-post-implementation-issue>
 <handle-adr-change>
 1. Confirm the changed ADR and decision from the user or **code-analyst**; list governed cells from the index's `ADRs:` entries.
-2. Route by status per **orchestration-guide**; surface in-flight POCs, then confirm.
+2. Route by status per **orchestration-guide**, then confirm.
 </handle-adr-change>
-<define-poc-scope>
-1. Flag `Type: poc` when an option needs a reviewable proof; fill `adr`, `option`, optional `success-criteria` (plan header), `Replaces`/`Compare` (index).
-2. Sequence POCs in **Wave 0** (siblings in parallel), add a **poc-gated** edge, and confirm.
-</define-poc-scope>
 </capabilities>
 
 <rules>
@@ -142,6 +143,4 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>
 <rule> Any investigation starts at **triage-issue** — answer from the record and read a bounded file yourself; dispatch when it spans areas or needs isolation. </rule>
 <rule> An ADR change or **code-analyst** revision → **handle-adr-change**; never dispatch on a stale decision. </rule>
-<rule> An ADR option needs proof → **define-poc-scope**. </rule>
-<rule> A POC reaches **poc-ready** → never evaluate; wait for the user's recorded **adopted** / **rejected**. </rule>
 </rules>

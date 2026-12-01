@@ -36,7 +36,7 @@ plan decision; a finding that still matters is an Unknown; the rest is noise.
 uninstalled plugins stay invisible.
 
 ## Why
-Native discovery misses the Claude plugin cache/marketplace (F1 POC MR).
+Native discovery misses the Claude plugin cache/marketplace (F1 MR).
 One config line reaches it but over-registers uninstalled plugins; install-aware filtering
 is the differentiator. Option 3 adopted 2026-10-16 — do not re-litigate.
 
@@ -61,8 +61,8 @@ is the differentiator. Option 3 adopted 2026-10-16 — do not re-litigate.
 
 ## Pointers
 - ADRs: `adr-plugin-port-01`, `adr-plugin-port-02`
-- Evidence: F1 POC MR
-- POC context: `../v2-skill-source-probe/context.md`
+- Evidence: F1 MR
+- Probe context: `../v2-skill-source-probe/context.md`
 
 ## Open concerns
 - Precedence is the safety net, not the skip → verified by Step 9's shadowing assertion.

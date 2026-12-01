@@ -14,9 +14,7 @@ The delivery index is the single source of truth; **update-delivery-index** and 
 | **done** | PR merged (recorded head commit included) or user-confirmed |
 | **failed** | Agent error (reason recorded) |
 | **blocked** | Cannot proceed — an escalated decision, or a blocker with no next step; never a dependency or merge wait, never a cause the recovery ladder can clear |
-| **poc-ready** | POC implemented + MR open, gate passed |
-| **adopted** / **rejected** | User-recorded POC decision |
-| **superseded** | Existing implementation replaced by an adopted POC |
+| **superseded** | Replaced by another cell's outcome, or a delivered cell the user declines to merge |
 
 ## Transitions
 
@@ -27,10 +25,9 @@ The delivery index is the single source of truth; **update-delivery-index** and 
 - A cell waiting on a dependency's plan or merge keeps its own status — **blocked** is never a wait state.
 - **verified** requires the independent verification gate (**verify-cell**) to pass.
 - A **verified** cell that takes a pre-merge rework returns to **in-progress** and re-passes the gate.
-- POC cells fork: `verified → poc-ready → adopted | rejected`; adopted → promote → merge → `done`.
+- A **verified** cell the user declines to merge becomes **superseded**, with the reason in `## Notes`.
 - A replaced cell is **superseded**.
 - A plan-time split replaces a **planned** cell with its slices; each slice starts **unplanned** and turns **planned** only when its own plan passes **plan-intake-check** (see **reference/pr-size-slicing.md**).
-- The user records POC **adopted**/**rejected** in the index — the orchestrator never decides.
 
 ## Readiness predicates
 

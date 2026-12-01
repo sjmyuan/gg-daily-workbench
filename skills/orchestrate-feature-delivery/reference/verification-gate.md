@@ -43,7 +43,6 @@ No separate files — the gate reuses the feature folder's existing docs (`<feat
 - `context.md` is **planner- and executor-owned** — the orchestrator never writes it; the planner registers the rework in `context.md`.
 - The index tracks **status only** — no findings record.
 - The executor **overwrites** `## Execution` each round; deferred concerns persist in `## Open concerns`; no log is written — git/PR are the history.
-- A POC cell is verified exactly like any other cell. The gate checks the implementation; it never measures or judges the option — the user evaluates the MR.
 - The gate result travels **inline** to the fix-round planner — the unresolved findings are not yet an artifact.
   Once recorded in the rework file — including its `Gate findings:` line — later rounds pass that file by **path**.
 

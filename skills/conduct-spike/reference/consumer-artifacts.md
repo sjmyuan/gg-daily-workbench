@@ -42,7 +42,7 @@ A delivery defect that changes no decision never touches the spike.
 Every write stays under `**/spikes/**`:
 
 - `scope.md`, `adrs/adr-<area>-<NN>-<problem>.md`, `solution.md`
-- never code, config, tests, migrations, or a POC
+- never code, config, tests, or migrations
 - never a path outside the spike folder
 
 After each write, list the paths written and confirm each sits inside the spike folder. On an outside path: stop, report it, and do not continue.

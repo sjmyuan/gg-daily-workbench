@@ -1,12 +1,11 @@
 ---
 name: plan-development-task
-description: Plan development work — diagnose the change, choose the evidence that proves it, shape units an executor can run, and amend in-flight plans. Prefer the project's own equivalent when one exists. Use when fixing a bug, adding a feature, refactoring, proving a POC, restoring, porting, reworking, or amending a plan.
+description: Plan development work — diagnose the change, choose the evidence that proves it, shape units an executor can run, and amend in-flight plans. Prefer the project's own equivalent when one exists. Use when fixing a bug, adding a feature, refactoring, restoring, porting, reworking, or amending a plan.
 ---
 
 <when-to-use-this-skill>
 - User reports a bug, regression, or failing test in existing code, or asks to investigate and fix one
 - User submits a requirement or new behavior that does not exist yet, or asks whether it is feasible
-- User wants a POC proving one ADR option — a standalone slice, never a snippet
 - User requests refactoring, cleanup, restructuring, or maintainability work without changing behavior
 - User wants to plan a rework for an already-implemented feature — a sibling `rework.md`
 - An in-flight plan needs steps added, removed, or reordered before they run
@@ -25,13 +24,12 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 | Standard | Rule | Details |
 |---|---|---|
 | **change-provenance** | Every code step declares its source (`no-op` · `base` · `port` · `copy` · `edit` · `generate`); generate last. | **reference/provenance-first.md** |
-| **change-type-classification** | mechanical · bug fix · feature · refactor · POC; two fits → one question. | **reference/change-type-classification.md** |
+| **change-type-classification** | mechanical · bug fix · feature · refactor; two fits → one question. | **reference/change-type-classification.md** |
 | **test-strategy** | One evidence strategy per plan; unit granularity is yours; `test-first` never waived. | **reference/test-strategy.md** |
 | **test-quality** | Each planned test names the production change it catches and exercises real behavior, never mocks. | **reference/test-quality.md** |
 | **tdd-guardrails** | No behavior change without a failing test first; skipping needs a recorded justification. Hard to test → refactor only when the requested behavior needs it. | **reference/tdd-guardrails.md** |
 | **plan-prerequisites** | Step 1 covers branch, dirt, toolchain, gate commands, and the baseline. | **reference/plan-prerequisites.md** |
 | **scope-boundary** | Gates on behavior, never paths — a new guard included: **May change** · **Must not change** · **Protected zones** · **Must match**; stop only on material change. | **reference/scope-boundary.md** |
-| **poc-plan-definition** | A POC is a feature plan for one ADR option: it implements, never measures; the MR is the evaluation vehicle. | **reference/plan-poc.md** |
 | **plan-amendment** | Amend in place: ✅ frozen, letter suffixes for insertions, `⏭ abandoned — <reason>`, never renumber. | **reference/plan-amendment.md** |
 | **rework-plan-convention** | A sibling rework file holds only the delta; `plan.md` stays frozen. | **reference/rework-plan-convention.md** |
 | **exit-gate** | Green-only: evidence-backed `**Gate**` line, baseline in Step 1, final local run; red → `❌`/`🚫`, never `✅`; only a ratified waiver escapes. | **reference/exit-gate.md** |
@@ -51,7 +49,6 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 | Bug: logic, timing, perf | — | [bug-fix-simple-logic](examples/bug-fix-simple-logic.md) · [bug-fix-performance](examples/bug-fix-performance.md) |
 | Feature: complex rules or a flag | — | [feature-complex-transformation](examples/feature-complex-transformation.md) · [feature-simple-configuration](examples/feature-simple-configuration.md) |
 | Refactor: class split or interfaces | — | [refactor-service-splitting](examples/refactor-service-splitting.md) · [refactor-interface-implementation](examples/refactor-interface-implementation.md) |
-| Planning a POC | Metadata and steps | [examples/plan-adr-option-poc.md](examples/plan-adr-option-poc.md) |
 | Judging a weak plan | Same request, both | [examples/plan-quality-tradeoff.md](examples/plan-quality-tradeoff.md) |
 | Persisting a confirmed plan | `plan.md` + `context.md` | [examples/export-plan.md](examples/export-plan.md) |
 | Draft into a charter | Section triage | [examples/context-charter.md](examples/context-charter.md) |
@@ -63,7 +60,7 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 1. Gate per **request-intake**; detect a mechanical target per **change-provenance**.
 2. Read the signals per **change-type-classification**; two fits → one question with options.
 3. Present restatement, inferences, type, and reasoning.
-4. Route through **define-scope** to **plan-mechanical-restore** · **plan-bug-fix** · **plan-feature-implementation** · **plan-refactor**, or to **plan-poc**.
+4. Route through **define-scope** to **plan-mechanical-restore** · **plan-bug-fix** · **plan-feature-implementation** · **plan-refactor**.
 </classify-change-type>
 <plan-mechanical-restore>
 1. Record the trigger verbatim, the pinned `Ref`, and `Source`/`Equality` per path; ask for the ref when none is named.
@@ -86,9 +83,6 @@ Load **reference/plan-feature-implementation.md**; shape the plan per its judgme
 <plan-refactor>
 Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 </plan-refactor>
-<plan-poc>
-Load **reference/plan-poc.md**; shape the plan per its judgment guidance.
-</plan-poc>
 <define-scope-boundary>
 1. Derive the zones from the classified type, the confirmed scope, and — for a delivery cell — the governing ADR.
 2. Name **May change** and **Must not change** by observable behavior, not by path; add `Must match` per restored path, **Expected files** as advisory, and any **Protected zone**.

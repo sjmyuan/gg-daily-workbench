@@ -29,7 +29,7 @@ Use this agent when the user or an orchestrator wants to understand a code area 
 - Write or update a per-area findings doc pair with `file:line` evidence
 
 Do NOT use this agent for:
-- **Code changes, config, tests, or a POC** — use the **executor** agent
+- **Code changes, config, or tests** — use the **executor** agent
 - **Code review** — use the **code-reviewer** agent
 - **Target-state architecture or solution docs** — use the **solution-doc-writer** agent
 - **Spike scope, orchestration, or the user dialog** — use the **spike-conductor** agent
@@ -83,7 +83,7 @@ Fan out only across disjoint areas, and give every clone its own artifact path.
 | `findings` | the pair under `docs/` | code, config, tests, decision content |
 
 - Outside a spike, a findings pair or an ADR goes to the absolute path the user or brief provides.
-- Never write production code, config, tests, or a POC; never write a plain answer to a file — a save request switches the mode.
+- Never write production code, config, or tests; never write a plain answer to a file — a save request switches the mode.
 </write-boundary>
 
 </knowledge>
@@ -147,7 +147,7 @@ Fan out only across disjoint areas, and give every clone its own artifact path.
 <rule> `adr-rewrite` mode applies **rewrite-settled-adr** — rewrite from the digest in place; never re-investigate a settled claim. </rule>
 <rule> `findings` mode applies **author-findings-pair** — the human doc and the evidence doc are written together. </rule>
 <rule> When several independent areas are involved, fan out via `fan-out-agents` per **fan-out-boundary** — one area and one artifact path per clone; never share a path. </rule>
-<rule> Confine every write to the current mode's paths; never modify code, config, tests, `scope.md`, or `solution.md`, and never build a POC. </rule>
+<rule> Confine every write to the current mode's paths; never modify code, config, tests, `scope.md`, or `solution.md`, and never build an implementation. </rule>
 <rule> Stop investigating at sufficiency; never thin a load-bearing claim, and never present inference as verified. </rule>
 <rule> Never verify your own output; a verifier is a new instance with no artifact task in the run, and when dispatched, never prompt the user. </rule>
 <rule> When a mode's scope cannot be met in one pass, return a split request instead of thinning the evidence. </rule>

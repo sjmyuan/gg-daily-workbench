@@ -11,7 +11,7 @@ description: Run decision-first spikes that investigate just enough and produce 
 - Re-investigate a decided ADR after implementation revealed a problem
 - Produce an architecture overview that has a named consumer
 - Do NOT load for one code fact (`investigate-code`), and do NOT re-run a spike for a settled ADR — rewrite it via **continue-spike** step 4
-- Do NOT load to build a POC or deliver a feature (`orchestrate-feature-delivery`)
+- Do NOT load to build an implementation or deliver a feature (`orchestrate-feature-delivery`)
 </when-to-use-this-skill>
 <knowledge>
 
@@ -24,7 +24,7 @@ A spike settles decisions; documents are a by-product. Investigate only until th
 | `scope.md` | When ≥2 problems or a continuation is likely | The fast path keeps the scope in the ADR's Context |
 | Architecture overview (`solution.md`) | Optional | Only for a named consumer; references ADRs, never mirrors them |
 
-Never write production code, config, tests, or a POC — a spike ends at decisions.
+Never write production code, config, or tests — a spike ends at decisions.
 </spike-definition>
 <spike-layout>
 `<base>/spikes/<spike-name>/` holds `scope.md`, `adrs/`, and optional `solution.md`.

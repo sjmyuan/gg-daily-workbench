@@ -9,7 +9,6 @@ description: Execute structured development plans with progress tracking, valida
 - A started plan needs resuming after interruption or context reset
 - All steps are complete and a post-execution review with review-code is needed
 - A step failed or is blocked, or a pending step is defective and needs an amendment request
-- You need to execute a POC plan and offer an MR for the user's review
 - You need to execute a rework plan (`rework.md`) — run only its steps, never the completed originals
 - Do NOT load when no plan exists yet — let plan-development-task handle a described problem first
 </when-to-use-this-skill>
@@ -134,5 +133,5 @@ Every plan carries a **green-only exit gate** — the plan is the contract, not 
 <rule> **After All Steps Complete**: Apply **review-post-execution**. </rule>
 <rule> **Before Any Push**: Apply **request-push-approval** with a green Exit gate receipt for the current head — a step added after the gate invalidates it. </rule>
 <rule> **When Executed as a Dispatched Agent**: Overwrite the `## Execution` handoff, update `## Open concerns`, never write a log. </rule>
-<rule> **When the Plan is a POC** (`**Type**: poc`): Run it as a normal plan; offer the MR for review and never merge before the user's decision. </rule>
+<rule> Never merge a PR: the merge decision belongs to the user. </rule>
 </rules>

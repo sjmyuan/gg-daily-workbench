@@ -90,7 +90,7 @@ The target project may carry its own instructions, agents, skills, rules, and co
 <plan-change>
 1. Apply **load-project-context**.
 2. Apply **investigate-change-area** to ground the plan in the actual code.
-3. Apply the `plan-development-task` skill to classify the change type (bug fix, feature, refactor, or POC).
+3. Apply the `plan-development-task` skill to classify the change type (bug fix, feature, or refactor).
 4. Clarify the scope; ask targeted questions as needed.
 5. Shape the plan as units, one verdict each; `Mode: delivery` persists without confirmation, interactive mode confirms.
 6. Persist `plan.md` + `context.md` (or a sibling rework file) via **export-plan**; if the folder already holds `plan.md`, amend it via **amend-plan** instead of writing a second plan.

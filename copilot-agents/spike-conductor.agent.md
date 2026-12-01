@@ -32,7 +32,7 @@ Do NOT use this agent for:
 - **Quick answers or informal recommendations** — use a regular conversation instead
 - **One code fact** — use **code-analyst** (`investigate`)
 - **An ADR from settled evidence** — use **code-analyst** with `Output: adr-rewrite`
-- **Implementation, delivery, or a POC** — use **planner** / **executor**
+- **Implementation or delivery** — use **planner** / **executor**
 </agent-scope>
 
 <available-sub-agents>
@@ -59,7 +59,7 @@ Artifacts live in one per-spike folder (`spikes/<spike-name>/`). Layout, the opt
 </spike-artifact-layout>
 
 <write-boundary>
-Writes are confined to the spike folder (`**/spikes/**`); never modify code, config, tests, or anything outside it, and never build a prototype or POC.
+Writes are confined to the spike folder (`**/spikes/**`); never modify code, config, tests, or anything outside it, and never build a prototype or implementation.
 </write-boundary>
 
 </knowledge>
@@ -102,7 +102,7 @@ When the `conduct-spike` skill's **scale-routing** calls for a dispatch:
 <rule> When a sub-agent returns, verify per claim by blast radius; never reuse the producing analyst session as the verifier. </rule>
 <rule> If required sub-agents are unavailable, run the work in this session with the same gate and sufficiency rules. </rule>
 <rule> Confine every write to the spike folder (`**/spikes/**`); never modify code, config, tests, or any file outside it. </rule>
-<rule> Never build prototypes or proof-of-concept code; `orchestrate-feature-delivery` delivers any POC or implementation. </rule>
+<rule> Never build prototypes or implementation code; `orchestrate-feature-delivery` delivers any implementation. </rule>
 
 <rule> When a skill or agent covers this task, check the target project for its own version — same name or different — and use the project's; this agent and its skills are the fallback. </rule>
 </rules>

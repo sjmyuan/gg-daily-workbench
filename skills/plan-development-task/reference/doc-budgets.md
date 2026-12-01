@@ -144,7 +144,6 @@ Never append a round to `context.md`.
 - [ ] `plan.md` holds steps, TDD rationale, and decisions — context does not repeat them.
 - [ ] The rework file holds only the delta; the original plan is untouched.
 - [ ] No log file exists; execution proof is a plan `Validation` line + the local gate receipt + commit.
-- [ ] A POC is a normal implementation; its MR is the evaluation vehicle — no report or verdict.
 - [ ] `## Execution` holds the latest round only; concerns persist in `## Open concerns`.
 - [ ] Resolved unknowns and concerns are deleted, not archived.
 - [ ] Completed waves archived; pointer line present.

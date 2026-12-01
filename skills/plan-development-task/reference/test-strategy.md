@@ -1,6 +1,6 @@
 # Test Strategy Selection
 
-Used by **plan-bug-fix**, **plan-feature-implementation**, **plan-refactor**, **plan-poc**, and **plan-rubric** (test row).
+Used by **plan-bug-fix**, **plan-feature-implementation**, **plan-refactor**, and **plan-rubric** (test row).
 
 One strategy per plan, chosen once. Unit granularity inside it is the planner's call — naming the strategy stops the plan from improvising a different rule per step.
 

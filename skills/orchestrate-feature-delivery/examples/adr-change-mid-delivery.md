@@ -28,7 +28,6 @@ Rework mechanics — sibling file, append-only steps, execution — are walked t
 - **Planner B** → write the pre-merge rework for `order-service/F4` (plan-development-task), sibling `rework.md`, original steps never modified.
 - **Executor B** → execute only `rework.md` (execute-plan) on the unmerged work.
 - **F2-r1** (post-merge): the ADR + solution doc are already revised — a **planner** writes the rework file, then an **executor** runs it.
-- No in-flight POC cells here — otherwise surface them to the user (the change may invalidate success criteria).
 
 ## 4. Update the index
 

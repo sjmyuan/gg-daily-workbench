@@ -10,14 +10,12 @@ the rework file = delta · git/PR = record. Budgets: **doc-budgets**.
 
 ```markdown
 # Plan: <feature-name> — <outcome in one line>
-**Type**: bug-fix | feature | refactor | poc | restore
+**Type**: bug-fix | feature | refactor | restore
 **Branch**: `<branch>` off `<base>`
 **Test strategy**: test-first | characterization-first | type/config-only | none (mechanical) — <one-line why it fits; name the unit that departs>
 **Gate**: build=`<cmd>` · test=`<cmd>` · lint-type=`<cmd>`
 **Autonomy**: stepwise | checkpoint | auto — <one-line why; checkpoint when omitted>
 **Gate waiver**: <scope> — <named failures> — ratified by <user> on <date>   (only when ratified)
-**ADR**: `adr-<name>.md` · **Option**: <option>            (POC only)
-**Success criteria**: <user review checklist>            (POC only, optional)
 
 ## Scope Boundary
 **May change**: <observable behaviors and contracts this plan may alter>
@@ -69,7 +67,7 @@ or a deviation. What landed is the commit and its diff; never restate it in `pla
 | Element | Rule |
 |---|---|
 | Title | `# Plan: <feature> — <outcome>`; one line. |
-| Metadata | `Type` (`bug-fix` · `feature` · `refactor` · `poc` · `restore`); `Branch` as `<branch>` off `<base>`; `Test strategy` (`test-first` · `characterization-first` · `type/config-only` · `none (mechanical)`) + why it fits; `ADR`/`Option`/`Success criteria` only for POC. |
+| Metadata | `Type` (`bug-fix` · `feature` · `refactor` · `restore`); `Branch` as `<branch>` off `<base>`; `Test strategy` (`test-first` · `characterization-first` · `type/config-only` · `none (mechanical)`) + why it fits. |
 | Gate | One `**Gate**` line — `build=` · `test=` · `lint-type=`, each evidence-backed (`file:line`); monorepos repeat the line per module. `**Gate waiver**` only when user-ratified (see **exit-gate**). |
 | Autonomy | `stepwise` runs the gate every step, `checkpoint` at milestones with affected tests per step, `auto` when cheap. Omitted → `checkpoint`; `stepwise` is chosen, never defaulted into. |
 | Order | Title → metadata → `## Scope Boundary` → `## Risk` → `## Decisions` (optional) → `## Steps`. |
