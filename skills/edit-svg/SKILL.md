@@ -35,17 +35,15 @@ description: Create SVG diagrams with professional PPT-quality layout, clear con
 **Scripts**: `scripts/` — 7 Python modules needing `svgwrite`, `networkx`, `matplotlib`: [reference/computation-snippets.md](reference/computation-snippets.md).
 
 <context-loading-guide>
-
-| Load when | Provides | File |
-|---|---|---|
-| Creating any script-based diagram | Script template, calling guide, API signatures | [reference/computation-snippets.md](reference/computation-snippets.md) |
-| Creating a flowchart | Node types, dimensions, grid layout, 12-point ports, 16-scenario routing algorithm | [reference/create-flowchart.md](reference/create-flowchart.md) |
-| Creating architecture, sequence, concept, or chart diagram | Layout patterns, data structures, dimension guidelines | [reference/scripted-diagram-types.md](reference/scripted-diagram-types.md) |
-| Creating a comparison, pyramid, step-flow, container, or donut chart | Visual patterns, dimension tables, SVG element examples | [reference/handcrafted-diagram-types.md](reference/handcrafted-diagram-types.md) |
-| Routing scripted connections | Edge routing patterns, validation API, port allocation | [reference/diagram-workflow.md](reference/diagram-workflow.md) |
-| Modifying or upgrading an existing SVG | Modification workflow, detection/correction functions, PPT upgrade | [reference/modify-existing-svg.md](reference/modify-existing-svg.md) |
-| Validating PPT quality | Color semantics, typography, shadow/gradient/marker defs | [reference/design-standards.md](reference/design-standards.md) |
-| Viewing visual examples | Output examples per diagram type | [examples/](examples/) |
+| Load when | Provides | Rubric (`reference/`) | Walkthrough (`examples/`) |
+|---|---|---|---|
+| A scripted diagram of any type | script template, calling API | computation-snippets | — |
+| A flowchart | node types, ports, 16-scenario routing | create-flowchart | flowchart-example · flowchart-algorithm-example |
+| Architecture, sequence, concept, or chart | layout patterns, dimensions per type | scripted-diagram-types | architecture-example · sequence-example · concept-example · chart-example |
+| A comparison, pyramid, step-flow, container, or donut | visual patterns, dimension tables | handcrafted-diagram-types | — |
+| Routing connections, or fixing overlap | edge routing, validation API, ports | diagram-workflow | layout-fix-example |
+| Modifying, upgrading, or repairing an SVG | fix workflow, detection helpers | modify-existing-svg | modify-existing-svg-example |
+| Validating PPT quality | color semantics, typography, marker defs | design-standards | — |
 </context-loading-guide>
 
 </knowledge>

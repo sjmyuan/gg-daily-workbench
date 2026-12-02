@@ -44,8 +44,6 @@ Steps cite these standards by name; load the Details file when one is listed.
 | Load when | Provides | File |
 |---|---|---|
 | Before writing output — load first, every review | Canonical output format | [examples/skill-file-review.md](examples/skill-file-review.md) |
-| The skill ships artifact templates, or 2+ examples emit one artifact | Template fidelity, identifier continuity, machine checker | [reference/artifact-consistency.md](reference/artifact-consistency.md) |
-| The skill references another skill, or dispatches / is loaded by sub-agents | Integration checklist (skill-skill + skill-agent) | [reference/pipeline-integration.md](reference/pipeline-integration.md) |
 | Capability tags are nouns, or examples sit inline in SKILL.md | Naming/inline model | [examples/noun-capabilities-and-inline-examples.md](examples/noun-capabilities-and-inline-examples.md) |
 | The skill is near the char budget, or lines look dense | Size/gaming model | [examples/size-and-line-stuffing-review.md](examples/size-and-line-stuffing-review.md) |
 | Prose is passive, verbose, or narrating | Style model | [examples/writing-style-review.md](examples/writing-style-review.md) |
@@ -86,9 +84,10 @@ Steps cite these standards by name; load the Details file when one is listed.
 4. **Run the structural checklist** — one mechanical pass, every item delegating to its reference:
    a. Sections present and in order per **reference/section-semantics.md**; missing → 🔴, out of order → 🟡.
    b. Size per **reference/size-limits.md**, remedies per **reference/size-remediation.md**; line or step merging → 🔴 Blocker.
-   c. `<rules>` present, rubrics extracted, on-demand context condition-first and file-linked — per **reference/section-semantics.md**.
-   d. Skill and capability names take verbs, knowledge names take noun phrases — **reference/naming-conventions.md**.
-   e. Measure with `python3 scripts/measure_sizes.py <skill-dir>` before judging size; `--diff` before and after a reduction.
+   c. `<rules>` present, rubrics extracted.
+   d. `<context-loading-guide>` against the six routing rules per **reference/section-semantics.md** — decision-point keys, a mandatory first read, `Provides` answering a question, one owner per route, every on-demand file resolvable, grouped when large; run `scripts/check_context_routing.py`.
+   e. Skill and capability names take verbs, knowledge names take noun phrases — **reference/naming-conventions.md**.
+   f. Measure with `python3 scripts/measure_sizes.py <skill-dir>` before judging size; `--diff` before and after a reduction.
 5. **Check conciseness, style, and growth** — apply **reference/conciseness-check.md** and **reference/size-limits.md** to every file:
    a. Writing style — load **reference/writing-style.md**; flag per its severity table.
    b. Platform-agnostic writing — load **reference/platform-agnostic-writing.md**; tool names or context paths → 🟡, several across files → 🔴.

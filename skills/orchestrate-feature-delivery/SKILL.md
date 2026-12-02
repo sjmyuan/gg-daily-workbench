@@ -30,30 +30,29 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <delivery-standards>
 | Standard | Rule | Details |
 |---|---|---|
-| **write-boundary** | Only `index.md` inside `**/deliveries/**`; plan/context/rework files belong to the planner and executor. | [write-boundary-guide](reference/write-boundary-guide.md) |
-| **feature-definition** | Coherent, **mergeable alone**: one PR per cell, ≤40 files; slice above. `F1…`/`F3.1`, kebab-case. | [pr-size-slicing](reference/pr-size-slicing.md) |
+| **write-boundary** | Only `index.md` inside `**/deliveries/**`. | [write-boundary-guide](reference/write-boundary-guide.md) |
+| **feature-definition** | Coherent, **mergeable alone**: one PR per cell, ≤40 files; slice above. `F1…`/`F3.1`. | [pr-size-slicing](reference/pr-size-slicing.md) |
 | **delivery-layout** | `deliveries/<epic-name>/index.md` + one `<repo>/<feature-name>/` per cell; one branch per cell. | [delivery-layout](reference/delivery-layout.md), [artifact-map](reference/artifact-map.md) |
 | **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
 | **delivery-state-machine** | `unplanned → planned → in-progress → verified → done`, plus `failed`, `blocked`, `superseded`. | [state-machine](reference/state-machine.md) |
-| **verification-gate** | One independent gate owns spec **and** quality; Full for protected surfaces, else Sampled. | [verification-gate](reference/verification-gate.md) |
+| **verification-gate** | One gate owns spec **and** quality; Full for protected surfaces, else Sampled. | [verification-gate](reference/verification-gate.md) |
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
 | **plan-intake** | Six mechanical checks before **planned**; never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
 | **agent-dispatch** | Resolve the role first; dispatch only for its stated reasons; the brief is a delta within budget. | [orchestration-guide](reference/orchestration-guide.md) |
 | **agent-recovery** | Clear a stall before the user: answer, do, re-brief, retry; escalate on a trigger. | [orchestration-guide](reference/orchestration-guide.md) |
 | **rework-modes** | Sibling `rework.md` (post-merge dated); `plan.md` frozen; post-merge adds a feature. | [rework-modes](reference/rework-modes.md) |
 | **adr-change** | Versionless — drift from **code-analyst** (`adr-rewrite`) or the user; route governed cells by status. | [orchestration-guide](reference/orchestration-guide.md) |
-| **concise-writing** | The index is a board: **≤8,000 chars / ≤120 lines**, table-first. | [delivery-index-format](reference/delivery-index-format.md), [writing-style](reference/writing-style.md) |
+| **concise-writing** | The index is a board: **≤8,000 chars / ≤120 lines**. | [delivery-index-format](reference/delivery-index-format.md), [writing-style](reference/writing-style.md) |
 </delivery-standards>
 <context-loading-guide>
-| Load when | Rubric (`reference/`) | Walkthrough (`examples/`) |
-|---|---|---|
-| Layout · slice | delivery-index-format · dependency-ordering-guide | multi-repo-feature-decomposition · parallel-vs-sequential-waves · oversized-feature-slicing |
-| Index write | writing-style | concise-rewrite |
-| A delivery round | dispatch-briefs · orchestration-guide | orchestration-round |
-| Intake · gate | plan-intake-check · verification-gate | plan-intake-check · cell-verification-gate |
-| Issue · rework | investigation-triage · rework-modes | issue-triage · pre-merge-rework · post-implementation-rework |
-| Revert · restore | mechanical-restore | mechanical-restore |
-| Resume · ADR change | state-machine | resume-after-interruption · adr-change-mid-delivery |
+| Load when | Provides | Rubric (`reference/`) | Walkthrough (`examples/`) |
+|---|---|---|---|
+| Layout · slice | schema, waves | delivery-index-format · dependency-ordering-guide | multi-repo-feature-decomposition · parallel-vs-sequential-waves · oversized-feature-slicing |
+| Index write | prose caps | writing-style | concise-rewrite |
+| A delivery round | brief contract | dispatch-briefs · orchestration-guide | orchestration-round |
+| Intake · gate | intake rows, tiers | plan-intake-check · verification-gate | plan-intake-check · cell-verification-gate |
+| Issue · rework · revert | triage, rework | investigation-triage · rework-modes · mechanical-restore | issue-triage · pre-merge-rework · post-implementation-rework · mechanical-restore |
+| Resume · ADR | statuses, ADR routes | state-machine | resume-after-interruption · adr-change-mid-delivery |
 </context-loading-guide>
 </knowledge>
 

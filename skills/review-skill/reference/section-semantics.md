@@ -18,6 +18,22 @@ Two sections carry no content class:
 
 One-line knowledge entries may share a single `<named-standards>` table (`name` \| rule \| reference).
 
+## Context-loading guide
+
+The guide answers one question: **at this point in the work, which file do I open?** Judge the route; a long file list is not a route.
+
+| Rule | Passes when | On failure |
+|---|---|---|
+| **Decision-point key** | `Load when` names a step, a finding type, or the user's situation — "Before writing output", "Step 7 runs", "a cell finishes" | It names a file type, a content smell, or "every flow" → 🟡 |
+| **Mandatory first read** | The one file every run needs is marked as loading first | Such a file exists and no row says so → 🟡 |
+| **`Provides` answers a question** | Two to five words naming what the file settles — "canonical output format", "trigger-failure model" | The column is missing → 🟡; it repeats the filename → 🟢 |
+| **One owner per route** | Step-cited references route inline; the guide carries examples and the mandatory read | The same file is routed twice under the same key → 🟡 |
+| **Resolvable** | Every on-demand file is reachable, and a bare stem names its folder in the column header | A file has no route → 🟡; a stem collides across `examples/` and `reference/` and the header does not disambiguate → 🟡 |
+| **Grouped when large** | Above ~12 on-demand files, one row lists several with `·`, and the header names the folder | A file-per-row table crowds out capability prose → 🟡 |
+
+A row reading `Every flow | — | examples/` routes nothing: it is a directory link, not a router.
+Run `python3 scripts/check_context_routing.py <skill-dir>` for the mechanical half — `UNROUTED`, `AMBIGUOUS`, `SHAPE`, `RESTATED`; judge the decision-point key yourself.
+
 **Common structural violations** — class-level findings belong to `content-model`, not here:
 
 | Violation | Severity |
@@ -25,7 +41,8 @@ One-line knowledge entries may share a single `<named-standards>` table (`name` 
 | A missing `<rules>` section — required in every skill | 🔴 Major |
 | A bare `<examples>` section instead of a `<context-loading-guide>` inside knowledge | 🟡 Minor |
 | `<context-loading-guide>` as a bullet list, or description-first instead of condition-first | 🟡 Minor |
-| On-demand files with no load route — not linked from a knowledge subsection, a step, or a guide row | 🟡 Minor |
+| A guide keyed by file type, a content smell, or "every flow" instead of a decision point | 🟡 Minor |
+| The same file routed twice under the same key — guide row and step route, or guide row and standards row | 🟡 Minor |
 | `<examples>` content embedded inline instead of referenced by file path | 🔴 Major |
 | Large reference rubrics embedded inline instead of extracted to `reference/` | 🔴 Major |
 | `<knowledge>`, `<capabilities>`, or `<rules>` tag syntax used in prose instead of plain section names | 🟡 Minor |

@@ -7,7 +7,7 @@ Used by **validate-created-skill** (step 1). Run the checks in order and report 
 | 1 | Every element classifies per **content-model**: no fact carrying an order, no procedure that only forbids, no guard describing work. | 🔴 Major |
 | 2 | Adequacy and justification gates per **content-model**: an unstated inferable fact, an objective no step produces, a missing guard, and any element whose removal breaks nothing. | 🟡 Minor (missing guard for a known misapplication: 🔴 Major) |
 | 3 | Sections present and in order: frontmatter, when-to-use, knowledge, capabilities, rules. | 🔴 Major (order: 🟡 Minor) |
-| 4 | Each element sits in its class section; knowledge holds facts and judgment, rubrics extracted, context-loading-guide condition-first; a reference earns existence by size or load timing, never tidiness. | 🔴 Major |
+| 4 | Each element sits in its class section; knowledge holds facts and judgment, rubrics extracted, guide written per **section-semantics**' *Context-loading guide* — decision-point keys, a mandatory first read, `Provides` answering a question, one owner per route, every on-demand file resolvable and grouped when large; a reference earns existence by size or load timing, never tidiness. Run `review-skill`'s `check_context_routing.py`. | 🔴 Major |
 | 5 | Skill and capability names use action verbs; capabilities hold ordered steps, or judgment content under a judgment regime; no embedded reference data or constraint bullets. | 🔴 Major |
 | 6 | `description` scores ≥9 per **description-quality** and covers every when-to-use scenario both ways. | 🟡 Minor for 6–8 · 🔴 Major for ≤5 |
 | 7 | Prose follows **writing-style**. | 🟡 Minor when systematic in one file · 🔴 Major when pervasive across files |

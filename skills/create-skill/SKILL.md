@@ -22,18 +22,18 @@ Steps cite these standards by name; load the Details file when one is listed.
 | **naming-conventions** | Skill and capability names take imperative verbs; knowledge names take noun phrases. | **reference/naming-conventions.md** |
 | **description-quality** | Domain summary + "Use when…" triggers, self-scored ≥9 on five dimensions. | **reference/description-quality.md** |
 | **example-standards** | One linked example per capability: template fidelity, set continuity, no contradictions. | **reference/example-standards.md** |
-| **empowerment-model** | Regime per capability (contractual vs judgment), expert test, judgment content, rationale budget, delegation. | **reference/empowerment-model.md** |
+| **empowerment-model** | Regime per capability, expert test, judgment content, rationale budget, delegation. | **reference/empowerment-model.md** |
 | **platform-agnostic-writing** | No platform tool names or context paths; abstract the context, detect don't assume. | **reference/platform-agnostic-writing.md** |
 | **script-and-cli-policy** | CLI first, inline second, `scripts/` last after four tests; Python 3 stdlib; fixed output contract. | **reference/script-and-cli-policy.md** |
 | **pipeline-integration** | 5 points: handoff, shared schema, one-way awareness, guard clauses, link self-containment. | **reference/pipeline-integration.md** |
 | **writing-style** | Directive voice, BLUF, caps, atomic bullets, tables over prose, no narration. | **reference/writing-style.md** |
-| **size-limits** | SKILL.md and `reference/` ≤12,000 chars / 150 lines; `examples/` ≤9,000; >120-char lines flagged. | **reference/size-limits.md** |
+| **size-limits** | SKILL.md and `reference/` ≤12,000/150; `examples/` ≤9,000. | **reference/size-limits.md** |
 | **size-remediation** | Re-encode → reuse → cut → redistribute → reduce → escalate; chars only gate. | **reference/size-remediation.md** |
 | **conciseness-check** | Every element justifies its existence; one line, one idea. | **reference/conciseness-check.md** |
 | **evaluation-process** | Gate for contractual, graded rubric for judgment; absence severity in file. | **reference/evaluation-process.md** |
 | **behavioral-acceptance** | A/B proof: claim register, audited rubric, symmetric framing, repeats, per-item blind score, follow-up re-run. | **reference/behavioral-acceptance.md** |
 | **severity-levels** | Blocker 🚫 / Major 🔴 / Minor 🟡 / Nit 🟢 / Inconsistency ⚠️. | **reference/severity-levels.md** |
-| **refactor-first** | Reshape before appending: reclassify, merge, split, rename, redistribute, or rewrite an existing element; append only if none can carry it. | **reference/edit-skill-procedure.md** |
+| **refactor-first** | Reshape before appending: reclassify, merge, split, rename, redistribute, or rewrite; append only if none can carry it. | **reference/edit-skill-procedure.md** |
 | **same-name-live-copy-ban** | Never read, compare, or edit a live/loaded same-named skill; the user-provided files are the only subject. | — |
 </named-standards>
 <context-loading-guide>
@@ -74,7 +74,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 1. Create the target directory; add subdirectories only as content needs them.
 2. Run **classify-skill-content** on the requirements record; in existing-file mode, apply **refactor-first** first.
 3. Write knowledge as facts and judgment under noun-phrase subsections per **section-semantics**.
-4. Extract rubrics and lookup tables to `reference/` and route each from its step.
+4. Extract rubrics and lookup tables to `reference/`; route each from its step, then write the `<context-loading-guide>` per **section-semantics** — decision-point keys, the mandatory first read, `Provides`, one owner per route, grouped when large.
 5. Write each capability per its regime under an action-verb name: ordered steps or judgment content, ending with a gate or grade.
 6. Write `<rules>`: one routing rule per capability, one guard per known misapplication.
 7. Re-run the **content-model** gates on the written sections; delete what breaks nothing.
@@ -89,10 +89,9 @@ Steps cite these standards by name; load the Details file when one is listed.
 **Objective**: Create or update example files demonstrating each capability.
 
 1. Pick one scenario per capability per **example-standards** (walkthrough: [create-examples-and-references.md](examples/create-examples-and-references.md)).
-2. Reproduce the template's headings, field order, and statuses per **example-standards**; label any abridged output.
-3. Create one `.md` per scenario under `examples/`, reproducing the file skeleton in **example-standards**.
-4. Validate the set per **example-standards**, then run `check_artifacts.py` from `review-skill` with the template's fields.
-5. Measure per **size-limits**; over → **size-remediation**.
+2. Reproduce the template's headings, field order, and statuses per **example-standards**, one `.md` per scenario under `examples/`; label any abridged output.
+3. Validate the set per **example-standards**, then run `check_artifacts.py` from `review-skill` with the template's fields.
+4. Measure per **size-limits**; over → **size-remediation**.
 </create-skill-examples>
 
 <create-skill-references>
@@ -103,7 +102,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 3. Create one `.md` per topic with a title, the rubric, and a cross-reference to its capability.
 4. Emit every template as a literal fenced skeleton with fixed field order and required labels.
 5. Check each file: skeletons literal, within **size-limits**; over → **size-remediation**.
-6. Route each reference from its knowledge entry or a guide row; step-tied files also route inline.
+6. Route each reference per **section-semantics** — inline from its step or a guide row, never both under the same key.
 </create-skill-references>
 
 <create-skill-scripts>
@@ -127,12 +126,11 @@ Steps cite these standards by name; load the Details file when one is listed.
 **Objective**: Edit an existing skill by reshaping it to meet the request — refactor existing elements before appending.
 
 1. Inventory and count the skill: capabilities, steps, knowledge rows, rules, guide rows, examples, references, chars.
-2. Triage intent per **reference/edit-skill-procedure.md**; treat every change as a refactor candidate first.
-3. Categorize each change per the refactor-first, change-type, absorption, funding, and edit-discipline rules in **reference/edit-skill-procedure.md**.
-4. Route each change to the mapped create-* capability in existing-file mode.
-5. Run the ripple checklist after renames, removals, merges, or inlining.
-6. Run **validate-created-skill** after each change; revert on a Blocker 🔴 and redo.
-7. Re-measure per **size-limits**, report the element delta ledger, and report findings per **severity-levels**.
+2. Triage intent and categorize each change per **reference/edit-skill-procedure.md** — refactor-first, change-type, absorption, funding, edit-discipline.
+3. Route each change to the mapped create-* capability in existing-file mode.
+4. Run the ripple checklist after renames, removals, merges, or inlining.
+5. Run **validate-created-skill** after each change; revert on a Blocker 🔴 and redo.
+6. Re-measure per **size-limits**, report the element delta ledger, and report findings per **severity-levels**.
 </edit-skill>
 
 </capabilities>
