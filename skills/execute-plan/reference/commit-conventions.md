@@ -12,5 +12,5 @@ Small-step commit rules applied throughout execution:
 | Commit identity | Hashes, message wording, and commit counts are not contractual — never compare them to the plan; record the actual range |
 | Checkpoint | Before the first edit and before any deletion, create `git update-ref refs/checkpoints/step-<n> HEAD`; report the ref so the user can restore |
 | Push gating | Never push to remote without explicit user confirmation (see **request-push-approval**) |
-| PR creation | When the user asks for a PR, apply **create-pull-request** — it resolves the PR conventions via **resolve-conventions**; never reuse a generic title or body |
+| PR creation | When the user asks for a PR, apply **reference/open-pull-request.md** — it resolves the PR conventions via **resolve-conventions**; never reuse a generic title or body |
 | Pre-commit check | Commit only after the step's validation checkpoint (tests/lint) passes |

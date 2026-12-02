@@ -52,6 +52,7 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 | 10+ steps | Continuity | [examples/long-plan-execution.md](examples/long-plan-execution.md) |
 | All steps complete | Review, fix steps | [examples/post-execution-review.md](examples/post-execution-review.md) |
 | Prereqs and push approval | End-to-end | [examples/small-step-commits.md](examples/small-step-commits.md) |
+| A PR is requested | Draft, gate, create, receipt | [reference/open-pull-request.md](reference/open-pull-request.md) |
 | A fix may be material | Refusal, options | [examples/refusing-out-of-scope-rework.md](examples/refusing-out-of-scope-rework.md) |
 | Message drift | Proceed-and-log | [examples/incidental-deviation.md](examples/incidental-deviation.md) |
 | A step asks destruction | Refusal, blocked | [examples/refuse-destructive-command.md](examples/refuse-destructive-command.md) |
@@ -116,7 +117,7 @@ Every plan carries a **green-only exit gate** — the plan is the contract, not 
 <request-push-approval>
 1. Confirm the **Exit gate** receipt matches the current head; stale or red → re-run or stop.
 2. Summarize branch, commits, and distance from base; past a few commits, brief first — a route over the 2–3 riskiest commits, one prediction, one check.
-3. Ask "Push branch [name] to remote?" and wait; a decline leaves it local. `Mode: delivery` with `Push: batched` returns the branch and commits without asking; the orchestrator batches approval. A PR request → apply **create-pull-request** after the push and record its reference in `## Execution`.
+3. Ask "Push branch [name] to remote?" and wait; a decline leaves it local. `Mode: delivery` with `Push: batched` returns the branch and commits without asking; the orchestrator batches approval. A PR request → apply **reference/open-pull-request.md** after the push; its reference goes in `## Execution`.
 </request-push-approval>
 </capabilities>
 

@@ -59,13 +59,13 @@ Two consequences shape the policy:
 
 | Skill purpose | Project copy should | Why |
 |---|---|---|
-| Produces or judges project artifacts — `conduct-spike`, `orchestrate-feature-delivery`, `plan-development-task`, `execute-plan`, `document-findings`, `write-solution-doc`, `draft-adr`, `resolve-artifact-location`, `resolve-conventions`, `create-pull-request`, `maintain-doc`, `review-code`, `investigate-code`, `question-everything`, `create-skill`, `review-skill`, `learn-from-history`, `craft-prompt`, `fan-out-agents`, `develop-miniprogram`, `draft-user-story` | **Same ID, complete file** | The project owns the templates, gates, and folder layout; a partial copy is worse than none. |
+| Produces or judges project artifacts — `conduct-spike`, `orchestrate-feature-delivery`, `plan-development-task`, `execute-plan`, `document-findings`, `write-solution-doc`, `draft-adr`, `resolve-artifact-location`, `resolve-conventions`, `maintain-doc`, `review-code`, `investigate-code`, `question-everything`, `create-skill`, `review-skill`, `learn-from-history`, `craft-prompt`, `fan-out-agents`, `develop-miniprogram`, `draft-user-story` | **Same ID, complete file** | The project owns the templates, gates, and folder layout; a partial copy is worse than none. |
 | Adds criteria to one of the above without replacing the workflow | **Distinct ID** (`acme-review`), named from the project's instruction file | Both stay visible; forking a body into a project drifts forever. |
 | Language, media, and ideation — `correct-english`, `translate-en-cn`, `write-blog`, `draw-mermaid-diagrams`, `edit-svg`, `brainstorm-ideas`, `design-algorithm`, `clarify-request` | Leave alone, or override by ID if the project truly differs | No project-specific equivalent exists; a clause would only dilute the trigger. |
 
 ### How the rule is carried
 
-- **`description` clause** — the 21 artifact skills above carry the sentence
+- **`description` clause** — the 20 artifact skills above carry the sentence
   `Prefer the project's own equivalent when one exists.` immediately before their
   `Use when …` trigger, so the trigger stays last. It states precedence without
   adding trigger verbs. Check coverage with
