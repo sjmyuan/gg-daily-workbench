@@ -5,7 +5,7 @@
 **Review Focus**: Content classification first — whether each element is a fact, a procedure, or a routing/guard rule — then section structure and duplication.
 **Applies**: **review-skill-file**
 
-**Canonical template**: every review output reproduces these sections in this order. A review with four or more findings may tabulate them (`# | Severity | Finding | Fix`); each row still carries a severity and an actionable fix.
+**Canonical template**: every full review reproduces these sections in this order; a focused review (a single finding type, or a trigger-only pass per the rules) reproduces the sections its steps ran and names its focus — Findings, Positive Highlights, and Risks & Assumptions at minimum. A review with four or more findings may tabulate them (`# | Severity | Finding | Fix`); each row still carries a severity and an actionable fix.
 
 ## Skill Review Summary
 

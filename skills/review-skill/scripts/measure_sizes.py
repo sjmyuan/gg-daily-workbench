@@ -176,9 +176,12 @@ def diff(a: Path, b: Path) -> None:
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] in ("-h", "--help"):
+    if argv and argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
+    if not argv:
+        print(__doc__, file=sys.stderr)
+        return 2
     if argv[0] == "--diff":
         if len(argv) != 3:
             print("usage: measure_sizes.py --diff <before> <after>", file=sys.stderr)

@@ -24,7 +24,7 @@ structural-integrity-gate violation.
 
 ## Findings
 
-### 🔴 Blocker
+### 🚫 Blocker
 
 #### Suspected line-merging — revert and redo (structural-integrity gate)
 - **File**: [SKILL.md](SKILL.md) — whole file
@@ -36,7 +36,7 @@ structural-integrity-gate violation.
   gate; a line-drop without a proportional char-drop is gaming.
 - **Impact**: Context consumption stays ~75% over budget while the file
   *looks* compliant; the hidden step-vs-rule-vs-fact structure is lost.
-- **Action**: 🔴 Blocker — **revert and redo**. Restore the merged lines to
+- **Action**: 🚫 Blocker — **revert and redo**. Restore the merged lines to
   one line = one idea, then reduce chars with a real lever (re-encode the
   rule list as a decision table; extract the migration-rules rubric and
   command reference into `reference/`). Do not accept the file until the
@@ -83,7 +83,7 @@ structural-integrity-gate violation.
   scales with characters, not lines.
 
 ## Recommended Next Steps
-1. Revert the merged/stuffed lines to one line = one idea. *(Resolves the 🔴 Blocker)*
+1. Revert the merged/stuffed lines to one line = one idea. *(Resolves the 🚫 Blocker)*
 2. Re-encode the rule list as a decision table and extract the
    migration-rules rubric + command reference into `reference/` to bring
    chars under 12,000. *(Resolves the char-budget 🟡)*

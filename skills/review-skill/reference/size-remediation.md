@@ -14,8 +14,8 @@ Before reducing, snapshot the structure: `count(<capabilities>)`, `count(steps p
 
 After reducing, re-measure and apply the gate:
 - **Pass** — char count dropped meaningfully AND structure preserved (same counts, or a structural drop matched by a real dedup-driven char drop).
-- **🔴 Blocker — revert and redo** — lines dropped but chars barely moved (line-merging/gaming): restore one-line-one-idea, then reduce with a real lever below.
-- **🔴 Blocker** — any line now bundles 2+ former bullets/steps (line-stuffing): split back to one line = one idea.
+- **🚫 Blocker — revert and redo** — lines dropped but chars barely moved (line-merging/gaming): restore one-line-one-idea, then reduce with a real lever below.
+- **🚫 Blocker** — any line now bundles 2+ former bullets/steps (line-stuffing): split back to one line = one idea.
 
 Run `scripts/measure_sizes.py` before and after to compare (it reports chars, lines, structural counts, and stuffed-line hits; `--diff` flags gaming).
 
@@ -32,34 +32,34 @@ Apply each lever before the next; stop once the char budget is met.
 4. Doctrine owned by another skill is never deep-linked — write a scoped local slice with a `Scope:` header (see the link self-containment rule).
 
 ### Cut weight — eliminate, don't shrink
-4. Delete meta-narration ("this capability…", "note that"), why-explanations, redundant preambles, low-value edge cases.
-5. Run the "So what?" test on every line; delete lines that fail.
-6. Never drop required artifact fields, status vocabulary, or schema labels to meet a budget. Remove decorative separators (`---`), duplicated prose, and summarized non-schema sections first; an over-budget example missing a required field is still a 🔴 Major.
+5. Delete meta-narration ("this capability…", "note that"), why-explanations, redundant preambles, low-value edge cases.
+6. Run the "So what?" test on every line; delete lines that fail.
+7. Never drop required artifact fields, status vocabulary, or schema labels to meet a budget. Remove decorative separators (`---`), duplicated prose, and summarized non-schema sections first; an over-budget example missing a required field is still a 🔴 Major.
 
 ### Redistribute — move content, don't cut it (fixes the per-file budget)
-6. **Extract to `reference/`** — Move large rubrics, tables, criteria, or API lists out of `<knowledge>` and out of capability steps into `reference/*.md`;
+8. **Extract to `reference/`** — Move large rubrics, tables, criteria, or API lists out of `<knowledge>` and out of capability steps into `reference/*.md`;
    leave a one-line pointer in `<knowledge>` plus a `<context-loading-guide>` row.
-7. **Two-stage extraction** — If a chunk is too big even for one reference file, move it capabilities → `<knowledge>` (as tables) → `reference/`; each hop shrinks SKILL.md further.
-8. **Extract sub-procedures** — If a capability step is itself a long procedure, lift it into a reference procedure file with a pointer back.
-9. **Split into a new skill** — If the chunk has its own trigger scenarios, knowledge, and examples and does not need shared state,
+9. **Two-stage extraction** — If a chunk is too big even for one reference file, move it capabilities → `<knowledge>` (as tables) → `reference/`; each hop shrinks SKILL.md further.
+10. **Extract sub-procedures** — If a capability step is itself a long procedure, lift it into a reference procedure file with a pointer back.
+11. **Split into a new skill** — If the chunk has its own trigger scenarios, knowledge, and examples and does not need shared state,
    extract it into its own skill with its own budget.
    Use only when genuinely standalone — otherwise you add cross-skill overhead without removing context.
 
 ### Reduce — the only true context-cost fix (cuts total chars)
-10. **Dedupe** — Remove content restated elsewhere: rules re-stating capabilities, capability preambles re-describing delegated skills
+12. **Dedupe** — Remove content restated elsewhere: rules re-stating capabilities, capability preambles re-describing delegated skills
     ("per X" instead of 5 lines), when-to-use re-stating the description, knowledge re-stating reference files.
-11. **Merge related capabilities** — Collapse 2–3 small capabilities into one to remove objective/preamble boilerplate and repeated "load X" first-steps.
+13. **Merge related capabilities** — Collapse 2–3 small capabilities into one to remove objective/preamble boilerplate and repeated "load X" first-steps.
     Legitimate only when real chars are cut (deduped content) — never just joined lines.
-12. **Trim steps** — Drop edge cases, meta-commentary, and "why" explanations; keep only imperative steps.
-13. **Tables over prose** — Convert repetitive bullet lists into compact tables, especially in `<knowledge>`.
-14. **Condense knowledge** — Replace prose entries with a one-line pointer plus a compact table.
-15. **Cut optional material** — Drop duplicated or low-value examples; trim a rule that restates a step, never the routing rule.
+14. **Trim steps** — Drop edge cases, meta-commentary, and "why" explanations; keep only imperative steps.
+15. **Tables over prose** — Convert repetitive bullet lists into compact tables, especially in `<knowledge>`.
+16. **Condense knowledge** — Replace prose entries with a one-line pointer plus a compact table.
+17. **Cut optional material** — Drop duplicated or low-value examples; trim a rule that restates a step, never the routing rule.
 
 ### Escalate — when reduction is exhausted
-16. **Accept and flag** — Hub-scope skills may legitimately stay over budget after dedupe; record the residual overrun per the severity table as a known trade-off.
-17. **Surface the decision** — Present split-vs-accept as an ⚠️ Inconsistency for the user to decide; do not silently pick.
+18. **Accept and flag** — Hub-scope skills may legitimately stay over budget after dedupe; record the residual overrun per the severity table as a known trade-off.
+19. **Surface the decision** — Present split-vs-accept as an ⚠️ Inconsistency for the user to decide; do not silently pick.
 
-## Anti-patterns — never suggest; flag as 🔴 Blocker
+## Anti-patterns — never suggest; flag as 🚫 Blocker
 - **Merging bullet steps into one sentence** — hides step structure, kills one-step-one-line scanability, only games the line count. Revert and redo with a real lever.
 - **Line-merging** — joining short lines into long ones to pass the line budget; detected when lines drop but chars barely do.
 - **Cutting structural sections** — never remove `<when-to-use-this-skill>`, capability definitions, or other required sections.

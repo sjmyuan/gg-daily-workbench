@@ -16,7 +16,7 @@ Read the file and map constructs to skill targets:
 | Inline capability steps | capabilities with action-verb names |
 | `<rules>` | rules (when → capability routing) |
 
-## Expected Output
+## Expected Output (abridged — full walkthrough in [create-skill-file.md](create-skill-file.md))
 `skills/<extracted-name>/SKILL.md` with the source content restructured into proper sections, plus a delegation agent file that calls the new skill.
 
 Key moves:

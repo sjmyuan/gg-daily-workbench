@@ -1,4 +1,3 @@
-````markdown
 # Example: Clean Skill Review (Near-Passing)
 
 **Scenario**: Review of `skills/commit-message-writer/SKILL.md` — a skill that guides an AI agent to produce consistent, well-formed git commit messages.
@@ -65,4 +64,3 @@
 3. Rewrite the breaking-change rule to explicitly name the capability. *(Resolves 🟢 nit)*
 
 One minor structural fix required; otherwise ready for production use.
-````

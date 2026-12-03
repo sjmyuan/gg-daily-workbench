@@ -1,1 +1,3 @@
 **/*.pyc
+**/skills/write-annual-review/
+**/annual-review-writer*.md

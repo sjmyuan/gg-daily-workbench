@@ -43,4 +43,5 @@ Ask of every step: would a competent expert need this instruction?
 ## Behavioral evidence
 
 The author-side test compares output with and without the skill on representative tasks. A reviewer
-cannot run it: check whether the skill or its author claims a result. No claim → 🟢 Nit, never a blocker.
+cannot run it: check whether the skill or its author claims a result; no claim and none on record → 🟡 Minor
+per **behavioral-evidence**'s table — never 🟢.

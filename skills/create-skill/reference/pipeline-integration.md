@@ -1,5 +1,7 @@
 # Pipeline Integration Design
 
+Scope: the author-side integration obligations (owner); `review-skill`'s copy is the reviewer slice and never diverges in a point or severity.
+
 Used by **create-skill-file** (step 12) and **validate-created-skill** (check 14).
 
 When a skill is part of a multi-skill pipeline (one skill's output is consumed by another), verify these 5 integration points:

@@ -1,4 +1,3 @@
-````markdown
 # Example: Trigger-Correctness Violation
 
 **Scenario**: Review of `skills/sql-query-builder/SKILL.md` — a skill that helps an AI agent build, review, and optimize SQL queries.
@@ -67,4 +66,3 @@ The `description` covers only one of four activation scenarios, causing the skil
 1. Rewrite the frontmatter `description` trigger phrase to cover all four scenarios. *(Resolves 🔴 Major — under-coverage)*
 2. Rewrite bullet 3 in `<when-to-use-this-skill>` to include an explicit intent verb. *(Resolves 🔴 Major — vague scope check)*
 3. Decide whether explanation/understand is in scope; add or remove the corresponding phrase from `description`. *(Resolves 🟡 Minor — over-triggering)*
-````

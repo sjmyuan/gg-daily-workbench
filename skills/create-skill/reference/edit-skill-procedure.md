@@ -144,6 +144,6 @@ A rename or removal must update every mention in the edited skill and its declar
 - Rewrite the smallest section that must change; never regenerate a passing file.
 - Never add a second template to avoid editing the owner; extend the owner file.
 - Separate introduced from pre-existing findings; report both, but do not let a pre-existing budget failure block a scoped consistency fix.
-- Validate after each logical change; revert to the last valid state on a Blocker 🔴.
+- Validate after each logical change; revert to the last valid state on a Blocker 🚫.
 - Re-measure every changed file per **size-limits**; apply **size-remediation** (lever order + structural-integrity gate) when over budget.
 - When size remediation is the goal, never let extraction raise the total element count.

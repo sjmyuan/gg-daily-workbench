@@ -1,5 +1,7 @@
 # Script and CLI Policy
 
+Scope: the reviewer's script-and-CLI check — the anti-pattern severities; `create-skill`'s copy owns the decision order and the contract, and neither diverges in a rule or severity.
+
 Used by **create-skill-scripts**, **validate-created-skill** (tooling step), and **review-skill-file** (tooling step).
 
 Prefer a maintained CLI. Add a script only when no CLI produces the result.

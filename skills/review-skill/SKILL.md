@@ -5,7 +5,7 @@ description: Review skill files (SKILL.md) for content classification, structure
 
 <when-to-use-this-skill>
 - User asks to review or diagnose a skill file (SKILL.md) before improving it — review only; edits go to `create-skill`
-- User asks whether a skill's structure, content classification, section placement, or duplication is correct
+- User asks whether a skill's structure, content classification, section placement, duplication, or example-set agreement is correct
 - User asks whether a skill will trigger or activate correctly, or whether its description matches its scenarios
 - User asks whether a skill's name or capability names follow naming conventions
 - User asks whether a skill's scripts or CLI invocations are justified and safe
@@ -83,7 +83,7 @@ Steps cite these standards by name; load the Details file when one is listed.
    e. Scope contradiction between `description` and when-to-use → 🔴 Major.
 4. **Run the structural checklist** — one mechanical pass, every item delegating to its reference:
    a. Sections present and in order per **reference/section-semantics.md**; missing → 🔴, out of order → 🟡.
-   b. Size per **reference/size-limits.md**, remedies per **reference/size-remediation.md**; line or step merging → 🔴 Blocker.
+   b. Size per **reference/size-limits.md**, remedies per **reference/size-remediation.md**; line or step merging → 🚫 Blocker.
    c. `<rules>` present, rubrics extracted.
    d. `<context-loading-guide>` against the six routing rules per **reference/section-semantics.md** — decision-point keys, a mandatory first read, `Provides` answering a question, one owner per route, every on-demand file resolvable, grouped when large; run `scripts/check_context_routing.py`.
    e. Skill and capability names take verbs, knowledge names take noun phrases — **reference/naming-conventions.md**.
@@ -109,7 +109,7 @@ Steps cite these standards by name; load the Details file when one is listed.
     c. Contract met: path and name, shebang, usage docstring, exit codes, stable field-named output; gaps per its anti-pattern table.
     d. Each script named by a capability step and declared in the layout; orphan → 🔴 Major.
     e. CLI steps detect availability, state a fallback, and check the exit code.
-13. Verify completeness: every finding carries a severity, and both **Positive Highlights** and **Risks & Assumptions** are present and specific.
+13. Verify completeness: every finding carries a severity; **Positive Highlights** and **Risks & Assumptions** are present and specific; a full review closes with the **Growth Audit** count line.
 </review-skill-file>
 
 </capabilities>

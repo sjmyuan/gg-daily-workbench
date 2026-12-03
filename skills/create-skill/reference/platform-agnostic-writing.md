@@ -1,5 +1,7 @@
 # Platform-Agnostic Writing
 
+Scope: the author-side portability rules (owner); `review-skill` carries the same rules plus finding severities.
+
 Used by **create-skill-file** (step 10) and **validate-created-skill** (check 8).
 
 Skills must be portable across AI platforms:

@@ -1,5 +1,7 @@
 # Action-Verb Naming Convention
 
+Scope: the author-side naming rules (owner); `review-skill` carries the same rules plus finding severities.
+
 Used by **collect-skill-requirements** (step 2), **create-skill-file** (steps 5 and 8), and **validate-created-skill** (check 5).
 
 ## Skill names (kebab-case)

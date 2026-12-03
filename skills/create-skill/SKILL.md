@@ -53,7 +53,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 
 1. Run `clarify-request`'s intake gate, else fill its record from step 2's fields.
 2. Fill that record with **name** (action verb), **description**, **when-to-use**, **capabilities** (contractual or judgment per **empowerment-model**), **knowledge**, **rules**, **examples**, **references** — from supplied materials.
-3. Set the gate state and one `Assumption (user-accepted, unverified)` per default; `BLOCKED` → write no file.
+3. Set the gate state (`ACCEPTED` or `BLOCKED`) and one `Assumption (user-accepted, unverified)` per default; `BLOCKED` → write no file.
 4. Validate: every inference is a field or a labeled assumption; every capability has a regime; name, description, and triggers agree.
 </collect-skill-requirements>
 
@@ -90,7 +90,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 
 1. Pick one scenario per capability per **example-standards** (walkthrough: [create-examples-and-references.md](examples/create-examples-and-references.md)).
 2. Reproduce the template's headings, field order, and statuses per **example-standards**, one `.md` per scenario under `examples/`; label any abridged output.
-3. Validate the set per **example-standards**, then run `check_artifacts.py` from `review-skill` with the template's fields.
+3. Validate the set per **example-standards**, then run `check_artifacts.py` from `review-skill` with the template's fields; tool absent → state the machine check did not run per **example-standards**.
 4. Measure per **size-limits**; over → **size-remediation**.
 </create-skill-examples>
 
@@ -129,7 +129,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 2. Triage intent and categorize each change per **reference/edit-skill-procedure.md** — refactor-first, change-type, absorption, funding, edit-discipline.
 3. Route each change to the mapped create-* capability in existing-file mode.
 4. Run the ripple checklist after renames, removals, merges, or inlining.
-5. Run **validate-created-skill** after each change; revert on a Blocker 🔴 and redo.
+5. Run **validate-created-skill** after each change; revert on a Blocker 🚫 and redo.
 6. Re-measure per **size-limits**, report the element delta ledger, and report findings per **severity-levels**.
 </edit-skill>
 
@@ -144,5 +144,5 @@ Steps cite these standards by name; load the Details file when one is listed.
 <rule>When the user asks to edit or improve an existing skill, use **edit-skill**; run an open-ended "improve" through `review-skill` first per **reference/edit-skill-procedure.md**.</rule>
 <rule>When an edit would add an element, apply **refactor-first** — reshape an existing rule, capability, knowledge row, reference, or example to carry it; append only when none can.</rule>
 <rule>When the user asks for a read-only review of an existing skill file, delegate to the `review-skill` skill instead.</rule>
-<rule>When a capability step needs automation, use **create-skill-scripts** — pick an installed CLI before a script, and Python 3 stdlib before any other language.</rule>
+<rule>When a capability step needs automation, use **create-skill-scripts**.</rule>
 </rules>

@@ -7,7 +7,7 @@ Used by **validate-created-skill** (step 1). Run the checks in order and report 
 | 1 | Every element classifies per **content-model**: no fact carrying an order, no procedure that only forbids, no guard describing work. | 🔴 Major |
 | 2 | Adequacy and justification gates per **content-model**: an unstated inferable fact, an objective no step produces, a missing guard, and any element whose removal breaks nothing. | 🟡 Minor (missing guard for a known misapplication: 🔴 Major) |
 | 3 | Sections present and in order: frontmatter, when-to-use, knowledge, capabilities, rules. | 🔴 Major (order: 🟡 Minor) |
-| 4 | Each element sits in its class section; knowledge holds facts and judgment, rubrics extracted, guide written per **section-semantics**' *Context-loading guide* — decision-point keys, a mandatory first read, `Provides` answering a question, one owner per route, every on-demand file resolvable and grouped when large; a reference earns existence by size or load timing, never tidiness. Run `review-skill`'s `check_context_routing.py`. | 🔴 Major |
+| 4 | Each element sits in its class section; knowledge holds facts and judgment, rubrics extracted, guide written per **section-semantics**' *Context-loading guide* — decision-point keys, a mandatory first read, `Provides` answering a question, one owner per route, every on-demand file resolvable and grouped when large; a reference earns existence by size or load timing, never tidiness. Run `review-skill`'s `check_context_routing.py`; if absent, check the six routing rules manually and state that the machine check did not run. | 🔴 Major |
 | 5 | Skill and capability names use action verbs; capabilities hold ordered steps, or judgment content under a judgment regime; no embedded reference data or constraint bullets. | 🔴 Major |
 | 6 | `description` scores ≥9 per **description-quality** and covers every when-to-use scenario both ways. | 🟡 Minor for 6–8 · 🔴 Major for ≤5 |
 | 7 | Prose follows **writing-style**. | 🟡 Minor when systematic in one file · 🔴 Major when pervasive across files |
@@ -31,7 +31,7 @@ Used by **validate-created-skill** (step 1). Run the checks in order and report 
 1. Snapshot the structure before judging size: capability count, step count, knowledge rows, rule count, guide rows.
 2. Fall back to checks 1–2 when a structural fix changed meaning — a tidier section is not a corrected class.
 3. Re-measure after every fix; compare with `--diff` to confirm chars dropped without step or line merging.
-4. Revert to the last valid state on a 🔴 Blocker and redo with a real lever.
+4. Revert to the last valid state on a 🚫 Blocker and redo with a real lever.
 5. Stop when the gates pass; do not keep trimming a passing file.
 6. Separate **introduced** from **pre-existing** findings; report both, but never block a scoped fix on a pre-existing budget failure.
 7. When artifact templates exist, run `review-skill`'s `check_artifacts.py` with the template's field and zone lists before the manual checks; if the tool is absent, say so in the report.
@@ -40,5 +40,5 @@ Used by **validate-created-skill** (step 1). Run the checks in order and report 
 ## Structural-integrity gate
 
 - Chars are the only size gate; a passing reduction also keeps one line = one idea.
-- Lines dropped while chars barely moved (line-merging) → 🔴 Blocker: restore the structure and redo.
-- Any line bundling 2+ former steps → 🔴 Blocker: split back to one line per step.
+- Lines dropped while chars barely moved (line-merging) → 🚫 Blocker: restore the structure and redo.
+- Any line bundling 2+ former steps → 🚫 Blocker: split back to one line per step.
