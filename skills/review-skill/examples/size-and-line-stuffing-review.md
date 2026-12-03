@@ -8,6 +8,12 @@ file "fits the 150-line budget."
 only size gate) is met, and whether lines were merged to dodge it.
 **Applies**: **review-skill-file**
 
+**Reporting**: Size-focused review — each finding type may report in
+full here. A full review instead compresses per the size-limits
+reporting-volume rule: the 🚫 Blocker reports individually with the
+char-budget and long-line counts folded into it as counts — one size
+finding per file.
+
 ## Skill Review Summary
 
 **Scope**: `skills/database-migration/SKILL.md` — full skill file

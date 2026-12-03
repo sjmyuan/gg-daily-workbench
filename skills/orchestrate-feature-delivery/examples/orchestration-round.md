@@ -90,5 +90,5 @@ Per **delivery-layout**'s branch conventions, the executor returns the branch un
 
 ## 7. Next actions
 
-Verify F2 + F3 plan files, then execute both in parallel (develop-ready, no conflict); apply **verify-cell** to each on completion. With F1 **done**, F2 and F3 are now merge-ready.
+Verify F2 + F3 plan files, then execute both in parallel (develop-ready, no conflict); apply **verify-cell** to each on completion. With F1 **done**, F2 and F3 are no longer merge-blocked — each becomes merge-ready on passing **verify-cell**.
 F4 cells remain wave-2 until F2 + F3 merge. All status changes landed in the index before the next round was dispatched.

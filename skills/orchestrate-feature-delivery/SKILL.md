@@ -1,6 +1,6 @@
 ---
 name: orchestrate-feature-delivery
-description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing ADRs, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, or reworking delivered or reverted code.
+description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, or reworking delivered or reverted code.
 ---
 
 <when-to-use-this-skill>
@@ -137,7 +137,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> A dispatch names the resolved agent, its role skill, and `Mode: delivery`; no role resolves silently, and no dispatched agent asks the user. </rule>
 <rule> An agent stalls, asks, or fails → **agent-recovery**; escalate only on a listed trigger, with the attempt trail. </rule>
 <rule> A plan returns → **plan-intake-check**; execution completes → **verify-cell**; no **done** without a gate or waiver. </rule>
-<rule> A verified plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
+<rule> An intake-passed plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>
 <rule> Any investigation starts at **triage-issue** — answer from the record and read a bounded file yourself; dispatch when it spans areas or needs isolation. </rule>

@@ -1,6 +1,6 @@
 # Test Quality
 
-Rules that keep planned tests honest. Loaded by the "Write Focused Tests" step and the plan-quality checklist.
+Rules that keep planned tests honest. Applied when writing or validating any test step (the **test-quality** rule), and via **test-strategy** and **plan-rubric**.
 
 A test exists to catch a specific break. Two principles govern everything:
 

@@ -155,25 +155,15 @@
 
 | Driver | Option 1: JWT (status quo) | Option 2: Sessions | Option 3: JWT + denylist |
 |---|---|---|---|
-| Immediate revocation | ❌ (knock-out) | ✅ | ✅ |
-| SOC 2 audit logging | ⚠️ | ✅ | ✅ |
-| SPA-friendly | ✅ | ✅ | ✅ |
-| Statelessness | ✅ | ❌ | ⚠️ |
-| SSO readiness | ✅ | ⚠️ | ✅ |
+| `HC 1` Immediate revocation | ❌ (knock-out) | ✅ | ✅ |
+| `HC 2` SOC 2 audit logging | ⚠️ | ✅ | ✅ |
+| `SP 1` SPA-friendly | ✅ | ✅ | ✅ |
+| `SP 2` Statelessness | ✅ | ❌ | ⚠️ |
+| `SP 3` SSO readiness | ✅ | ⚠️ | ✅ |
 
 > JWT (status quo) is eliminated by the revocation hard constraint. Sessions satisfy all hard constraints but compromise statelessness. JWT + Redis denylist satisfies all hard constraints and strikes the best balance on soft preferences — it preserves most statelessness (Redis is lightweight) and keeps SSO readiness.
 >
-> Here's the elimination tree that visualizes the reasoning:
->
-> ```mermaid
-> flowchart TD
->     All["All options"] --> A["Option 1: JWT - status quo"]
->     All --> B["Option 2: Sessions"]
->     All --> C["Option 3: JWT + Redis denylist"]
->     A -->|"fails immediate revocation knock-out"| X1["Eliminated"]
->     B -->|"compromises statelessness"| X2["Weaker fit"]
->     C -->|"passes all hard constraints"| W["Chosen: Option 3"]
-> ```
+> No comparison diagram this time: each knock-out is a plain matrix row, and the tree would only restate them — the table carries the numbers.
 
 **User confirms**: JWT + Redis denylist.
 

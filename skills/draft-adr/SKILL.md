@@ -82,7 +82,7 @@ A diagram is judged by what it carries, not by node count: nodes name technology
 </evaluate-options>
 
 <detail-options-tech>
-1. Determine the evidence base: investigation notes or citations (e.g., from a `conduct-spike` ADR) and code accessibility.
+1. Determine the evidence base: investigation notes or citations (e.g., from a spike's ADR) and code accessibility.
 2. If no evidence but code is accessible, build an evidence map via `investigate-code`: entry points, key locations with `file:line`, call chains.
 3. Number every required change `C1`, `C2`, … per option; reuse those numbers in the option card and the implementation plan.
 4. Draw each option's target-state view per **reference/diagram-contract.md** — its own diagram when the topology changes, the shared topology plus a delta strip for a substitute. Mark nodes NEW / CHANGED / REMOVED; add sequence diagram(s) for the changed flow with the failure path, or `none new`.
@@ -121,5 +121,5 @@ A diagram is judged by what it carries, not by node count: nodes name technology
 <rule>When the user corrects confirmed content or reveals new context, apply **sync-diagrams** to update affected diagrams and add new ones.</rule>
 <rule>When explaining context or a solution, draw the matching diagram without being asked — mechanics via `draw-mermaid-diagrams`, content per **reference/diagram-contract.md**.</rule>
 <rule>Never present an option without its mechanism flow, its target-state view, and — when code is accessible — a change set whose every entry carries a real diff; no guard, retry, or timeout without the driver or failure it answers.</rule>
-<rule>When the problem restatement or the completed ADR goes for confirmation, brief first: a route over the 2–3 items that carry the decision, one prediction, one self-check — never present a large artifact cold.</rule>
+<rule>When the problem restatement or the completed ADR goes for confirmation, apply the owning step's brief first — never present a large artifact cold.</rule>
 </rules>

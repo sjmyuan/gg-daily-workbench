@@ -30,7 +30,7 @@ A step that is deliberately not executed:
 
 1. Read the active plan, its statuses, and `context.md` `## Amendments`.
 2. Freeze every ✅ step and its notes byte-for-byte.
-3. Insert new steps **before the Exit gate** — the gate keeps its number and the last position. Use the next free letter suffix on the step before it (`6a`, `6b`); append with the next number only while no Exit gate exists yet. File order is execution order; never renumber. New steps use the full six-field block from **plan-file-format**.
+3. Insert each new step where it is needed — never after the Exit gate, which keeps its number and the last position. Letter-suffix the neighbouring step (`3a`, `6b`); append with the next number only while no Exit gate exists yet. File order is execution order; never renumber. New steps use the full six-field block from **plan-file-format**.
 4. Mark obsolete pending steps `⏭ abandoned — <reason>`; keep the step's other fields and change only `Status`; never delete.
 5. Tighten the boundary freely; widen only with user ratification.
 6. Add one `## Amendments` row to `context.md`.

@@ -50,15 +50,15 @@ The original `plan.md` is never modified; the rework inherits the original bound
 **Must not change**: original **Must not change**, otherwise unchanged
 **Protected zones**: none added
 
-## Risk
-- Credential selection is the only cause of the retry failure → Step 1's failing test proves it; fallback: amend before Step 2.
-- **Expected to break first**: Step 1 — the retry path may need a seam before it can be tested.
-
 ## Done means
 | Criterion | Verification | Pass rule |
 |---|---|---|
 | Correct credentials selected on retry | payment-gateway tests | all pass |
 | No change outside the extended boundary | diff against `main` | no changes |
+
+## Risk
+- Credential selection is the only cause of the retry failure → Step 1's failing test proves it; fallback: amend before Step 2.
+- **Expected to break first**: Step 1 — the retry path may need a seam before it can be tested.
 
 ## Steps
 

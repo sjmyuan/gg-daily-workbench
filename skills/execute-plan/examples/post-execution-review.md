@@ -1,6 +1,6 @@
 # Plan Executor: Post-Execution Review Example
 
-**Scenario**: A 5-step refactoring plan finished standalone — **no independent gate follows** (not a delivery cell). Demonstrates **review-post-execution**: the full `review-code` pass, a fix inserted before the Exit gate, and a Minor logged. The plan file and context file remain the record.
+**Scenario**: A 5-step refactoring plan finished standalone — **no independent gate follows** (not a delivery cell). Demonstrates **review-post-execution**: the full `review-code` pass, a fix applied in place (logged as a deviation, no new step) with the Exit gate re-run, and a Minor logged. The plan file and context file remain the record.
 
 ## Context
 
@@ -34,40 +34,41 @@ Applying **review-code** to all changed files:
 - `DataValidatorTest.java` has one test for a valid record and none for a null record or an invalid ID.
 - **Disposition**: logged — a 🟡 never opens a fix step. The plan's tests are its deliverable; a coverage gap the request does not name stays an accepted gap.
 
-## Adding a Fix Step — before the Exit gate
+## Fixing In Place — and Re-Running the Gate
 
-The gate already ran, so its receipt is stale the moment anything changes. The fix goes in as `Step 4a`, ahead of Step 5, and the gate re-runs.
+**review-post-execution** step 3: the fix sits inside Step 2's objective (the validator it created), so the executor fixes and logs the deviation — it never writes a new step block. Only statuses and notes change in `plan.md` (per **track-plan** step 4); the plan's shape stays planner-owned.
 
+```markdown
+### Step 2: Move validation logic to DataValidator ✅
+**Objective**: Remove the inline validation block from DataImportedHandler
+**Files**: `application/service/DataImportedHandler.java`, `domain/validation/DataValidator.java`
+**Source**: copy · `application/service/DataImportedHandler.java:40-79` · ast-equal
+**Implementation**: deleted the 40-line inline validation block; all validation logic now lives in `DataValidator`.
+**Validation**: Handler compiles; existing handler tests pass — no regressions
+**Status**: ✅ Completed · commit `e4f5g6h7` · `Deviation: review fix — validateNotNull now runs first (review 🔴) · mvn -q compile · test 24/24`
 ```
-### Step 4a: Fix null-check ordering in DataValidator ⏳
-**Objective**: Ensure `validateNotNull` runs before any field access.
-**Files**: `domain/validation/DataValidator.java`
-**Source**: edit · n/a · behavior-equal
-**Implementation**: `validate()` calls `validateNotNull` first, then the id, name, and value checks — the null guard no longer runs after `record.getId()`.
-**Validation**: All existing tests still pass.
-**Status**: ✅ Completed
-```
+
+The commit carries the fix; the step's `Status` carries the one-line record — receipt, counts, and the deviation.
 
 ### Plan Status After the Fix
 
 ```
 ### Step 1: Create DataValidator class ✅
-### Step 2: Move validation logic to DataValidator ✅
+### Step 2: Move validation logic to DataValidator ✅  (review fix logged in Status)
 ### Step 3: Inject validator into DataImportedHandler ✅
 ### Step 4: Update handler tests ✅
-### Step 4a: Fix null-check ordering in DataValidator ✅
-### Step 5: Exit gate — lint, formatting, type check ✅  (re-run: build=0 · test=24/24 · lint=0)
+### Step 5: Exit gate ✅  (re-run: build=0 · test=24/24 · lint=0)
 ```
 
 ## Re-Running the Exit Gate
 
-The receipt must match the final tree, so Step 5 runs again after Step 4a. A green receipt from before the fix does not count.
+The gate already ran, so its receipt is stale the moment anything changes — the receipt must match the final tree. Step 5 runs again after the fix; its `Status` carries the fresh receipt. A green receipt from before the fix does not count.
 
 **Result**: no 🚫 Blockers or 🔴 Majors remain; two 🟢 Nits (variable naming) noted, not blocking.
 
 ## Final Summary
 
-All 6 steps completed ✅. Post-execution review resolved 1 🔴 Major (null-check ordering); the 🟡 coverage gap was logged, not stepped. Two 🟢 Nits noted.
+All 5 steps completed ✅. Post-execution review resolved 1 🔴 Major (null-check ordering) inline — no new step was inserted; the Exit gate was re-run and its receipt refreshed. The 🟡 coverage gap was logged, not stepped. Two 🟢 Nits noted.
 
 ## In a delivery cell
 

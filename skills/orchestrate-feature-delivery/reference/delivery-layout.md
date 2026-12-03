@@ -34,4 +34,4 @@ Execution agents commit locally and small-step; they push and open the PR only a
 - Pushing and PR creation are separate approvals.
 - The index records the branch up front, the PR reference (number/URL) and **head commit** from the executor handoff — pointers only; work history stays in `plan.md` / git.
 - Commit after each ✅ step, with no AI-related wording (see **execute-plan** commit-conventions).
-- A cell is **done** only after its PR merges with the recorded head commit included, or the user records a gate waiver; pushing alone is not done.
+- A cell is **done** per **reference/state-machine.md** — its PR merges with the recorded head commit included, or the user confirms it. A gate waiver never waives the merge; pushing alone is not done.

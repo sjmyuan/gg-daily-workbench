@@ -57,7 +57,7 @@ Commit `a1b2c3d` created locally. Not pushed.
 Step 1 Create CustomerValidator class ✅
 Step 2 Wire validator into CustomerService ⏳
 Step 3 Add unit tests for validator ⏳
-Step 4 Run lint, formatting and type checks ⏳
+Step 4 Exit gate ⏳
 ```
 
 ### Step 2: Wire Validator into CustomerService ✅
@@ -92,14 +92,14 @@ git commit -m "test(validation): cover CustomerValidator edge cases"
 ```
 Commit `i8j9k0l1` created locally. Not pushed.
 
-### Step 4: Validate Linting, Formatting and Type Checks ✅
+### Step 4: Exit gate ✅
 
-**Objective**: Confirm the change passes repo quality gates.
+**Objective**: Prove the build, full suite, and static checks are green on the final tree.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: run the gates; no edits.
-**Validation**: lint, format, type-check all clean.
-**Status**: ✅ Completed
+**Implementation**: run the gate commands discovered from `pom.xml` — build, full test suite, lint, format, type-check; no edits.
+**Validation**: `mvn -q compile` && `mvn test` && `mvn checkstyle:check` — all exit 0, zero failures.
+**Status**: ✅ Completed — `build=0 · test=26 passed, 0 failed · lint=0`
 
 Applying **commit-step**: step produced no code change — no commit needed.
 

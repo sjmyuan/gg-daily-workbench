@@ -138,6 +138,8 @@
 }
 ```
 
+**Errors** *(abridged)*: same error envelope as Check Stock — `INVALID_DELTA`, `UNAUTHORIZED`, `INSUFFICIENT_SCOPE`, `RATE_LIMITED`; full status-code table pattern shown there.
+
 ---
 
 #### 3. List Products (Admin Dashboard → Inventory Service)

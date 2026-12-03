@@ -69,7 +69,7 @@ Winner's driver-impact rows — the evidence and confidence the matrix abbreviat
 | `SP 2` | ✅ | 0 new components | ops review | verified |
 | `SP 3` | ✅ | $0 incremental | cost model | inferred |
 
-Change set: `C1` outbox table (`0042_webhook_outbox.sql`, new, verified) → `C2` insert in the event transaction (`dispatch.ts:41`, verified) → `C3` drain worker (`worker.ts`, new, inferred). Each carries verify and rollback rows in the Implementation Plan.
+Change set: `C1` outbox table (`0042_webhook_outbox.sql`, new, verified — pattern checked against `db/migrations/`) → `C2` insert in the event transaction (`dispatch.ts:41`, verified) → `C3` drain worker (`worker.ts`, new, inferred — no existing worker to read). Each carries verify and rollback rows in the Implementation Plan.
 
 **Gate result**:
 

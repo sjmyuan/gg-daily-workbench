@@ -54,8 +54,8 @@ Keywords "extract interface", "easier to mock" → **Refactor** (structural chan
 ### Step 2: Create the interface ⏳
 **Objective**: Declare the publisher contract with all current public methods.
 **Files**: `EventPublisher.java`
-**Source**: generate · n/a · behavior-equal
-**Implementation**: New interface — no prior source; signatures copied from the implementation.
+**Source**: copy · `EventPublisherImpl.java:18-52` · ast-equal
+**Implementation**: Extract the interface from the implementation's public methods; adaptation list: `interface` declaration, no method bodies.
 **Validation**: Interface compiles; signatures match `EventPublisherImpl`.
 **Status**: ⏳ Pending
 

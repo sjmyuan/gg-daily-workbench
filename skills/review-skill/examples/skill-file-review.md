@@ -18,6 +18,10 @@
 ## Findings
 
 Content findings are reported first: a misclassified element outranks a formatting defect in the same file.
+Size findings compress per the size-limits reporting-volume rule: one size finding per file (most severe,
+lesser folded in as counts), per-line violations as counts with one worst example, and 3+ same-type
+over-budget files as one finding with per-file rows; red lines (🚫 line-merging, >2× budget 🔴) report
+individually.
 
 ### 🔴 Major Issues
 

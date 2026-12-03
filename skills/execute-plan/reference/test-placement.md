@@ -11,4 +11,8 @@ Before writing any test code for a step, decide where tests belong — check exi
 | New test is a different level than the natural existing file (unit vs integration) | Create a file at the right level |
 | Existing test file is unfocused or bloated (mixed concerns) | Create a new focused test file |
 
+## Quality bar
+
+Assert real behavior: a test that fails only when a mock is present proves nothing. Mock assertions only for contract arguments, call counts, or ordering; run the real artifact and assert outputs, side effects, or exit codes. The planner-side bar (plan-development-task's **test-quality**) states this fully; apply it whenever the executor writes or extends tests.
+
 Reuse the existing test's fixtures and mocks instead of duplicating setup. Extending an existing test file is a test-only change for this plan's own tests — an incidental change under the **Scope Boundary**. Record the placement decision in the step's `Status` line.

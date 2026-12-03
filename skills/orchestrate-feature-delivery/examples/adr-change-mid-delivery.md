@@ -36,7 +36,7 @@ Rework mechanics — sibling file, append-only steps, execution — are walked t
 | order-service/F2 | 1234-f2-wallet | #42 (merged) | d4e5f6a | done | code-reviewer-A | deliveries/wallet-migration/order-service/wallet-service/ |
 | order-service/F2-r1 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/wallet-service/rework-2026-08-08.md |
 | api-gateway/F3 | 1234-f3-gateway | — | — | planned | planner-A | deliveries/wallet-migration/api-gateway/wallet-api-gateway/ |
-| order-service/F4 | 1234-f4 | — | d4e5f6a | in-progress | executor-B | deliveries/wallet-migration/order-service/order-wallet-integration/ |
+| order-service/F4 | 1234-f4 | — | e8f9a0b | in-progress | executor-B | deliveries/wallet-migration/order-service/order-wallet-integration/ |
 
 Recorded per **update-delivery-index**: F3 stays **planned** (re-planned against the revised ADR), F4 keeps **in-progress** (its rework file is the record), and `F2-r1` is added in a new wave.
 The Features table records `Rework of: F2`.

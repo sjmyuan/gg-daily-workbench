@@ -154,7 +154,7 @@ sequenceDiagram
 
 ---
 
-## Final check (sync-diagrams step 5)
+## Final check (sync-diagrams step 4)
 
 **Agent output**:
 > Cross-check of the full diagram set:

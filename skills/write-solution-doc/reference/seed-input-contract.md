@@ -1,6 +1,6 @@
 # Seed Input Contract
 
-Backs the `<current-state-mode>` knowledge entry for the embedded (sub-agent) use case: a dispatching orchestrator seeds the `solution-doc-writer` agent with a mode and seed content. Defines what a seeding brief must provide, the guard clause, and what the agent returns.
+Backs the `<current-state-mode>` knowledge entry for the embedded (sub-agent) use case: a seeding brief supplies a mode and seed content. Defines what a seeding brief must provide, the guard clause, and what the agent returns.
 
 ## Input schema (what a seeding brief must provide)
 

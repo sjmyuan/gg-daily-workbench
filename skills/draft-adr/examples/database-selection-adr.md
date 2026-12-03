@@ -241,7 +241,7 @@ Stores JSON-like documents per collection and syncs clients in real time.
 |---|---|---|---|---|---|
 | `C1` | PostgreSQL driver | `build.gradle` | — | `./gradlew dependencies` resolves 42.7.4 | Revert commit |
 | `C2` | Datasource config | `application.yml` | `C1` | `OrderRepositoryIT` connects | Revert commit |
-| `C3` | Initial schema | `db/migration/V1__orders.sql` | `C2` | Flyway migrates on boot; `OrderRepositoryIT` passes | Drop schema |
+| `C3` | Initial schema | `db/migration/V1__orders.sql` | `C2` | Flyway migrates on boot; `OrderRepositoryIT` passes | Snapshot restore; drop schema pre-go-live only |
 
 **New files:** `V1__orders.sql` — initial schema.
 

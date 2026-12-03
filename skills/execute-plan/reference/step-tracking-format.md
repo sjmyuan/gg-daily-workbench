@@ -1,5 +1,7 @@
 # Step Tracking Format
 
+The step block mirrors plan-development-task's **plan-file-format** template — the six fields and their order are the contract; a change to either file syncs both.
+
 Record each step in the plan file using this format (each line one fact):
 
 ```

@@ -5,6 +5,7 @@ description: Run decision-first spikes that investigate just enough and produce 
 
 <when-to-use-this-skill>
 - Run a spike when reasoning alone cannot settle the question — feasibility, a measurement, a comparison, a dependency
+- Offer a bounded spike when an ADR or decision rests on an unverified claim — never adopt on assertion
 - Scope a spike into areas holding its decision problems ("How to …") before investigating
 - Decide a one-off technical question that needs code evidence — the fast path, one ADR
 - Continue a prior spike into unresolved areas, or turn pre-existing investigation notes into ADRs
@@ -61,6 +62,7 @@ Scope model: **reference/spike-scope-guide.md**.
 <review-pacing>
 The ADR set is the one artifact review: each chosen option, its winning drivers, its cost, what stays unverified.
 When the set is large (≥4 ADRs) or code-dense, brief first: a route over the ADRs that carry the decision, one prediction, one self-check; a smaller set gets the route and the decision request only.
+Brief fields: route — the 2–3 rows that carry the decision; prediction — the claim the reviewer is most likely to challenge; self-check — the one check that would have invalidated the set had it failed.
 </review-pacing>
 <adr-uncertainty-signals>
 Offer a spike when a decision hinges on what reasoning alone cannot settle:
@@ -132,11 +134,10 @@ Offer a spike when a decision hinges on what reasoning alone cannot settle:
 </capabilities>
 <rules>
 <rule>When reasoning cannot settle a question, run **define-spike-scope**, **decide-spike-problems**, **accept-adrs**.</rule>
-<rule>Every ADR passes **reference/adr-acceptance.md** before presentation or adoption — never partial or abridged.</rule>
 <rule>Before presenting any ADR set, apply **review-pacing**; the ADR review is the only artifact checkpoint.</rule>
 <rule>Before an architecture overview, apply **produce-optional-artifact** — a named consumer or nothing.</rule>
 <rule>When the user resumes, supplies notes, a fact changes, or only a settled ADR must be rewritten, apply **continue-spike**.</rule>
-<rule>Dispatch only at areas ≥2 or heavy reading volume; never split an area's phases across agents.</rule>
+<rule>Dispatch only per **scale-routing**; never split an area's phases across agents.</rule>
 <rule>A dispatch names the resolved agent and its role skill; never resolve a role silently.</rule>
 <rule>When an ADR hinges on unverified evidence, apply **suggest-spike** before adopting it.</rule>
 <rule>When an ADR must change, apply `draft-adr` — never hand-edit — and gate the result here.</rule>

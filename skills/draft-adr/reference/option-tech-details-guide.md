@@ -5,7 +5,7 @@ Tech details make each option implementable in the repo: the target-state diagra
 ## Evidence base (grounding contract)
 
 Determine the evidence base before producing anything:
-- **Existing evidence**: the area's cited evidence from the `conduct-spike` pipeline (its ADR citations or findings doc — entry points, key locations, call chains). Use it directly — do not re-scan covered code.
+- **Existing evidence**: an area investigation's cited evidence (ADR citations or a findings doc — entry points, key locations, call chains). Use it directly — do not re-scan covered code.
 - **No evidence, code accessible**: build a lightweight evidence map on demand via the `investigate-code` skill — entry points, key locations with `file:line`, call chains for the affected flows.
 - **No evidence, no code access**: still show each change's real file content — an added-only diff for a new file, the exact config block for an existing one — mark every location **unverified**, and recommend a spike (`conduct-spike`) before relying on it. A prose description is not a change.
 

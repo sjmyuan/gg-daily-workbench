@@ -16,6 +16,10 @@ Per option, answer three questions and stop:
 
 A claim outside these three is breadth. Breadth is optional; it becomes required only when the user or a downstream consumer asks a question that depends on it.
 
+## Measurements
+
+A driver's threshold is settled by running the thing, not by reading about it. A throwaway run — a probe, a replay, a timing sample — is evidence, never a deliverable: run it ad hoc and persist nothing; the write boundary still holds. A measurement that needs a durable harness or data set is not spike work: name it as a prerequisite in the Implementation Plan and hand it to delivery.
+
 ## Claim classes
 
 | Class | Rule |

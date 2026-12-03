@@ -199,4 +199,5 @@ MonolithMart cannot scale to the projected 10x order growth, and teams deploy on
 **Legend**: R = Responsible, A = Accountable, C = Consulted, I = Informed
 ```
 
+> **Brief**: §2 one DB per service, §8 R1/R2; predict — §6 queue fallback fails past 30 min; check — §3.1 names §4.1's `Idempotency-Key`. §4 excerpted — schemas: [api-contracts.md](api-contracts.md).
 > The complete solution document is above. Would you like me to refine any section?

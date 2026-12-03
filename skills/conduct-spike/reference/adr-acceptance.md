@@ -38,7 +38,7 @@ Use the names and order from `draft-adr`'s **adr-template**:
 9. `## Implementation Plan` — order, prerequisites, change table, new files
 10. `## References` — evidence used, optional
 
-`Area` is required on a spike ADR and must match `scope.md`.
+`Area` is required on a spike ADR and must match `scope.md` when one exists.
 
 ## Verdict
 

@@ -18,7 +18,7 @@
 | `BankTransferService.java:88` | `transfer(TransferRequest)` | Bank-transfer DB writes |
 | `WalletService.java:120` | `credit(WalletCredit)` | Wallet-credit DB writes |
 
-Current state: one monolith; `PaymentOrchestrator` calls both services in-process against one `Payment DB`.
+Current state: one monolith; `PaymentOrchestrator` calls both services in-process.
 
 ---
 
@@ -144,6 +144,8 @@ C4Container
   Rel(bt, db, "writes bank_transfers", "JDBC")
 ```
 
+| Delta | Element |
+|---|---|
 | `CHANGED` | `PaymentOrchestrator` — in-process calls become publishes |
 | `NEW` | Kafka cluster, `payment-commands` topic, two consumers |
 

@@ -56,7 +56,7 @@ Four ADRs, four problems, no findings pair. Evidence lives in each ADR's citatio
 
 ## Accept ADRs
 
-**Presented once, decisions first**:
+**Presented once, decisions first** (abridged — the route · prediction · self-check precede this list):
 
 - Settlement goes first via strangler — slowest option, but the only one that keeps `HC 1` provable at each step.
 - Ordering is preserved by a per-account outbox; throughput at 2× peak stays unverified — the user accepted it, with the load test scheduled before the cutover.

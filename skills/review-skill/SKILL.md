@@ -24,7 +24,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 | **section-semantics** | Section order, layout, structural violations. | [reference/section-semantics.md](reference/section-semantics.md) |
 | **trigger-correctness** | Trigger clarity and when-to-use consistency. | [reference/trigger-correctness.md](reference/trigger-correctness.md) |
 | **severity-levels** | Level definitions, Blocker-vs-Major. | [reference/severity-levels.md](reference/severity-levels.md) |
-| **size-limits** | Char/line budgets, gaming, measurement. | [reference/size-limits.md](reference/size-limits.md) |
+| **size-limits** | Char/line budgets, gaming, reporting volume, measurement. | [reference/size-limits.md](reference/size-limits.md) |
 | **size-remediation** | Lever order plus structural-integrity gate. | [reference/size-remediation.md](reference/size-remediation.md) |
 | **evaluation-process** | Gate and grade patterns, absent-case severity. | [reference/evaluation-process.md](reference/evaluation-process.md) |
 | **naming-conventions** | Skill, capability, knowledge naming. | [reference/naming-conventions.md](reference/naming-conventions.md) |
@@ -98,6 +98,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 8. Surface inconsistencies — mixed styles or disagreeing artifact schemas. Present both variants, ask which is canonical, never pick silently.
 9. Write the report from **examples/skill-file-review.md**, opening Overall Assessment with the verdict: "No change needed", "Refactor recommended", or "Changes recommended".
 10. Format each finding with a severity per **reference/severity-levels.md**, a file anchor, and an actionable fix.
+    Content findings lead the report; size findings compress per the **size-limits** reporting-volume rule.
 11. **Check integration** — when the skill references another skill or dispatches/loads sub-agents, load
     **reference/pipeline-integration.md** and verify the applicable axes from its own declarations, including
     callee-side caller-agnosticism; skip if neither applies.

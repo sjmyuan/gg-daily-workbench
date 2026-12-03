@@ -1,6 +1,6 @@
 # Concise Writing Style
 
-Applies to all prose in investigation reports and development plans, including their `plan.md` / `context.md` files. Tables carry the detail; prose states takeaways.
+Applies to all prose in development plans and their `plan.md` / `context.md` files. Execution keeps a scoped slice in execute-plan's **writing-style**; the BLUF rule and the core caps stay identical — changes sync both. Tables carry the detail; prose states takeaways.
 
 ## Core rule: BLUF (Bottom Line Up Front)
 - Open every section with the conclusion in one line, then the why.

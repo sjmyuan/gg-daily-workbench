@@ -1,6 +1,7 @@
 # Scope Boundary
 
 Used by **define-scope-boundary**, **plan-file-format**, and **plan-rubric**.
+Execution keeps a scoped copy in execute-plan's **scope-boundary-check**; the materiality test and the incidental list stay identical — changes sync both.
 
 ## Purpose
 The boundary gates on **behavior**, not on file paths. A diff that touches an unlisted file but changes no behavior is not a breach.

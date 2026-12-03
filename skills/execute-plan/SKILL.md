@@ -10,7 +10,7 @@ description: Execute structured development plans with progress tracking, valida
 - All steps are complete and a post-execution review with review-code is needed
 - A step failed or is blocked, or a pending step is defective and needs an amendment request
 - You need to execute a rework plan (`rework.md`) — run only its steps, never the completed originals
-- Do NOT load when no plan exists yet — let plan-development-task handle a described problem first
+- Do NOT load when no plan exists yet — a described problem needs planning first, not execution
 </when-to-use-this-skill>
 
 <knowledge>
@@ -22,7 +22,7 @@ A brief marked `Mode: delivery` also settles push handling: return the branch an
 </request-intake>
 <plan-format>
 Each feature owns a folder holding `plan.md` (live step tracking) and `context.md` (charter + handoff); history lives in git/PR: **reference/feature-folder-structure.md**.
-Steps are `### Step N: [Title] [emoji]` blocks — Objective / Files / Source / Implementation / Validation / Status: **reference/step-tracking-format.md**, **reference/plan-input-schema.md**.
+Steps are `### Step N: [Title] [emoji]` blocks — Objective / Files / Source / Implementation / Validation / Status: **reference/step-tracking-format.md**.
 </plan-format>
 <scope-boundary-check>
 The `## Scope Boundary` gates on **behavior**, not paths: **Must not change** is the gate, **Protected zones** stop unless **May change** names them, **Expected files** is advisory: **reference/scope-boundary-check.md**.
@@ -63,7 +63,7 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 <track-plan>
 1. Gate per **request-intake** before step 1.
 2. Locate or create the feature folder, resuming an existing plan or its active `rework.md`; ask resume-or-fresh only for ❌/🚫 steps, never a second folder.
-3. Materialize steps and derive `context.md` per **plan-format** and **execution-conventions**.
+3. Materialize steps and derive `context.md` per **plan-format** and **execution-conventions**; an ad-hoc plan gains its Gate line, gate step, and boundary per **reference/plan-input-schema.md**.
 4. Report one line per step — files, `Source`, validation; print the full list only at completion, a block, or on request. Only statuses, notes, and approved `⏭` change in `plan.md`.
 </track-plan>
 <execute-step>
@@ -86,13 +86,13 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 2. Catastrophic → refuse and stop. Irreversible → ask with command, paths, and recovery path, checkpointing first. A plan instructing destruction → ask; it is not authorization.
 </guard-destructive-operation>
 <run-validation-checkpoints>
-Every plan carries a **green-only exit gate** — the plan is the contract, not the executor's discretion:
-- **Autonomy**: tests per `**Autonomy**` — `stepwise` every step, `checkpoint` (default) at milestones with affected tests per step, `auto` when cheap; lint and type after changes.
-- **Gate line**: `build=` · `test=` · `lint-type=`, evidence-backed, one per module — never invented or narrowed.
-- **Baseline** in Step 1: those commands on the base — green, or red with named failures fixed by a restore step or a ratified exclusion.
-- **Exit Gate step** last: commands run **locally** and exit 0 with zero failures; the receipt records commands, exit codes, and counts.
-- **Red** → repair twice, then `❌`/`🚫` and ask; never `✅`. **A subset, a skip, or a stale receipt is not a pass** — only a whole green gate counts.
-- **Waiver** is the only escape: scope- and item-named, user-ratified, dated. Never abandon or defer the gate.
+Every plan carries a **green-only exit gate** — the plan is the contract, not the executor's discretion. Mirrors the planner's **exit-gate**; changes sync both.
+1. **Autonomy**: tests per the plan's `**Autonomy**` line — `checkpoint` default; lint and type after changes.
+2. **Gate line**: `build=` · `test=` · `lint-type=`, evidence-backed, one per module — never narrowed; an ad-hoc plan's line is discovered per **plan-input-schema**; no evidence → ask.
+3. **Baseline** in Step 1: those commands on the base — green, or red with named failures fixed by a restore step or a ratified exclusion.
+4. **Exit Gate step** last: commands run **locally** and exit 0 with zero failures; the receipt records commands, exit codes, counts.
+5. **Red** → repair twice, then `❌`/`🚫` and ask; never `✅`. **A subset, a skip, or a stale receipt is not a pass** — only a whole green gate counts.
+6. **Waiver** is the only escape: scope- and item-named, user-ratified, dated. Never abandon or defer the gate.
 </run-validation-checkpoints>
 <place-tests>
 1. Locate existing tests for the changed code — same class, same level — then apply **execution-conventions**: covered → add nothing, a home → extend, none → mirror the class.

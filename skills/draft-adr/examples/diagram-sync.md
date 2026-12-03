@@ -10,8 +10,8 @@
 
 - **Problem**: Choose a message queue for an order-events pipeline (~50K msgs/day).
 - **Drivers (confirmed)**:
-  - Hard: at-least-once delivery, GCP integration, team familiarity with Kafka
-  - Soft: low cost, managed service
+  - Hard: at-least-once delivery, GCP integration
+  - Soft: team familiarity with Kafka, low cost, managed service
 - **Options (confirmed)**: Option 1: Apache Kafka (self-hosted); Option 2: Pub/Sub (GCP); Option 3: RabbitMQ
 - **Evaluation so far**: Pub/Sub recommended; Kafka self-hosted dropped on operational cost; RabbitMQ dropped on throughput ceiling.
 
@@ -36,7 +36,7 @@
 | At-least-once delivery | ✅ |
 | GCP integration | ⚠️ (runs on GCP VMs, but not a managed GCP service) |
 | EU data residency | ✅ (self-hosted in EU) |
-| Team familiarity | ✅ (team has been prototyping) |
+| Team familiarity | ⚠️ (prototype only, no production experience) |
 | Low cost | ⚠️ (infra cost, no license fee) |
 | Managed service | ❌ (self-hosted) |
 
@@ -60,7 +60,7 @@
 | At-least-once delivery | ✅ | ✅ | ✅ | ✅ |
 | GCP integration | ✅ | ✅ | ✅ | ⚠️ |
 | EU data residency | ✅ | ❌ (knock-out) | ✅ | ✅ |
-| Team familiarity | ✅ | ✅ | ✅ | ✅ |
+| Team familiarity | ✅ | ✅ | ✅ | ⚠️ |
 | Low cost | ⚠️ | ✅ | ✅ | ⚠️ |
 | Managed service | ❌ | ✅ | ✅ | ❌ |
 
@@ -72,11 +72,11 @@ flowchart TD
     All --> D["Option 4: Redpanda"]
     B -->|"fails EU data residency"| X["Eliminated"]
     C -->|"throughput ceiling"| X
-    D -->|"no managed service, partial GCP"| X
-    A -->|"passes all hard constraints"| W["Chosen: Option 1"]
+    D -->|"prototype-only familiarity, same self-hosted load"| Y["Weaker fit"]
+    A -->|"passes all hard constraints; production Kafka experience"| W["Chosen: Option 1"]
 ```
 
-> The corrected picture now points to Kafka (self-hosted) as the recommendation, since it is the only option satisfying the new EU residency hard constraint — the recommendation flipped from Pub/Sub.
+> The corrected picture now points to Kafka (self-hosted) as the recommendation: Pub/Sub is knocked out by the new EU-residency hard constraint, RabbitMQ by throughput, and Redpanda — the other EU-resident option — trails on team familiarity (a prototype, against production Kafka experience) while carrying the same self-hosted operational load. The recommendation flipped from Pub/Sub.
 
 ---
 

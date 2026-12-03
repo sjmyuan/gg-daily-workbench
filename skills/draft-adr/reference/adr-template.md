@@ -21,7 +21,7 @@ When producing the final ADR document, use the exact structure below. Wrap place
 
 ## Decision Outcome
 
-**Chosen:** "[ Option N: <name> ]" — [ 1-sentence justification tied to specific drivers, e.g. "meets KO driver #1 (ACID); best on cost & team expertise" ].
+**Chosen:** "[ Option N: <name> ]" — [ 1-sentence justification tied to specific drivers, e.g. "meets `HC 1` (ACID); best on `SP 2` & team expertise" ].
 **Start here:** [ `C1` — the first change in the Implementation Plan, for the reader who came to implement ]
 
 ![C4/flowchart: target state with the chosen option integrated into the context]({{DIAGRAM:solution}})

@@ -15,6 +15,16 @@ Sizes use **character count** (≈ tokens × 4) — the real context cost. Refor
 - One line = one idea: a line bundling 2+ logical items is line-stuffing → 🟡 Minor even when short.
 - Gaming: when the line budget passes but the char budget is exceeded, flag the char severity AND note the line count is misleading (line-merging).
 
+## Reporting volume
+
+Content findings decide; size findings inform — never let enumerated size findings crowd out content findings in the report.
+
+- Per-line violations (long lines, line-stuffing) always aggregate: one finding per file per type — a count, the worst example, and the fix pattern. Never one finding per line.
+- One size finding per file in a full review: report the most severe violation; fold lesser ones into it as counts ("also 31 lines >120 chars; 1.4× char budget").
+- Three or more same-type files over budget (e.g. `reference/` files): one aggregate finding with per-file rows — never one finding per file.
+- A size-focused review (the request is size, or size is the only failing axis) may report each finding type in full; per-line instances still aggregate.
+- Red lines never fold: a structural-integrity 🚫 (line-merging/gaming per **size-remediation**) or a >2× budget 🔴 reports individually — structure damage is a content harm, not a formatting one.
+
 ## How to measure
 
 Run the measurement script from the skill folder:

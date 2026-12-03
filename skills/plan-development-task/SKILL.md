@@ -1,6 +1,6 @@
 ---
 name: plan-development-task
-description: Plan development work — diagnose the change, choose the evidence that proves it, shape units an executor can run, and amend in-flight plans. Prefer the project's own equivalent when one exists. Use when fixing a bug, adding a feature, refactoring, restoring, porting, reworking, or amending a plan.
+description: Plan development work — diagnose the change, choose the evidence that proves it, shape units an executor can run, and amend in-flight plans. Prefer the project's own equivalent when one exists. Use when fixing a bug, adding a feature, refactoring, restoring, porting, copying, keeping, reworking, or amending a plan.
 ---
 
 <when-to-use-this-skill>
@@ -91,7 +91,7 @@ Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 </define-scope-boundary>
 <amend-plan>
 1. Read the plan, its statuses, and `context.md` `## Amendments`; confirm the defect sits in pending steps, else **rework-plan-convention**.
-2. Freeze every ✅ step byte-for-byte. Insert steps before the Exit gate with a letter suffix (`3a`); mark obsolete pending steps `⏭ abandoned — <reason>`; never renumber or delete.
+2. Freeze every ✅ step byte-for-byte. Insert steps where needed — never after the Exit gate — letter-suffixed on the neighbouring step (`3a`); mark obsolete pending steps `⏭ abandoned — <reason>`; never renumber or delete.
 3. Tighten the boundary; widen it only with user ratification.
 4. Record one `## Amendments` row, keep `context.md` within **doc-budgets**, re-grade per **reference/plan-rubric.md**, and show the step diff.
 </amend-plan>
@@ -99,7 +99,7 @@ Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 1. A feature folder already holding `plan.md` → apply **amend-plan** instead of a second plan.
 2. Persist for **execute-plan**; `Mode: delivery` skips the question, interactive mode asks.
 3. A delivery cell uses `deliveries/<epic-name>/{repo}/{feature-name}/`; else **resolve-artifact-location** gives `{base}/feature-implementations/`.
-4. Write `plan.md` per **reference/plan-file-format.md** and `context.md` per **doc-budgets**; refuse a plan whose gate is missing, narrowed, or unratified.
+4. Write `plan.md` per **reference/plan-file-format.md** and `context.md` per **doc-budgets** — a standalone plan creates no `index.md` (delivery-side state only); refuse a plan whose gate is missing, narrowed, or unratified.
 5. Curate `context.md` to the charter: the **admission test** turns pre-flight evidence into a decision or an Unknown, never a paste; over budget → cut duplication with `plan.md`.
 6. Grade the plan per **plan-rubric** — no Fail row, and rows 1 and 7 pass — then report the saved location so the user can invoke **execute-plan**.
 </export-plan>

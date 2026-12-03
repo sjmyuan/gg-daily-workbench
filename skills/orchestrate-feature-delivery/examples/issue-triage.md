@@ -29,7 +29,7 @@ A code fact is missing, and the answer sits in one file. The orchestrator reads 
 
 No spike artifacts; the delivery index is unchanged.
 
-## Issue 3 — "The ADR says the cap must be configurable, so the decision is wrong"
+## Issue 3 — "The cap should be configurable — the fixed-3-times decision is wrong"
 
 **Rung L2 — Direct ADR revision.**
 

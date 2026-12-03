@@ -75,7 +75,7 @@ Original `plan.md` steps 1–N remain byte-for-byte unchanged.
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| order-service/F4 | 1234-f4 | — | d4e5f6a | in-progress | executor | deliveries/wallet-migration/order-service/order-wallet-integration/ |
+| order-service/F4 | 1234-f4 | — | e8f9a0b | in-progress | executor | deliveries/wallet-migration/order-service/order-wallet-integration/ |
 
 `F4` keeps its identity and **in-progress** status — no `F4-r1`, no new wave, no index change.
 The sibling `rework.md` (listed in the `context.md` manifest) is the only record.

@@ -1,6 +1,6 @@
 ---
 name: write-solution-doc
-description: Produce solution documentation with C4/sequence/flowchart diagrams, API/event schemas, RAID, and RACI for decisions and architectures. Prefer the project's own equivalent when one exists. Use when documenting, authoring, producing, defining, performing, creating, or compiling solution-doc content.
+description: Produce solution documentation with C4/sequence/flowchart diagrams, API/event schemas, RAID, and RACI for decisions and architectures. Prefer the project's own equivalent when one exists. Use when documenting a finalized solution decision or architecture, drawing C4 (C2/C3), sequence, or flowchart diagrams, defining API or event schemas, producing RAID analysis or a RACI matrix, or compiling a multi-section solution document.
 ---
 
 <when-to-use-this-skill>
@@ -19,7 +19,7 @@ description: Produce solution documentation with C4/sequence/flowchart diagrams,
 </solution-doc-structure>
 
 <current-state-mode>
-The same format documents **current state** and evolves a baseline into **target state**; load **reference/current-state-mode.md**, or **reference/seed-input-contract.md** when dispatched by an orchestrator.
+The same format documents **current state** and evolves a baseline into **target state**; load **reference/current-state-mode.md**, or **reference/seed-input-contract.md** when a seeding brief supplies mode and seed content.
 </current-state-mode>
 
 <c4-model>
@@ -175,7 +175,7 @@ Prose follows BLUF, hard caps, atomic bullets, tables-over-prose, and single sou
 5. Validate every Mermaid block via `draw-mermaid-diagrams` (`validate-diagram-syntax`); fix to 0 errors.
 6. Match the user's language preference.
 7. Run the concise check (see **concise-writing**): ≤20-word sentences, no banned phrases, one claim per bullet, a takeaway per heading, no restated fact, ~20% cut. Pass the **Concreteness test** in **reference/solution-doc-structure.md**.
-8. Brief before presenting — a route over the document's decision points and one self-check on a target-state claim — then present it and offer to refine any section; record `reviewed`, or `waived` when the user declines to read. In a seeding brief, return the route, prediction, and self-check instead of presenting; the caller briefs and records the state.
+8. Brief before presenting — a route over the document's decision points, one prediction on a target-state claim, and one self-check — then present it and offer to refine any section; record `reviewed`, or `waived` when the user declines to read. In a seeding brief, return the route, prediction, and self-check instead of presenting; the caller briefs and records the state.
 </structure-solution-doc>
 
 <sync-diagrams>

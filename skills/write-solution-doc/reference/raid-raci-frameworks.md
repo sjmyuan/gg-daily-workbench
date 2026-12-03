@@ -14,4 +14,4 @@ RAID lists what this solution introduces, or what the baseline lacks and thereby
 
 ## RACI
 
-RACI = **R**esponsible (does the work), **A**ccountable (ultimately answerable — only ONE per task), **C**onsulted (two-way input), **I**nformed (kept up-to-date, one-way). Present as a matrix table: tasks as rows, teams/roles as columns, R/A/C/I in cells, one "A" per row.
+RACI = **R**esponsible (does the work), **A**ccountable (ultimately answerable — only ONE per task), **C**onsulted (two-way input), **I**nformed (kept up-to-date, one-way). Present as a matrix table: tasks as rows, teams/roles as columns, R/A/C/I in cells, one "A" per row. `R/A` in one cell means the same role is both responsible and accountable.

@@ -12,6 +12,8 @@
 3. Add integration test
 4. Update error handling documentation
 
+The request is ad-hoc, so the plan is materialized per **plan-input-schema**: gate line discovered from `pom.xml`, and `### Step 5: Exit gate` appended as the last step.
+
 ```markdown
 ## Scope Boundary
 **May change**: `DataImportedHandler` null handling and its tests
@@ -32,7 +34,7 @@ The null guard is the request's scope. The executor adds no other input case —
 **Source**: edit · n/a · behavior-equal
 **Implementation**: `handle()` rejects a null event or record with `InvalidDataEventException` and a missing record id with `InvalidDataException`, before `transformAndPublish`.
 **Validation**: Handler compiles; a null event raises the typed error
-**Status**: ✅ Completed · Steps 2–4 ⏳
+**Status**: ✅ Completed · commit `a1b2c3d`
 
 ### Step 2: Update Unit Tests ❌
 
@@ -49,7 +51,7 @@ void shouldThrowExceptionForNullData() {
 ```
 
 **Validation**: ✗ compile error — `InvalidDataEventException` cannot be resolved.
-**Status**: ❌ Failed — missing exception class · Step 1 ✅ · Steps 3–4 ⏳
+**Status**: ❌ Failed — missing exception class
 
 Error detail:
 ```
@@ -59,7 +61,7 @@ Error detail:
 
 **Analysis**: `InvalidDataEventException` doesn't exist yet; the tests need it to compile.
 
-**Recovery** — per **handle-errors** step 4, applying **check-scope-boundary** first: adding the missing exception class is behavior-neutral, inside the plan's **May change** (the handler and its tests), and a required dependency of Step 2's tests, so the fix proceeds and is recorded as a clarifying note.
+**Recovery** — per **handle-errors** step 1, applying **check-scope-boundary** first: adding the missing exception class is behavior-neutral, inside the plan's **May change** (the handler and its tests), and a required dependency of Step 2's tests, so the fix proceeds and is recorded as a clarifying note.
 
 **Files**: `domain/exceptions/InvalidDataEventException.java` (new)
 ```java
@@ -73,7 +75,7 @@ public class InvalidDataEventException extends RuntimeException {
 import com.example.application.domain.exceptions.InvalidDataEventException;
 ```
 **Validation**: All tests compiling and passing ✓
-**Status**: ✅ Completed (after recovery) · Step 1 ✅ · Steps 3–4 ⏳
+**Status**: ✅ Completed (after recovery) · commit `e4f5g6h7` — `Deviation: added unplanned InvalidDataEventException (in-boundary dependency of Step 2's tests)`
 
 ### Step 3: Add Integration Test ✅
 
@@ -82,7 +84,7 @@ import com.example.application.domain.exceptions.InvalidDataEventException;
 **Source**: generate · n/a · behavior-equal
 **Implementation**: MockMvc posts `{"record": null}` to `/api/transform`; expects 400 with `error` = "Data event cannot be null".
 **Validation**: Integration test passing ✓
-**Status**: ✅ Completed · Steps 1–2 ✅ · Step 4 ⏳
+**Status**: ✅ Completed · commit `i8j9k0l1`
 
 ### Step 4: Update Documentation ✅
 
@@ -91,13 +93,22 @@ import com.example.application.domain.exceptions.InvalidDataEventException;
 **Source**: edit · n/a · behavior-equal
 **Implementation**: added an `## Error Handling` section — when `InvalidDataEventException` is thrown (null event, missing record ID, null required fields) and the resolution.
 **Validation**: Documentation is clear and accurate
-**Status**: ✅ Completed
+**Status**: ✅ Completed · commit `m2n3o4p5`
+
+### Step 5: Exit gate ✅
+
+**Objective**: Prove the build, full suite, and static checks are green.
+**Files**: none
+**Source**: no-op · n/a · n/a
+**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Validation**: `mvn -q compile` && `mvn test` && `mvn checkstyle:check` — all exit 0, zero failures.
+**Status**: ✅ Completed — `build=0 · test=172 passed, 0 failed · lint=0`
 
 ## Final Plan Status
-**Status**: Step 1 ✅ · Step 2 ✅ (recovered) · Step 3 ✅ · Step 4 ✅
+**Status**: Step 1 ✅ · Step 2 ✅ (recovered) · Step 3 ✅ · Step 4 ✅ · Step 5 ✅
 
 ## Completion Summary
-✅ All 4 steps completed successfully. Step 2 failed ❌ (missing exception class), root cause analyzed, recovery fix applied within scope, step retried ✅.
+✅ All 5 steps completed successfully. Step 2 failed ❌ (missing exception class), root cause analyzed, recovery fix applied within scope, step retried ✅; the Exit gate receipt is green.
 
 **Files Changed**:
 - Created: 2 (`InvalidDataEventException.java`, `DataTransformationIntegrationTest.java`)

@@ -1,6 +1,6 @@
 # Example: Routing a Revert as a Mechanical Restore
 
-**Scenario**: `order-service/F2` is **done** (PR #42 merged, head `d4e5f6a`).
+**Scenario**: `order-service/F2` is **done** (PR #42 merged, head `d4e5f6a`); its first rework `F2-r1` (**examples/post-implementation-rework.md**) has since merged.
 Days later the user reports that checkout now retries ledger writes, then says:
 "Put the wallet retry back the way main was — don't write new code for it."
 
@@ -29,8 +29,8 @@ Post-merge, so a new sibling `rework-2026-09-02.md`; `plan.md` stays frozen. `So
 
 ```markdown
 # Rework 2026-09-02 — revert the ledger retries
-**Mode**: post-merge · **Cell**: order-service/F2-r1
-**Branch**: `1234-f2r1-revert-retries` off `main`
+**Mode**: post-merge · **Cell**: order-service/F2-r2
+**Branch**: `1234-f2r2-revert-retries` off `main`
 **Test strategy**: none (mechanical) — equality, not new behavior
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
 **Gate**: inherited from `plan.md`
@@ -65,14 +65,14 @@ Post-merge, so a new sibling `rework-2026-09-02.md`; `plan.md` stays frozen. `So
 
 ## 4. Execute, gate, record
 
-- **Executor** runs only `rework-2026-09-02.md` on `1234-f2r1-revert-retries`, records the equality proof and the receipt in `## Execution`; original steps are never re-run.
+- **Executor** runs only `rework-2026-09-02.md` on `1234-f2r2-revert-retries`, records the equality proof and the receipt in `## Execution`; original steps are never re-run.
 - **verify-cell** still runs — tier **Full**, because the diff restores a contract F4 consumes. "It is only a revert" is not a waiver.
-- Index: `F2-r1` in a new wave with `Rework of: F2`; `F2` stays **done**.
+- Index: `F2-r2` in a new wave with `Rework of: F2-r1`; `F2` stays **done**.
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
 | order-service/F2 | 1234-f2-wallet | #42 (merged) | d4e5f6a | done | code-reviewer-A | deliveries/wallet-migration/order-service/wallet-service/ |
-| order-service/F2-r1 | 1234-f2r1-revert-retries | — | — | unplanned | — | deliveries/wallet-migration/order-service/wallet-service/rework-2026-09-02.md |
+| order-service/F2-r2 | 1234-f2r2-revert-retries | — | — | unplanned | — | deliveries/wallet-migration/order-service/wallet-service/rework-2026-09-02.md |
 
 ## 5. What keeps it mechanical
 

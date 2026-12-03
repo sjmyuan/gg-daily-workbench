@@ -1,6 +1,6 @@
 # Concise Writing Style
 
-Applies to all prose written into `plan.md` / `context.md` during execution. Tables carry the detail; prose states takeaways.
+Applies to all prose written into `plan.md` / `context.md` during execution. Scoped slice of plan-development-task's **writing-style**; the BLUF rule and the core caps stay identical — changes sync both. Tables carry the detail; prose states takeaways.
 
 ## Size budget
 
