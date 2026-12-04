@@ -67,7 +67,7 @@ The orchestrator must verify spec compliance, report trust, and judge quality be
 
 ## 6. Fix-round variant
 
-Had the code-reviewer returned findings, the label routes the round:
+Had the code-reviewer returned findings, the label routes the round — both rounds are dispatched **unasked**; findings inside the cap are never presented for approval:
 
 - **All mechanical** → one **executor** dispatch with the findings inline and `Fix class: mechanical`; it repairs in place and records a `Gate repair:` line per finding in `## Execution`, then a scoped re-review.
 - **Any design** → the **planner** writes `rework.md` with a `**Gate findings**:` line (mechanical ones ride along), then the **executor**, then a scoped re-review.
@@ -76,4 +76,4 @@ The loop is capped at 2 rounds (see **reference/verification-gate.md**).
 - Findings travel **inline** in the fix-round brief; the scoped re-review receives them plus the rework file's **path** (or the `Gate repair:` lines).
 - The cell stays **in-progress**; the rework file records a design fix, `## Execution` a gate repair.
 - A cell never reaches **verified** with an unresolved spec gap.
-- A recurring or unresolved finding escalates to the user immediately.
+- A mechanical fix that recurs runs round 2 as a design rework; a finding recurring after a design round — or surviving round 2 — escalates to the user immediately.

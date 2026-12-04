@@ -102,7 +102,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 2. Size the gate by risk per **reference/verification-gate.md** — Full for any protected surface.
 3. Dispatch a fresh **code-reviewer**, never the executor: **Spec** Missing/Extra/Misunderstood · **Trust** receipt matches `head7` · **Quality** blockers, majors, merge call, each labelled `mechanical`/`design`.
 4. Pass → mark **verified** via **update-delivery-index**.
-5. Mechanical only: one **executor** repair (`Fix class: mechanical`, inline) → scoped re-review. Any design finding: **planner** `rework.md` → **executor** → scoped re-review. Stay **in-progress**.
+5. Any finding → the fix loop runs unasked: mechanical-only → one **executor** repair (`Fix class: mechanical`, inline) → scoped re-review; any design → **planner** `rework.md` → **executor** → scoped re-review; stay **in-progress**.
 </verify-cell>
 <resume-delivery>
 1. Load the index from the recorded base.
@@ -119,7 +119,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <handle-post-implementation-issue>
 1. Name the affected cell, its ADR, and its status; restate expected versus actual.
 2. Classify it as mechanical (revert / restore / copy / keep) per **reference/mechanical-restore.md**, or behavioral.
-3. Apply **triage-issue** to that decision; present the rung for confirmation.
+3. Apply **triage-issue** to that decision and take the resulting rung unasked.
 4. Plan → **planner** (rework file), execute → **executor**, L2 → **code-analyst** (`adr-rewrite`), L3 → **spike-conductor**.
 5. Apply **update-delivery-index** — post-merge adds a rework feature; pre-merge changes no row.
 </handle-post-implementation-issue>
@@ -136,7 +136,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> A cell's state changed → **update-delivery-index**; a read changes nothing. </rule>
 <rule> A dispatch names the resolved agent, its role skill, and `Mode: delivery`; no role resolves silently, and no dispatched agent asks the user. </rule>
 <rule> An agent stalls, asks, or fails → **agent-recovery**; escalate only on a listed trigger, with the attempt trail. </rule>
-<rule> A plan returns → **plan-intake-check**; execution completes → **verify-cell**; no **done** without a gate or waiver. </rule>
+<rule> A plan returns → **plan-intake-check**; execution completes → **verify-cell**; a gate finding inside the cap is repaired unasked; no **done** without a gate or waiver. </rule>
 <rule> An intake-passed plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>

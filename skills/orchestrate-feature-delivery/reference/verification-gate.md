@@ -76,10 +76,12 @@ All three land in one verdict. A cell with clean spec, a true receipt, and a Maj
 | All labelled **mechanical** | One **executor** dispatch with the labelled findings inline and `Fix class: mechanical` — it repairs in place and records a `Gate repair:` line per finding in `## Execution`; then a scoped re-review |
 | Any **design** finding | Dispatch the **planner** with every finding — it writes a sibling `rework.md` (mechanical ones ride along); then the **executor**; then a scoped re-review |
 | Cap (2 rounds) | Stop and escalate to the user — the cell cannot reach **verified** with an unresolved gap |
-| Recurs after round 1 | The finding is structural — escalate immediately instead of spending the second round |
+| Recurs after a mechanical round | The repair was too small — run round 2 as a design rework via the **planner**, never a repeat of the repair |
+| Recurs after a design round (or round 2) | The finding is structural — escalate immediately; do not spend another round |
 
 Never silently discard a finding.
 
+- **The loop is not an interrupt**: findings inside the cap are dispatched immediately, never presented for approval — the user gets the outcome in the next update, not an approval request.
 - The fix-round brief carries the prior round's **verification result** — each unresolved/new finding with its verdict and `mechanical`/`design` label — so the planner or executor works against what failed, never a blank re-run. The planner records it as the rework header's `Gate findings:` line.
 - The scoped **re-review** receives the prior findings (inline) plus the new `rework.md` (path) — or, for a gate repair, the findings and their `Gate repair:` lines. It confirms each is resolved and re-checks only the changed scope.
 - A design fix is a **rework** — planned then executed, never a direct executor edit. A mechanical fix is a **gate repair** — no behaviour change, inside the boundary, recorded as a `Gate repair:` line, never a second plan artifact.
@@ -108,5 +110,5 @@ Per-cell gates do not cover cross-cell interaction.
 - [ ] Gate tier stated and justified; Full for any protected zone or contract surface.
 - [ ] code-reviewer fetched the diff over the recorded range, and is a fresh instance.
 - [ ] All three verdicts present: spec compliance, trust, quality — with one merge recommendation.
-- [ ] Fix loop within 2 rounds; a recurring or unresolved finding escalated.
+- [ ] Fix loop dispatched unasked, within 2 rounds; a structural or unresolved finding escalated.
 - [ ] Fix findings dispatched to the planner; the `rework.md` file is the record.
