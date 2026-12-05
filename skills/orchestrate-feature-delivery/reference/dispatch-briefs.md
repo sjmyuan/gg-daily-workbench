@@ -57,7 +57,7 @@ An item enters only if it can change this unit's next action. In order:
 ## Self-locating brief
 
 - **Absolute paths** for the feature folder, `plan.md`, `rework.md`, governing ADR, solution-doc section.
-- **Repo root, base ref, branch** — the executor must not re-detect the epic folder or the branch convention; the planner must not search for the feature folder.
+- **Repo root, base ref, branch, conventions digest** — the digest (branch rule, gate commands, test invocation) comes from the index `## Repos` row once filled; the executor must not re-detect the epic folder, the branch, or a filled convention; the planner must not search for the feature folder.
 - **`Mode: delivery`** — every dispatched planner and executor carries it. It forbids the interactive ritual: no user question, no plan quiz, no ratification pause, no per-cell push prompt. A planner persists and returns the path with its three-line risk report; an executor returns the branch and commit range. A question the record cannot settle returns as `NEEDS_CONTEXT` with options — never blocks on the user.
 - A sub-agent searching the filesystem for its inputs or re-detecting the repo's conventions is a brief defect, not agent behaviour.
 

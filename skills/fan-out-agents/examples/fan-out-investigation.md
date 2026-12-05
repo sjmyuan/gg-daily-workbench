@@ -1,6 +1,7 @@
 # Example: Fanning a Broad Codebase Question Across Three Investigation Clones
 
-**Scenario**: A read-only investigation host (applying `investigate-code`) receives a broad question spanning three separable subsystems. The platform lets the host spawn same-type sub-agents. One serial sweep would be slow and shallow, so the host fans out.
+**Scenario**: An investigation host (applying `investigate-code`) receives a broad question spanning three separable subsystems; a serial sweep would be slow and shallow.
+The platform can spawn same-type sub-agents, so the host fans out.
 
 **Applies**: `fan-out-tasks`
 
@@ -34,8 +35,9 @@ Each clone gets a brief; area 2 abbreviated:
 
 > Scope in: `payments/`, gateway adapter, config. Out: checkout, refund endpoints.
 > Sub-question: how does the gateway integration capture a payment, and what happens on failure?
-> Return: findings with file:line + searched-negatives + confidence tags (✅ Verified / 🔶 Inferred / 💭 Assumption / ⚠️ Inconsistency / ❓ Gap) per `investigate-code`.
-> Leaf: do not fan out further.
+> Read-only: report only — never edit files.
+> Return: findings with file:line + confidence tags (✅ Verified / 🔶 Inferred / 💭 Assumption / ⚠️ Inconsistency / ❓ Gap) + searched-negatives + open questions, per `investigate-code`.
+> Leaf: do not fan out further; return open questions upward — never ask the user.
 
 ## Steps 5–6 — clone reports, then merge
 
@@ -43,12 +45,18 @@ Each clone gets a brief; area 2 abbreviated:
 - area 2 — ✅ Verified: `GatewayAdapter` retries 5× on network error (`GatewayAdapter.java:88`).
 - area 3 — 🔶 Inferred: no retry on the refund path (no config found).
 
-Merge: areas 1 and 3 both cite `RefundService` → dedupe to one claim at the canonical call. The `PaymentResult` boundary file is read once to settle the shared status contract. A conflict surfaces: area 2 ✅ Verified "5 retries in the gateway adapter" vs area 3 🔶 Inferred "no retry on refunds" → ⚠️ Inconsistency to verify, not to hide.
+Merge:
+
+- areas 1 and 3 both cite `RefundService` → dedupe to one claim at the canonical call
+- the `PaymentResult` boundary file is read once to settle the shared status contract
+- conflict: area 2 ✅ Verified "5 retries in the gateway adapter" vs area 3 🔶 Inferred "no retry on refunds" → ⚠️ Inconsistency to verify, not to hide
 
 ## Steps 7–8 — merged answer and validation
 
 Merged answer (BLUF, compact):
 
-> Checkout captures payments through the gateway adapter, which retries 5× on network errors. Refunds are not confirmed to retry. ⚠️ Inconsistency — verify whether refund failures retry (`GatewayAdapter.java:88` vs `RefundService`).
+> Checkout captures payments through the gateway adapter, which retries 5× on network errors. Refunds are not confirmed to retry.
+> ⚠️ Inconsistency — verify whether refund failures retry (`GatewayAdapter.java:88` vs `RefundService`).
 
-Confidence & Coverage block lists ✅ Verified locations, the 🔶 Inferred refund-retry assumption, and the ❓ Gap (compensation path not traced). Coverage summary confirms all three areas returned and none was dropped; the original question is answered directly.
+Confidence & Coverage block lists ✅ Verified locations, the 🔶 Inferred refund-retry assumption, and the ❓ Gap (compensation path not traced).
+Coverage summary confirms all three areas returned and none was dropped; the original question is answered directly.

@@ -208,8 +208,7 @@ Do not load when no spike area has been defined.
 
 1. Apply `fan-out-agents` **fan-out-tasks** for the split, briefs, dispatch, and merge.
 2. Add the investigation return contract to every brief — boundary, sub-question, depth, claims tagged per **finding-confidence-model**, an issue card per issue, searched-negatives.
-3. Require clones to return open questions upward — never ask the user, never re-fan-out.
-4. Validate — areas disjoint and covering, every report used, conflicts surfaced as ⚠️, grade ≥7/9 per **quality-bar**.
+3. Validate — areas disjoint and covering, every report used, conflicts surfaced as ⚠️, grade ≥7/9 per **quality-bar**.
 </dispatch-investigation-clones>
 
 </capabilities>

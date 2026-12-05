@@ -1,6 +1,6 @@
 # Scale and Dispatch
 
-Loaded by **scale-routing** when a spike may use sub-agents, or when an area session returns. Owns the threshold, the agent each role resolves to, the brief, the return contract, and the verification depth.
+Loaded by **scale-routing** when a spike may use sub-agents, or when an area session returns. Owns the threshold, the optional probe fan-out, the agent each role resolves to, the brief, the return contract, and the verification depth.
 
 ## Default: in-session
 
@@ -10,7 +10,7 @@ Run the spike in the orchestrating session unless a threshold below is met. Disp
 |---|---|
 | One problem, evidence under ~10 files | In-session — the fast path |
 | One problem, evidence over ~10 files or 2+ independent subsystems | One area session |
-| 2+ areas | One area session per area, dispatched concurrently |
+| 2+ areas | One area session per area, dispatched concurrently — at most 3 at once; the user may set another cap |
 | Cross-area constraint needs synthesis | In-session by the orchestrator after the returns |
 
 The threshold is reading volume and context pressure, not artifact count. When unsure, start in-session; dispatch when the second read starts crowding out the decision.
@@ -19,6 +19,13 @@ The threshold is reading volume and context pressure, not artifact count. When u
 
 Scope definition, the ADR review, and verification of a return whose claims the orchestrator can check with one read.
 
+## Probe fan-out (optional, pre-dispatch)
+
+An area dispatched on volume whose entry points are unknown may get a probe first; a located area never probes.
+- One read-only probe per subsystem cluster, concurrent under the same cap, resolved per **Role resolution**; it answers one question — where the evidence lives: entry points, candidate files, symbols, `file:line`, queries tried — and returns once with that digest, writing nothing, prompting no one.
+- The orchestrator reduces the digest into the area brief's `## Inputs`; contradictory locations go back to one probe, never a second session. Probe locations are leads, not claims — the area session verifies what it cites per **evidence-sufficiency**.
+- The area session stays whole: the probe runs before it starts, touches no ADR, and "never split an area's phases across agents" is unchanged.
+
 ## Role resolution
 
 Resolution starts only after the threshold above justifies the dispatch — a matching agent never makes a dispatch worth doing. Resolve each role once per spike.
@@ -26,7 +33,7 @@ Resolution starts only after the threshold above justifies the dispatch — a ma
 | Rung | Use when | Target |
 |---|---|---|
 | 1 | The project's agent registry has an agent whose domain matches the area and whose permissions let it write ADR files — a read-only agent investigates but never authors, and an area is never split | That **project agent** |
-| 2 | The platform exposes the role's named agent | **code-analyst** (area session, rewrite, independent check) · **solution-doc-writer** (overview) |
+| 2 | The platform exposes the role's named agent | **code-analyst** (area session, probe, rewrite, independent check) · **solution-doc-writer** (overview) |
 | 3 | Neither exists, but the platform has a default agent | The **default agent**, with the role's skill and write boundary named in the brief |
 | 4 | No target can carry the role | **Run it in-session** under the same gate and write boundary — tell the user if the volume makes that unsafe |
 
@@ -132,6 +139,7 @@ An area session returns once, after the ADRs are written. The ADRs are the durab
 | Claim | Depth |
 |---|---|
 | An ADR's decision-flipping claim | Full check against the primary source; a **DISAGREE** goes back to a new area session with the verdict and the ADR path |
+| An irreversible decision's decision-flipping claim | Two independent seats on the verification protocol; agreement passes; a disagreement carries both verdicts to the user — never an average or a silent pick |
 | Supporting claim | Check the cited `file:line` exists and says what is claimed |
 | Cross-area constraint | Check both sides; a conflict is surfaced to the user, never silently resolved |
 

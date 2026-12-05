@@ -73,14 +73,14 @@ Offer a spike when a decision hinges on what reasoning alone cannot settle:
 
 | Load when | Provides | File |
 |---|---|---|
-| The whole skill on one fast-path decision, with a gate-passing ADR | Single-decision walkthrough and decision spine | [examples/single-decision-spike.md](examples/single-decision-spike.md) |
+| First read — the whole skill on one fast-path decision, with a gate-passing ADR | Single-decision walkthrough and decision spine | [examples/single-decision-spike.md](examples/single-decision-spike.md) |
 | Two or more areas, or a decision to dispatch | Dispatch, area return, ADR set, review | [examples/multi-area-spike.md](examples/multi-area-spike.md) |
 | Resume, pre-existing notes, or a reversal | Re-investigate and rewrite an adopted ADR | [examples/continue-spike.md](examples/continue-spike.md) |
 | An ADR rests on an unverified claim | Offer, scope, and decide a bounded spike | [examples/suggest-spike.md](examples/suggest-spike.md) |
 | Judging an ADR ready to present or adopt | The acceptance gate and its failure modes | [reference/adr-acceptance.md](reference/adr-acceptance.md) |
 | Deciding how much investigation is enough | Sufficiency test, confidence tags, verification depth | [reference/evidence-sufficiency.md](reference/evidence-sufficiency.md) |
 | Scoping, decomposing, or continuing a spike | `scope.md` skeleton, area/problem split, statuses | [reference/spike-scope-guide.md](reference/spike-scope-guide.md) |
-| Choosing in-session work or a dispatch | Thresholds, role resolution, area brief, return contract | [reference/scale-and-dispatch.md](reference/scale-and-dispatch.md) |
+| Choosing in-session work or a dispatch | Thresholds, probe fan-out, role resolution, area brief, return contract | [reference/scale-and-dispatch.md](reference/scale-and-dispatch.md) |
 | Someone asked for an architecture overview | Consumer test, overview brief, handoff map | [reference/consumer-artifacts.md](reference/consumer-artifacts.md) |
 </context-loading-guide>
 </knowledge>

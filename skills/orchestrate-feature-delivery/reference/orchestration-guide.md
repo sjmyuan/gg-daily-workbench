@@ -114,6 +114,6 @@ Never dispatch a planned cell on a stale decision. Rework rules: **reference/rew
 ## Recording results
 
 - After every agent result, update the cell status and record the head commit / PR reference.
-- On merge, confirm the recorded head commit is in the merged PR before **done**, then re-check downstream readiness.
+- On merge, confirm by a read-only query — `git log` over the merged base, or the repo host's PR view — that the recorded head commit is in the merged PR before **done**, then re-check downstream readiness. Never take an agent's word for a merge.
 - A result that looks inconsistent (status vs plan files, claimed merge vs branch state) → verify per `question-everything` with a NEW evidence-matched agent before recording.
 - Conversation text is never the source of truth — the index is.

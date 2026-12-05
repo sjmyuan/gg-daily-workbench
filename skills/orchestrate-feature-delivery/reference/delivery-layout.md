@@ -28,7 +28,7 @@ deliveries/<epic-name>/               # one folder per epic (epic-name = spike n
 
 Execution agents commit locally and small-step; they push and open the PR only after user confirmation.
 
-- One branch per repo per cell, named per the **repo's branch convention** (detect from existing branches / git config / team docs — or ask; never assume a prefix like `feat/`).
+- One branch per repo per cell, named per the **repo's branch convention** — detect once per repo (existing branches / git config / team docs — or ask; never assume a prefix like `feat/`); the first cell records it in the index `## Repos` conventions row, and later cells read the row — never re-detect a filled convention.
   The branch is created during the execution agent's **Prepare Environment** step.
 - The executor returns the branch and commits under `Push: batched`; the orchestrator asks once per wave, then the PR opens per the target repo's convention and the index records the returned reference.
 - Pushing and PR creation are separate approvals.

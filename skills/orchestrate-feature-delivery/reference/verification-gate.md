@@ -73,6 +73,7 @@ Merge: merge | merge after <named fixes> | do not merge
 1. **Spec compliance** — Missing / Extra / Misunderstood against the brief and governing ADR.
 2. **Trust check** — verify the executor's claimed self-check and gate receipt against the diff.
    A receipt matching an earlier head is stale → back to the executor.
+   The check is mechanical: the range must resolve by a read-only git query — a range that fetches nothing is a failed trust check, not a retry.
    Do not re-run the suite locally; sample the claimed Blocker/Major fixes.
    The gate is local — never wait for or poll a remote pipeline, nor treat pipeline status as the receipt.
 3. **Quality** — Blocker / Major / Minor against the code itself, ending in one **merge recommendation**: merge · merge after the named fixes · do not merge.

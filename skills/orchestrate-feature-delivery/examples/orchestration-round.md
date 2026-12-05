@@ -48,6 +48,8 @@
 
 F2 and F3 become develop-ready (F1 planned; contract-first allows planning in parallel).
 
+F1 is the first cell in `shared-contracts`, so the orchestrator appends that repo's conventions digest — `- shared-contracts — wallet DTOs + envelope schema · conventions: <ticket>-<slug> · base: main` — recorded once; every later brief for this repo reads the row and never re-detects.
+
 ## 4. Dispatch — Phase 2 (executors + planners, gated)
 
 - **Executor A** → execute `shared-contracts/F1` (execute-plan) — plan file verified
@@ -62,7 +64,7 @@ F2 and F3 become develop-ready (F1 planned; contract-first allows planning in pa
 | Signal from an agent | Rung | Orchestrator action |
 |---|---|---|
 | Executor A asks whether the envelope version may bump | **1 Answer** | Solution-doc §3 fixes the contract as additive; reply with the digest and let it continue — no re-plan, no user |
-| Planner B searched the repo for the branch convention | **3 Re-brief** | The brief omitted it; send the detected convention and base ref back; Planner B keeps its drafted plan |
+| Planner B searched the repo for F1's envelope contract surface | **3 Re-brief** | The brief omitted F1's dependency digest; send the contract surface and base ref back; Planner B keeps its drafted plan |
 | Executor A cannot locate the envelope codegen entry point | **2 Do** | The orchestrator greps for it — one bounded read — and replies with `file:line`; Executor A resumes at the failed step. A repo-wide hunt would be dispatched instead |
 | Executor A needs a serializer helper beside the planned DTOs | **Delegated** (not a rung) | Enabling, additive, same repo and ADR — approve; the planner amends `plan.md` and the delta joins the verifier brief |
 | Planner C asks to fold the ledger migration into F3 | **Escalate** | It changes F3's scope and agreed done means — ask the user with the trail, options, and a recommendation |
@@ -78,7 +80,7 @@ F1 advances to **verified** (see **examples/cell-verification-gate.md**). Never 
 
 ## 6. Push approval + merge + update index
 
-Per **delivery-layout**'s branch conventions, the executor returns the branch under `Push: batched`; the orchestrator asks once for the wave and the PR follows — F1 becomes **done** only after the PR merges with the recorded head commit.
+Per **delivery-layout**'s branch conventions, the executor returns the branch under `Push: batched`; the orchestrator asks once for the wave and the PR follows — a read-only query confirms the recorded head is in the merged PR, and F1 becomes **done**.
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|

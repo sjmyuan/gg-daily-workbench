@@ -82,7 +82,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <update-delivery-index>
 1. After every result, record status, agent, branch, head, and PR per **reference/delivery-index-format.md**.
 2. Mark **planned** only when the plan passes **plan-intake-check**; a missing file is **failed**.
-3. On merge, confirm the recorded head is in the PR with a green or waived receipt; a contract-first dependent then re-verifies per **reference/dependency-ordering-guide.md**.
+3. On merge, confirm the recorded head is in the PR with a green or waived receipt by read-only query; a contract-first dependent re-verifies per **dependency-ordering-guide**.
 4. A cell the user declines to merge, or one replaced by another cell's outcome → **superseded**, with the reason in `## Notes`.
 5. Verify a doubtful result per `question-everything`; run **Finalise**.
 </update-delivery-index>
@@ -94,7 +94,8 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 5. Build each brief per **dispatch-briefs**.
 6. At most 3 executors per wave unless `## Notes` sets another cap. Gate merges on dependencies **done**; push and PR need the wave's approval.
 7. Apply **verify-cell**, then **update-delivery-index**, until all cells are **done** or the user pauses.
-8. Wave boundary: check the wave's delivered contract surfaces before the next wave dispatches. All **done** → epic integration review (**reference/verification-gate.md**).
+8. Wave boundary: re-derive state from the index (as **resume-delivery** does), then check the wave's delivered contract surfaces before the next wave dispatches.
+9. All **done** → epic integration review (**verification-gate**).
 </orchestrate-delivery>
 <verify-cell>
 **Objective**: One independent review decides spec compliance, trust, and engineering quality before **verified**.

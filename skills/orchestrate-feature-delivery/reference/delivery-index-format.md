@@ -66,6 +66,9 @@ A **sliced** feature gets one row per slice — `F3.1`, `F3.2` — in wave order
 A **gate waiver** is a `## Notes` line in that exact form; it is the only place the index records one.
 A **recovery** is a `## Notes` line — `<cell> — <cause> → <rung>` — only when it changed the cell's status; detail stays in the plan, rework file, and git.
 
+A **conventions digest** rides a `## Repos` row: once the first cell in a repo turns **planned**, append that repo's row with `· conventions: <branch rule> · gate: <three commands> · tests: <command>` (from the plan header).
+Later briefs for that repo read the digest from the row; a brief that re-detects a filled convention is a brief defect.
+
 Plan locations use the feature's **kebab-case name** (`wallet-contracts`), never its ID (`F1`); they are relative to the artifact base in the header, and every brief resolves them absolute.
 **Branch**, **PR**, and **Commit** are pointers, always tracked and easy to verify; work history stays in `plan.md` / git.
 The branch is recorded when the cell is planned, the head **Commit** from the first execution handoff, the **PR** reference once opened — `—` until then.
@@ -90,7 +93,7 @@ Each cell carries a brief that seeds **plan-development-task** and every later d
 - **Assumptions**: `Assumption (user-accepted, unverified)` — one line each, never in `context.md`
 - **Constraints**: one PR per cell — a slice is a cell (`F3.1`), never a sub-PR; may merge with other features when convenient
 - **Delegated scope**: enabling-work bumps approved during delivery — `Scope +<what> (delegated, <date>)`; passed to the planner and the verifier
-- **Branch**: the branch name for this cell, per the repo's convention; created during the agent's Prepare Environment step, pushed only after user confirmation
+- **Branch**: the branch name for this cell, from the repo's conventions row once filled (the first cell fills it — **delivery-layout**); created during the agent's Prepare Environment step, pushed only after user confirmation
 - **Integration**: return the branch and commits under `Push: batched`; push and open the PR after the wave's approval; return the PR reference in the executor handoff
 - **PR / Commit**: recorded **after** work, from the handoff — never dispatch context
 

@@ -48,6 +48,7 @@ Tags appear only on claims the decision rests on. A document with a tag on every
 |---|---|---|
 | One option's feasibility, reversible choice | Check the cited `file:line` in-session | The session that drafted the ADR |
 | The chosen option's load-bearing claim | Full verification of that claim against primary sources | An independent seat when dispatched; in-session when not |
+| An irreversible decision's load-bearing claim | Two independent seats; agreement passes; a disagreement carries both verdicts to the user | Two fresh seats — never the drafting session |
 | Cross-area constraint, or a decision other areas depend on | Full verification plus a search for contradicting evidence | Independent seat |
 
 Verification is per claim, never per document. A blanket "looks right" is not a verdict.
