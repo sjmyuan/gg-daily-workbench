@@ -1,6 +1,7 @@
 # Example: Re-Challenging After Investigation Contradicts an Accepted Claim
 
-**Scenario**: The checkout spike was accepted, then the checkout area's evidence map contradicted a constraint the user had accepted. The gate re-opens on the affected claims only — never on the whole scope.
+**Scenario**: The checkout spike was accepted; the area's evidence map now contradicts a constraint the user had accepted.
+The gate re-opens on the affected claims only — never on the whole scope.
 
 Applies **re-challenge-the-ask**.
 

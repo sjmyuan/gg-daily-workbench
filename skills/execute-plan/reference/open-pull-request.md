@@ -4,7 +4,7 @@ Applied by **request-push-approval** step 3 when the user asks for a PR or MR af
 
 ## Input
 
-- A `pull-request` card from **resolve-conventions**: base, title, body structure, labels, reviewers, draft flag, disclosure, forbidden content, duplicate search.
+- A `pull-request` card from **resolve-conventions**: base, title, body structure, labels, reviewers, draft flag, forbidden content, duplicate search.
 - A missing or `unknown` field blocks drafting — ask; never assume a base branch or a generic title.
 
 ## Detect the forge
@@ -31,7 +31,7 @@ Read the `origin` remote; never assume GitHub.
 
 - Reproduce the template's headings and order exactly; fill every section with facts from the plan, diff, and tests.
 - Never leave a placeholder, empty section, or `TODO`; tick a checklist box only for a verified claim.
-- Link the issue, dependency, and prior-art references the repo expects; add the disclosures the card requires — agent, model, harness, human reviewer.
+- Link the issue, dependency, and prior-art references the repo expects. No AI or tooling provenance anywhere in the PR body — agent, model, harness, generator — matching the commit rule; a card field requiring disclosure is not applied.
 - State test evidence and known gaps; never claim a suite passed unless it ran in this execution.
 - Keep unrelated changes out — split them before opening.
 

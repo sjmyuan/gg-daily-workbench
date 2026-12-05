@@ -6,7 +6,6 @@ description: Clarify a request before accepting it: restate, list inferences, as
 <when-to-use-this-skill>
 - A request, brief, issue report, or rework ask is about to be accepted and its reading is uncorroborated
 - The ask leaves its goal, scope, success criteria, constraints, or conflict with a prior decision open
-- An ask must be made decidable without over-questioning — options and a recommendation per question, a default when non-blocking
 - Investigation evidence contradicts an accepted goal, constraint, or vocabulary, and the accepted claim must be re-challenged
 - Do NOT load to check an agent's returned result — `question-everything` owns result verification
 </when-to-use-this-skill>
@@ -44,8 +43,11 @@ The gate is decided by the **inference count**, never by self-judged ambiguity:
 | Anything | Show the restatement plus the inference list, then ask the material questions as options — never proceed on a private reading |
 
 After showing the list and questions, end the round and wait for the reply. `ACCEPTED-WITH-ASSUMPTIONS` requires a user waiver ("just do it"); `BLOCKED` means a material question has no safe default.
-A shown restatement is `ACCEPTED` unless corrected, and a settled inference is never an assumption.
-Budget: ≤3 material questions per round, ≤2 rounds, then accept with assumptions and say so.
+A restatement the user's reply leaves uncorrected is `ACCEPTED`.
+A settled inference is never an assumption.
+Budget: ≤3 material questions per round, ≤2 rounds.
+At the round cap, take the default for each unanswered non-blocking question, label it, and say so.
+A still-unanswered blocking question keeps the gate `BLOCKED` — escalate it to the user, never default it.
 Every question carries 2–3 options and a recommendation with its evidence; a default only for non-blocking questions.
 Protocol: **reference/request-clarification-protocol.md**.
 </intake-gate>
@@ -85,8 +87,6 @@ Re-open the affected claims only, narrower than round 1, and say what changed.
 <context-loading-guide>
 | Load when | Provides | File |
 |---|---|---|
-| Probing a request across goal, scope, success criteria, constraints, and conflict | Intake dimensions, minimum probe, materiality test, question format, quality bar | [reference/intake-dimensions.md](reference/intake-dimensions.md) |
-| Running or exiting the gate, or recording assumptions | Gate states, round cap, tone, batch rules, assumption lifecycle | [reference/request-clarification-protocol.md](reference/request-clarification-protocol.md) |
 | Seeing a vague request challenged with options | Worked 3-question gate with inference list | [examples/challenging-a-vague-request.md](examples/challenging-a-vague-request.md) |
 | Seeing **re-challenge-the-ask** narrow a round after evidence | Trigger, affected claims only, record rewritten in place | [examples/re-challenging-after-investigation.md](examples/re-challenging-after-investigation.md) |
 </context-loading-guide>
@@ -137,5 +137,5 @@ Re-open the affected claims only, narrower than round 1, and say what changed.
 <rule>When evidence contradicts an accepted goal, constraint, or vocabulary, apply **re-challenge-the-ask** on the affected claims only — never re-run round 1.</rule>
 <rule>Never start work on a private restatement — show the inference list, then proceed.</rule>
 <rule>Never ask the user from a dispatched sub-agent — return the open questions upward per [reference/request-clarification-protocol.md](reference/request-clarification-protocol.md#ownership).</rule>
-<rule>When an accepted default is taken, label it `Assumption (user-accepted, unverified)` and hand it to the calling skill's artifact per [reference/request-clarification-protocol.md](reference/request-clarification-protocol.md#assumption-lifecycle).</rule>
+<rule>When an accepted default is taken, apply the assumption lifecycle per [reference/request-clarification-protocol.md](reference/request-clarification-protocol.md#assumption-lifecycle).</rule>
 </rules>

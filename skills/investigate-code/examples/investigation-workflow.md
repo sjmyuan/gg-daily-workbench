@@ -72,6 +72,8 @@ Applies `<present-findings-with-confidence>`.
 
 ## Variation: "Why" Questions
 
+The variations below adapt the capability's search and presentation focus — judgment guidance, not output templates.
+
 When the user asks "why" (e.g., "Why event-driven instead of REST?"), the same investigate-codebase capability applies.
 Its synthesis step emphasizes design rationale:
 

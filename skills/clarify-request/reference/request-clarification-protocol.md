@@ -9,7 +9,9 @@ Use with **clarify-the-ask**. Gate states and the question budget live in **inta
 | **1 — pre-accept** | Before a scope, plan, or dispatch | The full material set, within the `intake-gate` question budget |
 | **2 — post-evidence** | After investigation or an answered sub-question | Narrower than round 1, within the same budget |
 
-Round 2 fires only on a **re-challenge-trigger**. At the round cap on a clarification, accept with assumptions and say so. At the cap on a re-challenge, present the contradiction and both readings to the user — a contradicted claim has no safe default.
+Round 2 fires only on a **re-challenge-trigger**.
+At the round cap on a clarification, defaults are taken per **intake-gate**; an unanswered blocking question keeps the gate `BLOCKED`.
+At the cap on a re-challenge, present the contradiction and both readings to the user — a contradicted claim has no safe default.
 
 ## Question order
 
@@ -34,16 +36,15 @@ Round 2 fires only on a **re-challenge-trigger**. At the round cap on a clarific
 
 ## Gate transitions
 
+State definitions and the inference-count decision live in **intake-gate**; this file owns the loop detail.
+
 | State | Transition |
 |---|---|
 | `ACCEPTED` | No material finding survives |
 | `ACCEPTED-WITH-ASSUMPTIONS` | Defaults were taken; each is labeled |
-| `BLOCKED` | A blocking question has no safe default — ask, then re-run |
+| `BLOCKED` | A blocking question has no safe default — ask, then re-run; it stays `BLOCKED` at the round cap |
 
-- A request with **nothing inferred** passes on its restatement.
-- A request with **any inference** is shown back as a restatement plus the inference list — the user confirms or corrects it before any work starts.
 - Silence is not confirmation: end the round after showing the list.
-- A confirmed inference is never an assumption.
 - A user "just do it" is a waiver of the *questions*, never of the list: show the inferences, take the default for each non-blocking question, label each, and record `ACCEPTED-WITH-ASSUMPTIONS`.
 - An inference neither confirmed nor defaulted is unresolved — ask it or drop it.
 
@@ -59,10 +60,8 @@ Round 2 fires only on a **re-challenge-trigger**. At the round cap on a clarific
 ## Ownership
 
 - The gate runs in the **calling session** — user dialogue is single-threaded.
-- The gate returns the **acceptance record** — restatement, inferences, questions asked, gate state, assumptions. A caller holding no record did not run the gate.
-- The record stays in the session; the caller persists its **outcome** — the settled request and the labeled assumptions — never the dialogue that produced them.
+- The gate returns the **acceptance record**; a caller holding no record did not run the gate. The record's home and outcome routing live in **acceptance-record**.
 - A dispatched sub-agent returns open questions upward; it never asks the user.
-- The gate **replaces** an existing confirmation step; never add a second checkpoint.
 
 ## Anti-patterns
 

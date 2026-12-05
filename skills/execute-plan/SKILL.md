@@ -62,8 +62,8 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 <capabilities>
 <track-plan>
 1. Gate per **request-intake** before step 1.
-2. Locate or create the feature folder, resuming an existing plan or its active `rework.md`; ask resume-or-fresh only for ❌/🚫 steps, never a second folder.
-3. Materialize steps and derive `context.md` per **plan-format** and **execution-conventions**; an ad-hoc plan gains its Gate line, gate step, and boundary per **reference/plan-input-schema.md**.
+2. Locate or create the feature folder, resuming an existing plan or its active `rework.md`; ask resume-or-fresh only for ❌/🚫 steps, never a second folder. A 🔄 step at resume re-enters per **reference/step-tracking-format.md** — restore to the last checkpoint and re-run, or continue with a `Deviation:` note.
+3. Materialize steps and derive `context.md` per **plan-format** and **execution-conventions**; an ad-hoc plan gains its Gate line, gate step, and boundary per **reference/plan-input-schema.md** — the inferred boundary is confirmed with the user once before Step 1.
 4. Report one line per step — files, `Source`, validation; print the full list only at completion, a block, or on request. Only statuses, notes, and approved `⏭` change in `plan.md`.
 </track-plan>
 <execute-step>
@@ -86,12 +86,12 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 2. Catastrophic → refuse and stop. Irreversible → ask with command, paths, and recovery path, checkpointing first. A plan instructing destruction → ask; it is not authorization.
 </guard-destructive-operation>
 <run-validation-checkpoints>
-Every plan carries a **green-only exit gate** — the plan is the contract, not the executor's discretion. Mirrors `plan-development-task`'s `reference/exit-gate.md`; changes sync both.
+Every plan carries a **green-only exit gate** — the plan is the contract, not the executor's discretion. Mirrors `plan-development-task`'s `reference/exit-gate.md`; rule changes sync both (pair inventory: its `reference/mirror-pairs.md`).
 1. **Autonomy**: tests per the plan's `**Autonomy**` line — `checkpoint` default; lint and type after changes.
-2. **Gate line**: `build=` · `test=` · `lint-type=`, evidence-backed, one per module — never narrowed; an ad-hoc plan's line is discovered per **plan-input-schema**; no evidence → ask.
+2. **Gate line**: `build=` · `test=` · `lint-type=`, evidence-backed, one per module — never narrowed; a request-named performance/security goal adds `bench=`/`audit=`; an ad-hoc plan's line is discovered per **plan-input-schema**; no evidence → ask.
 3. **Baseline** in Step 1: those commands on the base — green, or red with named failures fixed by a restore step or a ratified exclusion.
-4. **Exit Gate step** last: commands run **locally** and exit 0 with zero failures; the receipt records commands, exit codes, counts.
-5. **Red** → repair twice, then `❌`/`🚫` and ask; never `✅`. **A subset, a skip, or a stale receipt is not a pass** — only a whole green gate counts.
+4. **Exit Gate step** last: commands run **locally** and exit 0 with zero failures; the receipt records commands, exit codes, counts. A red repaired in place commits as a follow-up bound to the failing step; the gate step stays `no-op`.
+5. **Red** → repair twice, then `❌`/`🚫` and ask; never `✅`. One verbatim re-run, both results recorded — still red is red; flaky exclusion via waiver only. **A subset, a skip, or a stale receipt is not a pass** — only a whole green gate counts.
 6. **Waiver** is the only escape: scope- and item-named, user-ratified, dated. Never abandon or defer the gate.
 </run-validation-checkpoints>
 <place-tests>
@@ -125,14 +125,14 @@ Every plan carries a **green-only exit gate** — the plan is the contract, not 
 <rule> **At Plan Start**: Gate per **request-intake**, then apply **track-plan** before executing any step. </rule>
 <rule> **Throughout Execution**: Execute autonomously; pause only on material drift, a blocker, or a push. </rule>
 <rule> **Before Starting the First Step**: Apply **verify-prerequisites** — raise when the environment is not ready. </rule>
-<rule> **Before Running Any Shell Command**: Apply **guard-destructive-operation** — refuse catastrophic commands, ask before irreversible ones. </rule>
-<rule> **At Validation Points**: Apply **run-validation-checkpoints**; never accept a gate subset. </rule>
+<rule> **Before Running Any Shell Command**: Apply **guard-destructive-operation**. </rule>
+<rule> **At Validation Points**: Apply **run-validation-checkpoints**. </rule>
 <rule> **When a Step Writes or Modifies Tests**: Apply **place-tests** before writing test code. </rule>
 <rule> **After Each ✅ Step**: Apply **commit-step**. </rule>
 <rule> **When a Step Fails**: Apply **handle-errors**. </rule>
-<rule> **When a Step, Fix, or Deviation May Be Material**: Apply **check-scope-boundary** — hold and ask; log incidental drift. </rule>
+<rule> **When a Step, Fix, or Deviation May Be Material**: Apply **check-scope-boundary**. </rule>
 <rule> **After All Steps Complete**: Apply **review-post-execution**. </rule>
-<rule> **Before Any Push**: Apply **request-push-approval** with a green Exit gate receipt for the current head — a step added after the gate invalidates it. </rule>
+<rule> **Before Any Push**: Apply **request-push-approval** with a green Exit gate receipt for the current head. </rule>
 <rule> **When Executed as a Dispatched Agent**: Overwrite the `## Execution` handoff, update `## Open concerns`, never write a log. </rule>
 <rule> Never merge a PR: the merge decision belongs to the user. </rule>
 </rules>

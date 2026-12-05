@@ -10,7 +10,6 @@ description: Plan development work — diagnose the change, choose the evidence 
 - User wants to plan a rework for an already-implemented feature — a sibling `rework.md`
 - An in-flight plan needs steps added, removed, or reordered before they run
 - User asks to revert, restore, copy, or keep code, or port a change from another branch or commit
-
 - Do NOT decompose a multi-feature or multi-repo change — apply **orchestrate-feature-delivery** first, then plan each cell.
 </when-to-use-this-skill>
 
@@ -52,6 +51,7 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 | Judging a weak plan | Same request, both | [examples/plan-quality-tradeoff.md](examples/plan-quality-tradeoff.md) |
 | Persisting a confirmed plan | `plan.md` + `context.md` | [examples/export-plan.md](examples/export-plan.md) |
 | Draft into a charter | Section triage | [examples/context-charter.md](examples/context-charter.md) |
+| Editing or reviewing a doctrine file | Mirror-pair inventory | [reference/mirror-pairs.md](reference/mirror-pairs.md) |
 </context-loading-guide>
 </knowledge>
 

@@ -1,6 +1,7 @@
 # Example: Verification Confirms a Sub-Agent's Finding (Accept)
 
-**Scenario**: A code-exploration sub-agent reported that the auth token cache is invalidated on password change, citing `TokenCacheService.java:42`. The finding feeds a security-audit area, so the spike orchestrator runs the verification loop before embedding it in the findings doc.
+**Scenario**: A sub-agent reported that the auth token cache is invalidated on password change, citing `TokenCacheService.java:42`.
+The finding feeds a security-audit area, so the orchestrator runs the verification loop before embedding it in the findings doc.
 
 Applies **verify-sub-agent-results** — the **question-the-result** → verify → compare → accept loop.
 
@@ -15,12 +16,15 @@ Applies **verify-sub-agent-results** — the **question-the-result** → verify 
 4. **Evidence** — Is the call reachable from the password-change controller, or dead code?
 
 Prioritized challenges:
-- **C1 (Correctness, high)** — `TokenCacheService.java:42` calls `cache.invalidate(userId)` on password change: the cited line must exist and be reachable from every password-change path. Satisfactory answer: confirm the line exists and trace the call from the password-change controller.
-- **C2 (Completeness, high)** — Password change invalidates cached tokens: only the `TokenCacheService` path is covered; if the refresh-token path skips this cache, invalidation is incomplete. Satisfactory answer: confirm the refresh flow also invalidates, or explain why it need not.
-- **C3 (Ambiguity, medium)** — "Invalidates cached tokens": unclear whether access and refresh tokens are both covered and whether the cache is keyed by `userId` or by token. Satisfactory answer: state the token types and cache keying.
+- **C1 (Correctness, high)** — `TokenCacheService.java:42` calls `cache.invalidate(userId)` on password change: the cited line must exist and be reachable from every password-change path.
+  Satisfactory answer: confirm the line exists and trace the call from the password-change controller.
+- **C2 (Completeness, high)** — Password change invalidates cached tokens: only the `TokenCacheService` path is covered; if the refresh-token path skips this cache, invalidation is incomplete.
+  Satisfactory answer: confirm the refresh flow also invalidates, or explain why it need not.
+- **C3 (Ambiguity, medium)** — "Invalidates cached tokens": unclear whether access and refresh tokens are both covered and whether the cache is keyed by `userId` or by token.
+  Satisfactory answer: state the token types and cache keying.
 
-## Verification (new `code-analyst`)
-The evidence is code, so a NEW `code-analyst` in `investigate` mode (not the original instance) is dispatched with the protocol brief (abridged — full schema in `reference/verification-protocol.md`):
+## Verification (new code-reading verifier)
+The evidence is code, so a NEW read-only code-reading agent (not the original instance) is dispatched with the protocol brief (abridged — full schema in `reference/verification-protocol.md`):
 - The original claims and C1–C3.
 - Established evidence: the producer's cited `TokenCacheService.java:42`.
 - Open claims: reachability from every password-change path; token types covered.

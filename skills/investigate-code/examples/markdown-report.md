@@ -8,7 +8,7 @@
 
 Applies `<compile-markdown-report>`.
 
-```markdown
+````markdown
 # Investigation Report: User Registration Flow
 
 > **Date**: 2026-07-21
@@ -143,6 +143,6 @@ Remaining frames `[3]`–`[5]` follow the same format (abridged here).
 - [ ] Read `VerificationTokenService` for expiry cleanup
 - [ ] Check `notification-service` template rendering and SMTP
 - [ ] Review rate limiting on `POST /register`
-```
+````
 
 Sections 1–2 come from `<analyze-cross-repo-dependencies>` and `<draw-c4-diagram>`, 3 from `<draw-sequence-diagram>`, 4 from `<trace-call-stack>`, 7 from `<present-findings-with-confidence>`.

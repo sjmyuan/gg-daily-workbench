@@ -19,7 +19,7 @@ A plan that arrives without the full `plan.md` header is completed before Step 1
 - **Step blocks**: every step gets the six-field block (Objective / Files / Source / Implementation / Validation / Status).
 - **Gate line**: discover `build=` / `test=` / `lint-type=` from repo evidence (CI config, build or task files, contributor docs, repo scripts) — the planner-side gate discovery rule. No evidence → ask the user; a guessed command is a gate that fails for the wrong reason.
 - **Exit gate step**: appended as the last step — every gate command runs locally, and its `Status` carries the receipt (commands, exit codes, counts).
-- **Scope Boundary**: absent → derive a minimal **May change** from the steps' objectives (per **check-scope-boundary**); a plan-level boundary is written when the request names one.
+- **Scope Boundary**: absent → derive a minimal **May change** from the steps' objectives (per **check-scope-boundary**); a plan-level boundary is written when the request names one. The inferred boundary is shown to the user for one confirmation before Step 1; `Mode: delivery` records it under `## Open concerns` as `Assumption (user-accepted, unverified)` instead of asking.
 - **Baseline**: the gate commands run on the base before Step 1 (**verify-prerequisites**) — green, or red with named failures raised to the user.
 
 A summarized plan that already carries its gate and boundary is materialized unchanged.

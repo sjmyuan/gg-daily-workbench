@@ -22,6 +22,8 @@ Scale depth to the **blast radius of the claim**, not the number of artifacts. V
 | **Full loop** | Load-bearing ADR decision, irreversible or high-cost outcome, conflicting evidence, or user request | Verify → repair once → scoped confirm (cap 2) |
 
 - Default to **Single pass**; **Full loop** is opt-in by the criteria above.
+- Worked note — **Skip**: "the doc's numbering looks off" stays with the owning skill's checklist; no verifier is dispatched.
+- Worked note — **Fidelity**: "the summary's counts disagree with the ledger" is checked against the ledger, never re-investigated.
 - A `DISAGREE` gets one repair by a new evidence-matched agent; confirm only the changed claims, never the settled ones.
 - `UNCERTAIN` is a valid outcome: tag the claim **unverified** in the evidence doc and surface it to the user — do not loop for convergence.
 - Verify only **material** claims, capped at the top 3 by impact; note low-priority challenges without verifying them.
@@ -33,12 +35,12 @@ Route each challenge to the agent that can read the evidence that would settle i
 
 | Evidence that settles the challenge | Verifier |
 |---|---|
-| Code / current-state behavior (source, symbols, `file:line`) | a NEW `code-analyst` in `investigate` mode (or the platform's closest code-reading agent) |
+| Code / current-state behavior (source, symbols, `file:line`) | A NEW read-only code-reading agent (e.g., `code-analyst` in `investigate` mode, or the platform's closest code-reading agent) |
 | Non-code (research comparables, decision reasoning, document structure/format) | A NEW agent of the same type as the producer |
 
 - **Per challenge, not per result** — one result's challenges may split across verifiers.
 - **Documents are not evidence** — a producer-type agent re-reading its own doc type cannot verify code claims.
-- Route code claims to a NEW `code-analyst` in `investigate` mode — never the instance that wrote the document or produced the claim.
+- Route code claims to a NEW read-only code-reading agent — never the instance that wrote the document or produced the claim.
 - **`investigate` mode** — a read-only verifier role: reads primary sources, reports verdicts with citations, writes no file.
 - Any agent that can do this qualifies; the named agent is an example.
 - **Structure and format** stay with the owning skill's checklist, not the evidence loop.
@@ -102,7 +104,7 @@ Return a per-challenge verdict, each citing its primary source (file:line, doc, 
 
 ## Repair loop
 
-- Dispatch a NEW evidence-matched agent — never the original instance: `code-analyst` (`investigate`) re-investigates a wrong code fact; the producer's type recompiles a document.
+- Dispatch a NEW evidence-matched agent — never the original instance: a read-only code-reading agent re-investigates a wrong code fact; the producer's type recompiles a document.
 - The repairing agent returns its work as text; it writes a file only where the caller grants an explicit path.
 - The brief carries: the challenged claims, each DISAGREE verdict with its cited source and evidence, and the corrected understanding.
 - The agent redoes only the affected work and must address every divergence — not rubber-stamp the earlier result.
@@ -118,7 +120,7 @@ Return a per-challenge verdict, each citing its primary source (file:line, doc, 
 | Handing over "these are verified" with no settled-vs-open split | Name the open Inferred/Assumption/Gap claims so the verifier targets them |
 | Treating handed-over locations as exhaustive | The verifier must be free to go beyond them |
 | Reusing the original agent instance in verification or re-investigation | It will defend or anchor on its own output; always dispatch a new agent |
-| Verifying code claims with the producing instance | Route code challenges to a NEW `code-analyst` in `investigate` mode, which writes nothing |
+| Verifying code claims with the producing instance | Route code challenges to a NEW read-only code-reading agent, which writes nothing |
 | Sending only the verdict back in re-investigation | The agent needs the verifier's evidence and corrected understanding to redo its investigation |
 | Treating "same wording" as agreement | Compare substance and evidence, not phrasing |
 | Verifying low-priority challenges | Dispatch only material (high/medium) challenges; note low-priority ones |

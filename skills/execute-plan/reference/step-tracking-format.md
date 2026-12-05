@@ -1,6 +1,6 @@
 # Step Tracking Format
 
-The step block mirrors `plan-development-task`'s `reference/plan-file-format.md` template — the six fields and their order are the contract; a change to either file syncs both.
+The step block mirrors `plan-development-task`'s `reference/plan-file-format.md` template — the six fields and their order are the contract; a change to either file syncs both (pair inventory: its `reference/mirror-pairs.md`).
 
 Record each step in the plan file using this format (each line one fact):
 
@@ -28,6 +28,8 @@ Record each step in the plan file using this format (each line one fact):
 `[letter]` appears only for amendment insertions (`Step 3a`); file order is execution order.
 
 When a step is abandoned by an approved amendment, keep its number and record `**Status**: ⏭ Abandoned — <reason>`; it has no commit and is skipped on resume.
+
+A 🔄 step found at resume is interrupted work with no commit: re-enter it per **track-plan** — restore to the checkpoint and re-run, or continue deliberately with a `Deviation:` note. It never becomes ✅ without its `Validation`.
 
 ## Implementation and status
 

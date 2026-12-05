@@ -1,7 +1,7 @@
 # Plan File Format and Template
 
 Single template for every plan this skill generates. **execute-plan** consumes the step block
-unchanged — its `step-tracking-format.md` mirrors this template. Never invent a variant.
+unchanged — its `step-tracking-format.md` mirrors this template (pair inventory: **reference/mirror-pairs.md**). Never invent a variant.
 
 One artifact, one job: `index.md` = state · `context.md` = charter · `plan.md` = execution ·
 the rework file = delta · git/PR = record. Budgets: **doc-budgets**.
@@ -68,7 +68,7 @@ or a deviation. What landed is the commit and its diff; never restate it in `pla
 |---|---|
 | Title | `# Plan: <feature> — <outcome>`; one line. |
 | Metadata | `Type` (`bug-fix` · `feature` · `refactor` · `restore`); `Branch` as `<branch>` off `<base>`; `Test strategy` (`test-first` · `characterization-first` · `type/config-only` · `none (mechanical)`) + why it fits. |
-| Gate | One `**Gate**` line — `build=` · `test=` · `lint-type=`, each evidence-backed (`file:line`); monorepos repeat the line per module. `**Gate waiver**` only when user-ratified (see **exit-gate**). |
+| Gate | One `**Gate**` line — `build=` · `test=` · `lint-type=`, each evidence-backed (`file:line`); a request naming performance/security adds `bench=`/`audit=` (see **exit-gate**); monorepos repeat the line per module. `**Gate waiver**` only when user-ratified (see **exit-gate**). |
 | Autonomy | `stepwise` runs the gate every step, `checkpoint` at milestones with affected tests per step, `auto` when cheap. Omitted → `checkpoint`; `stepwise` is chosen, never defaulted into. |
 | Order | Title → metadata → `## Scope Boundary` → `## Risk` → `## Decisions` (optional) → `## Steps`. |
 | Scope Boundary | Zone order fixed per **scope-boundary**; write `Protected zones: none added` when nothing is added. |

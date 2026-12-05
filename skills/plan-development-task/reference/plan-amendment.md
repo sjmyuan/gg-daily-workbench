@@ -45,7 +45,7 @@ A step that is deliberately not executed:
 One row per amendment; newest last.
 
 ## Resume
-Resume at the first ⏳ or 🚫 step; skip ✅ and ⏭. Remaining count includes only pending and blocked steps.
+Resume at the first ⏳, 🔄, or 🚫 step; skip ✅ and ⏭. A 🔄 step is interrupted work: re-enter it per executor doctrine — diff against its `Files` and the last checkpoint before continuing. Remaining count includes only pending and blocked steps.
 
 ## Abandoned step format
 

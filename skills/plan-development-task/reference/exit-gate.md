@@ -2,7 +2,7 @@
 
 Every plan ships a green-only **exit gate**: recorded commands, a proven baseline, one final step,
 and a receipt. The plan is the contract — the gate is never the executor's discretion.
-Execution keeps its own copy in execute-plan's **run-validation-checkpoints**; rule changes sync both.
+Execution keeps its own copy in execute-plan's **run-validation-checkpoints**; rule changes sync both (pair inventory: **reference/mirror-pairs.md**).
 Under `Mode: delivery`, every "ask the user" below returns as `NEEDS_CONTEXT` instead — the planner never blocks on the user.
 
 ## 1. Gate commands (plan time)
@@ -18,6 +18,9 @@ Discover the commands from repo evidence; never invent them and never accept "ru
 
 Record one header line: `**Gate**: build=<cmd> · test=<cmd> · lint-type=<cmd>`, each with its
 `file:line`. Monorepos list one row per module or package — every row must pass.
+An optional `bench=` (or `audit=`) slot appears only when the request names performance (or
+security) as a goal, under the same evidence and baseline rules. A slot the request does not
+name is speculative hardening.
 
 **All gate commands run locally in the worktree.** The gate never polls, waits for, or delegates
 to a remote pipeline; a CI config is read only to discover the canonical command.
@@ -56,6 +59,8 @@ Last step in `## Steps`, after cleanup:
 ```
 
 - Red → repair (maximum 2 attempts) → still red: `❌` or `🚫` and ask the user. Never `✅`.
+- A repair commits as a follow-up bound to the failing step, recorded in that step's `Status` line; the gate step itself stays `no-op` and never commits.
+- A red allows exactly one verbatim re-run, both results recorded. One-red-one-green is still red — a flaky exclusion goes through the waiver, never a silent rerun.
 - `✅` requires a receipt in the `Status` line: command, exit code, counts
   (`build=0 · test=412 passed, 0 failed · lint=0`).
 - Placement is last. Any later step invalidates the receipt — re-run the gate. An amendment inserts before it; the gate never moves.
@@ -100,7 +105,8 @@ The only escape, and only with the user:
 | "The suite is slow" | Pay it once; a red merge costs more |
 | "Only config and docs changed" | Config breaks startup — waive it explicitly if truly inert |
 | "The failures are unrelated" | Name them and get ratification, or fix them |
-| "It was green before my last edit" | Then re-run it and prove it |
+| "It was green before my last edit" | Then re-run it and prove it — once, recorded |
+| "The test is flaky" | One verbatim re-run, both results recorded; still red is red — exclusion via waiver |
 | "CI is the real gate" | The gate is local and blocking; CI runs later and never substitutes for it |
 
 ## 8. Checklist
@@ -110,4 +116,5 @@ The only escape, and only with the user:
 - [ ] Exit Gate is the final step, with a pass rule and a receipt requirement
 - [ ] Every gate command runs locally; no remote pipeline status is required or awaited
 - [ ] No forbidden narrowing phrase anywhere in the gate
+- [ ] Optional `bench=`/`audit=` slot, if any, names a goal the request named
 - [ ] Waiver, if any, is scope-named, item-named, dated, and user-ratified

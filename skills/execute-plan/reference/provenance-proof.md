@@ -4,7 +4,7 @@ Scope: what the executor needs to materialize a step and prove it. The planner o
 the plan shape and the Scope Boundary; this file covers `Source`, the ladder, and the
 proof commands run before each commit.
 
-Planner-side doctrine: `plan-development-task`'s `reference/provenance-first.md`; the ladder, the source table, and the proof commands stay identical — changes sync both.
+Planner-side doctrine: `plan-development-task`'s `reference/provenance-first.md`; the ladder, the source table, and the proof commands stay identical — changes sync both (pair inventory: plan-development-task's `reference/mirror-pairs.md`).
 
 ## Source declaration
 

@@ -30,6 +30,10 @@ Applies `<analyze-cross-repo-dependencies>`.
 
 **❓ Gap**: `notification-service`'s consumers were not opened — both inbound edges are inferred from event names.
 
+**Failure cascades**: both `order-service` sync HTTP links block checkout end-to-end when a target is down; the async Kafka edges only delay notifications.
+
+**Offer**: "I can draw these dependencies as a C2 landscape — want the picture?" User: "Yes."
+
 ### Step 2 — Draw C2 Container Diagram
 
 Applies `<draw-c4-diagram>`.

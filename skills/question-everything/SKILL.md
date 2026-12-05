@@ -1,6 +1,6 @@
 ---
 name: question-everything
-description: Verify results returned by an agent: challenge each claim against primary sources and route it to an evidence-matched verifier. Prefer the project's own equivalent when one exists. Use when questioning, validating, repairing, resolving conflicts, or before a decision.
+description: Verify agent results: challenge each claim against primary sources, route it to an evidence-matched verifier. Use when questioning, validating, or repairing a result, resolving conflicts, or before a load-bearing decision.
 ---
 
 <when-to-use-this-skill>
@@ -59,11 +59,10 @@ Template: **reference/verification-protocol.md**.
 <context-loading-guide>
 | Load when | Provides | File |
 |---|---|---|
-| Raising challenges on a returned result | Six-dimension rubric, challenge output format, prioritization, quality bar | [reference/questioning-dimensions.md](reference/questioning-dimensions.md) |
-| Running an accept, repair, or contradict round | Verdict vocabulary, traps list, round cap, brief template | [reference/verification-protocol.md](reference/verification-protocol.md) |
 | Seeing a worked questioning pass on a returned result | End-to-end example of raising prioritized challenges only | [examples/raising-challenges.md](examples/raising-challenges.md) |
 | Seeing a worked verification round that accepts | Verification accept example | [examples/confirming-result.md](examples/confirming-result.md) |
 | Seeing a worked contradict + reinvestigate round | Verification contradict example (two rounds) | [examples/contradicting-result.md](examples/contradicting-result.md) |
+| Seeing a verdict that cannot be settled from sources | UNCERTAIN handling: tag unverified, surface, no further round | [examples/uncertain-result.md](examples/uncertain-result.md) |
 </context-loading-guide>
 
 </knowledge>
@@ -89,7 +88,7 @@ Template: **reference/verification-protocol.md**.
 1. Load [reference/verification-protocol.md](reference/verification-protocol.md).
 2. Set the verification depth from the protocol's tier table by blast radius; a **Skip**-tier result stays with the owning skill's checklist — dispatch no verifier.
 3. Apply **question-the-result** to raise prioritized challenges on the returned result.
-4. Route each material challenge to an evidence-matched verifier per **result-doctrine**, matching the verifier to the evidence per [reference/verification-protocol.md](reference/verification-protocol.md#verifier-selection).
+4. Route each material challenge to an evidence-matched verifier per [reference/verification-protocol.md](reference/verification-protocol.md#verifier-selection).
 5. Carry the known context per **brief-context** with every brief.
 6. If no evidence-matched verifier is available, verify each challenge directly against primary sources.
 7. Collect per-challenge verdicts (AGREE / DISAGREE / UNCERTAIN), each traceable to its challenge and citing its primary source.
@@ -107,9 +106,10 @@ Template: **reference/verification-protocol.md**.
 </capabilities>
 
 <rules>
-<rule>When a returned result will be consumed downstream, apply **question-the-result**; then apply **verify-sub-agent-results** at the depth set by the protocol's verification depth — Skip-tier results are not dispatched to a verifier.</rule>
+<rule>When a returned result will be consumed downstream, apply **question-the-result**, then **verify-sub-agent-results** at the protocol's verification depth.</rule>
+<rule>Never dispatch a verifier for a **Skip**-tier result — it stays with the owning skill's checklist.</rule>
 <rule>When two agents or sub-agents return conflicting results, apply **question-the-result** to each, then **verify-sub-agent-results** to resolve the conflict.</rule>
 <rule>When the user asks to question, challenge, validate, or verify a returned result, apply **question-the-result**, adding **verify-sub-agent-results** when acceptance is required.</rule>
-<rule>Never verify a result in the agent that produced it — a NEW evidence-matched verifier closes every material challenge per [reference/verification-protocol.md](reference/verification-protocol.md#independence-rules).</rule>
+<rule>Never verify a result in the agent that produced it — per [reference/verification-protocol.md](reference/verification-protocol.md#independence-rules).</rule>
 <rule>Never apply this skill to a user-supplied request — it has no primary source and belongs to `clarify-request`'s intake gate.</rule>
 </rules>

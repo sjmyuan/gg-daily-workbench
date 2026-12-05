@@ -37,7 +37,8 @@ Pass bar: every criterion ≥2, none at 1.
 
 Emit each challenge as a numbered item:
 
-`**C<N> (<Dimension>, <priority>)** — <claim questioned>: <why it is suspect>. Satisfactory answer: <what closes the challenge>.`
+`**C<N> (<Dimension>, <priority>)** — <claim questioned>: <why it is suspect>.`
+`Satisfactory answer: <what closes the challenge>.`
 
 - **C<N>** — sequential challenge number
 - **<Dimension>** — one of the six dimensions above

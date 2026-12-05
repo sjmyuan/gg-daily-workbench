@@ -1,7 +1,7 @@
 # Scope Boundary Check
 
 Used by **check-scope-boundary** and **verify-prerequisites**.
-Planner-side doctrine: `plan-development-task`'s `reference/scope-boundary.md`; the materiality test and the incidental list stay identical — changes sync both.
+Planner-side doctrine: `plan-development-task`'s `reference/scope-boundary.md`; the materiality test and the incidental list stay identical — changes sync both (pair inventory: its `reference/mirror-pairs.md`).
 
 ## Zones
 

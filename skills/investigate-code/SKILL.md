@@ -27,6 +27,7 @@ Gate every question before searching — a wrong system or depth wastes the run.
 
 States: `ACCEPTED` · `ACCEPTED-WITH-ASSUMPTIONS` · `BLOCKED`, carried into the answer.
 A brief stating all four fields is the gate result; a clone never asks the user.
+A lightweight, non-blocking scope gate with defaults — not a request-acceptance gate.
 </request-intake>
 
 <search-strategies>
@@ -46,8 +47,8 @@ Choose by message: C4 for architecture, sequence for interactions, flowchart for
 </diagram-types>
 
 <pattern-discovery-heuristics>
-Search peers in order: package naming → suffix (`*Controller`, `*Orchestrator`, `*Adapter`, `*Repository`) → interface implementations → shared annotations → dependency mirroring.
-Fingerprint, matrix, severities: [reference/pattern-discovery-strategies.md](reference/pattern-discovery-strategies.md).
+Search nearest structural peers first — sibling packages before annotations.
+Heuristic order, fingerprint dimensions, matrix, severities: [reference/pattern-discovery-strategies.md](reference/pattern-discovery-strategies.md).
 </pattern-discovery-heuristics>
 
 <finding-confidence-model>
@@ -109,7 +110,7 @@ Do not load when no spike area has been defined.
 2. Discover code per **search-strategies** — entry points, key classes.
 3. Trace control and data flow — role, data shape, errors.
 4. Analyze dependencies — libraries, modules, services.
-5. Extract the fingerprint: entry, layer chain, stereotypes, externals, errors.
+5. Extract the fingerprint — all six dimensions per [reference/pattern-discovery-strategies.md](reference/pattern-discovery-strategies.md).
 6. Synthesize — answer first, then `file:line` evidence and open areas.
 7. Present per **present-findings-with-confidence**.
 8. Validate — paths checked, no gap omitted, grade ≥7/9 per **quality-bar**.
@@ -153,7 +154,7 @@ Do not load when no spike area has been defined.
 **Objective**: Walk one method's call chain frame by frame.
 
 1. Pick the method from the user or the sequence diagram's critical message.
-2. Trace depth-first per [reference/call-stack-trace-conventions.md](reference/call-stack-trace-conventions.md).
+2. Trace depth-first per [reference/call-stack-trace-conventions.md](reference/call-stack-trace-conventions.md); stop at the requested depth or an external boundary.
 3. Format `[N]` frames, `├─→`/`╰─→` branches, `[repo: name]` cross-repo calls.
 4. Present logic, errors, and decisions; untraced branches ❓ Gap.
 5. Validate — frame `[N]` matches message `N`; every path verified.
