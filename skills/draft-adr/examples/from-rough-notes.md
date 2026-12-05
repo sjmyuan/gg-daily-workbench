@@ -1,6 +1,6 @@
 # Example: Structuring Rough Notes into an ADR
 
-**Scenario**: The user has scattered meeting notes and wants help structuring them into a formal ADR. They don't have a clear problem statement yet — just raw discussion points. This example demonstrates all 5 capabilities starting from unstructured input, with emphasis on **define-problem** (clarifying vague input) and **define-considered-options** (brainstorming when the user hasn't identified clear alternatives).
+**Scenario**: Scattered meeting notes, no clear problem statement yet. Demonstrates all five capabilities from unstructured input, with emphasis on **define-problem** (clarifying vague input) and **define-considered-options** (brainstorming alternatives).
 
 ---
 
@@ -15,7 +15,6 @@
 > 1. **Scope**: Is this decision about the entire auth mechanism (JWT vs. sessions), or are you also considering specific libraries/providers (e.g., Auth0, Passport.js)?
 > 2. **Stakeholders**: Besides the security team, who else is involved? Frontend team? DevOps?
 > 3. **Timeline**: Is there a deadline driving this decision, or is it a proactive improvement?
-> 4. **SSO**: You mentioned SSO is needed "eventually" — is that a near-term requirement (next 3 months) or longer-term?
 
 **User input**:
 > It's about the auth mechanism — JWT vs session-based. Both options would use Passport.js either way. Main stakeholders are the security team and the frontend/backend dev teams. No hard deadline, but we're starting a new feature sprint in 2 weeks and want to settle this. SSO is 6+ months out.
@@ -24,9 +23,8 @@
 > That clarifies things. Let me restate the problem:
 >
 > **Problem Statement**: We need to decide between JWT-based and session-based authentication for our React SPA + Node.js backend. Both options would use Passport.js for implementation. Key context:
-> - The security team is concerned about token revocation capabilities
-> - SSO integration is planned but not urgent (6+ months out)
-> - Decision needed within 2 weeks before the next feature sprint
+> - The security team is concerned about token revocation; SSO is 6+ months out
+> - Decision needed within 2 weeks, before the next feature sprint
 >
 > Does this accurately capture the problem?
 
@@ -38,16 +36,10 @@
 > ```mermaid
 > C4Context
 >     title Auth System — System Context
->
 >     Person(user, "User", "Logs in and calls the API")
->
->     System_Boundary(auth_system, "Auth System") {
->         System(spa, "React SPA", "Single-page web app")
->         System(be, "Node.js Backend", "AuthN: JWT or Session (decision pending)")
->     }
->
+>     System(spa, "React SPA [unchanged]", "Single-page web app")
+>     System(be, "Node.js Backend [CHANGED by decision]", "AuthN: JWT or Session (decision pending)")
 >     System_Ext(audit, "Audit Log", "SOC 2 audit trail")
->
 >     Rel(user, spa, "login / API calls")
 >     Rel(spa, be, "Bearer token / session cookie")
 >     Rel(be, audit, "audit events")
@@ -57,40 +49,26 @@
 >
 > ```mermaid
 > C4Component
->     title Node.js Backend — Component Diagram
->
->     Container_Boundary(be, "Node.js Backend") {
->         Component(am, "Auth Middleware", "Express middleware", "Authenticates requests")
->         Component(ts, "Token Service", "Module", "Validates / issues tokens")
->         Component(al, "Audit Logger", "Module", "Logs auth events")
->
->         Rel(am, ts, "validate / issue token")
->         Rel(ts, am, "token result")
->         Rel(am, al, "log auth events")
->     }
->
+>     Component(am, "Auth Middleware", "Express middleware", "Authenticates requests")
+>     Component(ts, "Token Service", "Module", "Validates / issues tokens")
+>     Component(al, "Audit Logger", "Module", "Logs auth events")
 >     ContainerDb(audit, "Audit Log", "Log store", "SOC 2 audit trail")
->     System_Ext(spa, "React SPA", "Single-page web app")
->
->     Rel(spa, am, "requests with credentials")
->     Rel(al, audit, "write")
+>     Rel(am, ts, "validate / issue token")
+>     Rel(al, audit, "write auth events")
 > ```
 >
 > Since revocation is the key concern, let me zoom into the compromised-account flow with a sequence diagram:
 >
 > ```mermaid
 > sequenceDiagram
->     %% Level: container — cross-system flow
+>     %% Level: container — cross-system flow; the failure/revocation path the decision must answer
 >     actor User
->     actor Sec as Security Team
 >     participant BE as "Node.js Backend"
 >     participant AUTH as "AuthN Service (external)"
->
 >     User->>BE: request (Bearer token)
 >     BE->>AUTH: verifyToken(token)
 >     AUTH-->>BE: TokenStatus
->     Sec->>BE: reportCompromised(userId)
->     BE->>AUTH: revokeAccess(userId)
+>     BE->>AUTH: revokeAccess(userId) — on compromise report
 >     AUTH-->>BE: revoked
 > ```
 
@@ -127,9 +105,9 @@
 **Agent output**:
 > Two options is a good start. Let me brainstorm a bit more to make sure we're not missing anything:
 >
-> - **Status quo**: Keep JWT as-is (but this doesn't address the revocation concern — worth including so we can evaluate the cost of doing nothing)
-> - **Hybrid approach**: JWT access tokens + a token blacklist/denylist in Redis — gives you revocation without full session state
-> - **Opaque tokens**: Use reference/opaque tokens that map to server-side state, similar to sessions but with a token-style interface
+> - **Status quo**: Keep JWT as-is — prices the cost of doing nothing about revocation
+> - **Hybrid approach**: JWT access tokens + a denylist in Redis — revocation without full session state
+> - **Opaque tokens**: Reference tokens mapped to server-side state — too close to sessions to count as distinct
 >
 > Here are the options I'd propose:
 >
@@ -149,7 +127,7 @@
 
 ## Capability: evaluate-options
 
-*(Abbreviated — same pattern as the database-selection example. Each option is evaluated with Pros/Cons tied back to the 5 decision drivers.)*
+*(`evaluate-options` abbreviated — same pattern as the database-selection example, each option evaluated with Pros/Cons tied to the 5 drivers.)*
 
 **After all evaluations, agent summarizes**:
 
@@ -161,9 +139,7 @@
 | `SP 2` Statelessness | ✅ | ❌ | ⚠️ |
 | `SP 3` SSO readiness | ✅ | ⚠️ | ✅ |
 
-> JWT (status quo) is eliminated by the revocation hard constraint. Sessions satisfy all hard constraints but compromise statelessness. JWT + Redis denylist satisfies all hard constraints and strikes the best balance on soft preferences — it preserves most statelessness (Redis is lightweight) and keeps SSO readiness.
->
-> No comparison diagram this time: each knock-out is a plain matrix row, and the tree would only restate them — the table carries the numbers.
+> JWT (status quo) is eliminated by the revocation hard constraint. Sessions satisfy all hard constraints but compromise statelessness. JWT + Redis denylist satisfies all hard constraints and strikes the best balance on soft preferences — it preserves most statelessness and keeps SSO readiness. No comparison diagram this time: each knock-out is a plain matrix row, and the tree would only restate them — the table carries the numbers.
 
 **User confirms**: JWT + Redis denylist.
 

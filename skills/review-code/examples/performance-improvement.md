@@ -106,12 +106,6 @@ public UserProfile getUserProfile(String userId) {
 }
 ```
 
-## Positive Highlights
-- **Excellent algorithmic improvement**: sequential queries replaced with a single JOIN — DB round-trips drop from O(n) to O(1)
-- **Smart caching layer**: Redis cache with proper serialization avoids repeated expensive queries
-- **Clear performance intent**: the change targets the identified bottlenecks directly
-- **Good database indexing**: composite index on `(userId, status, createdDate)`
-
 ## Failure Modes Checked
 
 | Mode | Change under test | Result |

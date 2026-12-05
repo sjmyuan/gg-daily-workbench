@@ -1,10 +1,11 @@
 ---
 name: review-code
-description: Review code and project documents for correctness, security, performance, maintainability, and blast radius. Prefer the project's own equivalent when one exists. Use when reviewing code, diffs, commits, PRs, branches, or project documents, challenging an unreasonable change, or checking it against repo conventions; not for skill files (use review-skill).
+description: Review code and project documents for correctness, security, performance, maintainability, and blast radius. Prefer the project's own equivalent when one exists. Use when reviewing code, diffs, commits, PRs, branches, or project documents, re-reviewing fixes, challenging an unreasonable change, or checking it against repo conventions; not for skill files (use review-skill).
 ---
 
 <when-to-use-this-skill>
 - A user or another agent requests a review of code files, folders, diffs, commits, or pull requests
+- The requester returns fixes from a prior review and asks what is resolved
 - User asks for feedback on code quality, security, performance, or maintainability
 - User supplies one or two branch names for comparison
 - User asks to review a project document (README, design doc, ADR, specification, runbook) — not a SKILL.md
@@ -30,15 +31,7 @@ Load on demand — one row per trigger.
 | Load when | Provides | File |
 |---|---|---|
 | Before starting a review | Conduct rules | [reference/reviewer-conduct.md](reference/reviewer-conduct.md) |
-| Surveying the repo's own rules | Source priority, evidence card | [reference/repo-expertise.md](reference/repo-expertise.md) |
-| About to name a path, move, or destination | Referent ledger, move proof | [reference/referent-grounding.md](reference/referent-grounding.md) |
-| About to judge whether a change is reasonable | Probes, challenge record, blocking | [reference/challenge-taxonomy.md](reference/challenge-taxonomy.md) |
-| About to apply review dimensions | 10 dimensions, failure modes | [reference/review-dimensions.md](reference/review-dimensions.md) |
-| About to assign severity or confidence | Severity and confidence rubric | [reference/severity-levels.md](reference/severity-levels.md) |
-| About to anchor a finding | One-line anchors, PR-inline mode | [reference/finding-anchors.md](reference/finding-anchors.md) |
-| About to write the report | Report and challenge template | [reference/review-output-format.md](reference/review-output-format.md) |
 | Scoping a review under time pressure | Risk ordering, call-graph bounding | [reference/review-efficiency.md](reference/review-efficiency.md) |
-| Retrieving branches, PRs, or uncommitted code | Worktree, refspecs, merge base | [reference/review-checkout.md](reference/review-checkout.md) |
 | Probing a change for hidden bugs | Blast-radius and failure-mode example | [examples/change-context-probe.md](examples/change-context-probe.md) |
 | Challenging a move, placement, or restructure | Worked challenge on an invented path | [examples/unreasonable-change-challenge.md](examples/unreasonable-change-challenge.md) |
 | A change may violate documented repo rules | Worked card that changes a severity | [examples/repo-expertise-grounding.md](examples/repo-expertise-grounding.md) |
@@ -47,6 +40,7 @@ Load on demand — one row per trigger.
 | Reviewing a pull request | PR worktree example | [examples/pull-request-review.md](examples/pull-request-review.md) |
 | Reviewing a performance, migration, or deployment change | Output examples | [examples/performance-improvement.md](examples/performance-improvement.md) · [examples/deployment-safety-review.md](examples/deployment-safety-review.md) |
 | Reviewing a document | Output example | [examples/doc-review.md](examples/doc-review.md) |
+| Verifying returned fixes | Fix-status table, output example | [examples/fix-verification-review.md](examples/fix-verification-review.md) |
 | Writing plain-language findings | **plain-language-presentation** doctrine, terse → explained example | [examples/plain-language-findings.md](examples/plain-language-findings.md) |
 </context-loading-guide>
 
@@ -115,12 +109,25 @@ Load on demand — one row per trigger.
 7. Apply **challenging-the-change** to the change's structure and record the resulting challenges.
 8. Assign severity per **severity-and-confidence** and prepare Issue, Impact, the replacement code, and Confidence.
 9. Anchor each finding per **finding-anchors**.
-10. Format the report per [review-output-format.md](reference/review-output-format.md), loading a matching example — and for a multi-file or multi-area review, brief before delivering: a route over the highest-risk diffs, one prediction, one self-check.
-11. **Validate**: (a) one anchor, quoted line, severity, and Confidence per finding; (b) every referent grounded;
-    (c) blocking challenges set the verdict; (d) Failure Modes Checked and Positive Highlights present;
+10. Format the report per [review-output-format.md](reference/review-output-format.md), loading a matching example.
+11. For a multi-file or multi-area review, brief before delivering: a route over the highest-risk diffs, one prediction, one self-check.
+12. **Validate**: (a) one anchor, quoted line, severity, and Confidence per finding; (b) every referent grounded;
+    (c) blocking challenges set the verdict; (d) Failure Modes Checked present;
     (e) no empty severity sections; (f) non-expert test passed; (g) merge verdict present;
     (h) the **Review quality grade** meets its pass bar.
 </conducting-code-review>
+
+<verifying-fixes>
+**Objective**: Verify returned fixes against the prior review's findings — the delta, not a second full review.
+
+**Steps**:
+1. List the prior findings with anchors and severities — from the request, the session's earlier report, or a cited file.
+2. Diff only the regions the fixes touch; apply **preparing-review-checkout** when they are not local.
+3. Mark each prior finding resolved, partially resolved, or unresolved with evidence at `path:LINE` — a test greened by weakening its assertion is not resolved.
+4. Run the **Failure-mode enumeration** and blast-radius passes over the fix diff; report only defects the fixes introduce.
+5. Report per [review-output-format.md](reference/review-output-format.md): fix-verification mode — the status table first, then new findings; unresolved or new Blockers force the verdict.
+6. **Validate**: every prior finding carries a status with evidence; new findings are anchored and graded; the verdict agrees with the statuses.
+</verifying-fixes>
 
 <reviewing-document>
 **Objective**: Evaluate a document for clarity, completeness, structure, and accuracy.
@@ -139,12 +146,12 @@ Load on demand — one row per trigger.
 <rules>
 <rule>When the user submits files, folders, diffs, or commits, apply **gathering-review-context**, then **conducting-code-review**.</rule>
 <rule>When the user supplies branches, a pull request, or uncommitted changes, apply **preparing-review-checkout** then review inside it; skip no changed file.</rule>
+<rule>When fixes from a prior review come back, apply **verifying-fixes**.</rule>
 <rule>When the subject is a project document, apply **reviewing-document** instead of **conducting-code-review**; when it is a skill file (SKILL.md), route to `review-skill`.</rule>
 <rule>When reviewing any repository, apply **surveying-repo-expertise** before judging conventions, placement, or severity.</rule>
 <rule>When a change looks unreasonable or two readings would change the verdict, apply **challenging-the-change**; never normalize it silently.</rule>
 <rule>When naming a path, package, symbol, flag, or config key, ground it per **referent-grounding** — never from a branch or ticket name.</rule>
 <rule>When presenting findings, anchor each per **finding-anchors** and add a Confidence label, Issue, Impact, and Recommendation.</rule>
-<rule>When a finding is suspected but unproven, report it at its true confidence, naming the evidence that would confirm or refute it.</rule>
 <rule>When a challenge questions a claim returned by another agent rather than the change itself, hand the claim to `question-everything`.</rule>
 <rule>When a large review spans independent modules or documents, apply `fan-out-agents` and merge the returned findings.</rule>
 </rules>

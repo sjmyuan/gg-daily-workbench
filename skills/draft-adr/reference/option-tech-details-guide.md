@@ -1,6 +1,6 @@
 # Option Tech Details Guide
 
-Tech details make each option implementable in the repo: the target-state diagrams and the grounded change set — where each change happens and how to make it. Produced per option by **detail-options-tech**, grounded in code investigation evidence, never assumption. They let the reader evaluate technical feasibility, not just pros and cons.
+Tech details make each option implementable in the repo: the target-state diagrams and the grounded change set — where each change happens and how to make it. Produced per option (heavy tier only) by **detail-options-tech**, grounded in code investigation evidence, never assumption. They let the reader evaluate technical feasibility, not just pros and cons.
 
 ## Evidence base (grounding contract)
 

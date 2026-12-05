@@ -67,7 +67,7 @@ git worktree add <detected-path> <review-branch>
 - Confirm the detected path with the requester when the convention is absent or ambiguous.
 - Never move HEAD on the current checkout.
 - Never review inside the requester's working tree.
-- Never write to the worktree — the review is read-only per **reviewer-conduct.md**.
+- Never edit the reviewed source in the worktree — build and test artifacts are expected; the worktree is discarded after the review (see **reviewer-conduct.md**).
 - Reuse an existing worktree when `git worktree list` already shows one for this branch.
 
 ## 4. Diff from the merge base

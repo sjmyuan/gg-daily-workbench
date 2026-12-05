@@ -85,13 +85,6 @@ void shouldNotPublishDuplicateEventsWithSameMessageId() {
 
 ---
 
-## Positive Highlights
-- Root cause correctly identified — the missing idempotency check, not the broker configuration
-- Minimal, focused change with no unrelated refactoring
-- `Set` lookup keeps the happy path at O(1)
-
----
-
 ## Failure Modes Checked
 
 | Mode | Change under test | Result |

@@ -1,6 +1,6 @@
 # Example: Database Selection for a New Microservice — Walkthrough
 
-**Scenario**: The user is choosing a database for a new order-management microservice and wants a structured walkthrough. Demonstrates **define-problem** → **define-decision-drivers** → **define-considered-options** → **evaluate-options** → **compile-adr**. The service does not exist yet, so **detail-options-tech** takes its no-code branch.
+**Scenario**: The user is choosing a database for a new order-management microservice and wants a structured walkthrough. Demonstrates **define-problem** → **define-decision-drivers** → **define-considered-options** → **evaluate-options** → **compile-adr** — the heavy tier, full pipeline. The service does not exist yet, so **detail-options-tech** takes its no-code branch.
 
 **Companion**: the compiled ADR this walkthrough produces is in [database-selection-adr.md](database-selection-adr.md).
 
@@ -137,7 +137,7 @@ C4Context
 **User input**:
 > "Database Selection for Order-Management Service"; Alice (Tech Lead); draft.
 
-**Agent loads reference/adr-template.md, populates it, orders `C1`–`C3` into the Implementation Plan, then loads reference/adr-quality-checklist.md and passes every item.**
+**Agent loads reference/adr-template.md, populates it, orders `C1`–`C3` into the Implementation Plan, runs `python3 scripts/check_adr.py` (0 findings), then loads reference/adr-quality-checklist.md and passes every judgment item.**
 
 **Agent output**:
 > **Decision**: adopt the compiled ADR and save it as `draft`. **Start here** — 2 stops: `C1` (PostgreSQL driver) gates the build; `C2`'s verification line (`OrderRepositoryIT` connects) is what the rollout depends on.

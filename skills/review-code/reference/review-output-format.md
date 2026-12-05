@@ -61,10 +61,6 @@ Standard template for all review output. Every finding anchors to one line — s
 - **Decision needed**: Which variant should be the project standard? *(Do not default to whichever appeared first — both may be wrong)*
 
 ---
-## Positive Highlights
-*[Call out well-done aspects: clear naming, good test coverage, clever solution, etc.]*
-
----
 ## Failure Modes Checked *(code reviews only)*
 *A row per changed behavior. Mark each mode `verified` or `not verified` with the reason — never leave a changed behavior unassessed.*
 
@@ -125,6 +121,22 @@ Standard template for all review output. Every finding anchors to one line — s
 - For clean reviews with no findings in a severity tier, omit that section rather than writing "None identified"
 - Put Challenges & Questions before Findings; a blocking challenge must agree with the merge verdict, and the summary must count both open challenges and unverified referents
 - Ground every path, package, symbol, flag, and config key per **referent-grounding.md** — a referent you did not read is labeled `unverified` with the failed search, never presented as fact
+
+## Fix-verification mode
+
+When verifying returned fixes, deliver the per-finding status table before any new findings.
+
+| Prior finding | Severity | Status | Evidence |
+|---|---|---|---|
+| Dedup Set grows for the lifetime of the process | 🚫 Blocker | resolved | Bounded cache at `src/events/EventPublisherImpl.java:27` |
+| Duplicates are dropped silently | 🔴 Major | partially resolved | Log added at `:76`; metric still absent |
+
+- Status is `resolved` | `partially resolved` | `unresolved`, each with evidence at `path:LINE` — a test greened by weakening its assertion is not resolved.
+- Defects the fixes introduce follow as normal findings at their severity; unresolved or new Blockers force the verdict.
+
+## Report scaling
+
+A single-file or ≤100-line diff may deliver in compact mode: Summary (with verdict), Challenges & Questions, Findings, Failure Modes Checked — omitting Risks & Assumptions and Recommended Next Steps unless a row would change the verdict. Anchors, severities, the challenge gate, and the Review quality grade are identical in both modes.
 
 ## Plain-language presentation: the non-expert test
 Before delivering, read each finding as the developer who must act on it. Pass means each finding lets them state: (1) what is wrong, in plain language; (2) why it matters, as a specific consequence; (3) what to do, as replacement code or a named next step.

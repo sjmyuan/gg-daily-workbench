@@ -116,11 +116,6 @@ if (code != null) orderService.applyDiscount(order, code);
 
 ---
 
-## Positive Highlights
-- Reading the branch in a worktree surfaced both consumers the patch hid
-- The new `DiscountRule` entity keeps evaluation out of the service layer
-- `DiscountRules` is a small, single-purpose collection wrapper
-
 ## Failure Modes Checked
 
 | Mode | Change under test | Result |

@@ -1,6 +1,6 @@
 # ADR Template
 
-When producing the final ADR document, use the exact structure below. Wrap placeholders in `{{ }}` and fill them in based on the discussion with the user. Apply **reference/writing-style.md** — BLUF takeaway under every heading, prose capped, detail carried by tables, diagrams, and diffs. Every diagram satisfies **reference/diagram-contract.md**.
+When producing the final ADR document, use the exact structure below. Wrap placeholders in `{{ }}` and fill them in based on the discussion with the user. Apply **reference/writing-style.md** — BLUF takeaway under every heading, prose capped, detail carried by tables, diagrams, and diffs. Every diagram satisfies **reference/diagram-contract.md**. For a reversible two-way-door decision, apply the **Light variant** section at the end of this file instead of the full structure.
 
 ````markdown
 # {{YYYY-MM-DD}}-{{TITLE}}
@@ -8,6 +8,9 @@ When producing the final ADR document, use the exact structure below. Wrap place
 * Status: {{STATUS:draft | adopt | declined | superseded}}
 * Area: {{AREA}} <!-- optional; required for spike ADRs, matching scope.md -->
 * Owners: [ Who started and drives the ADR ]
+* Consultees: [ optional — who was consulted ]
+* Supersedes: {{ADR-REF}} <!-- optional: the record this one replaces -->
+* Superseded by: {{ADR-REF}} <!-- optional: set on the replaced record, never rewrite it -->
 * Date: {{DATE}}
 
 ## Context and Problem Statement
@@ -16,63 +19,58 @@ When producing the final ADR document, use the exact structure below. Wrap place
 
 [ ≤3 sentences, SCQA up to the Question: Situation → Complication → Question. Stop at the question — no chosen option, verdict, or result here; the answer belongs only to `## Decision Outcome`. Never lead with background. ]
 
-![Context diagram: system(s) in scope, actors, volumes, and external dependencies]({{DIAGRAM:context}})
-[ Embed the C4 context diagram drawn during define-problem, plus any flowchart or sequence diagram used to zoom into the context. For architecture diagrams use C4 Models see https://c4model.com ]
+![Context diagram: system(s) in scope, actors, volumes, and external dependencies]({{DIAGRAM:context}}) <!-- embed the define-problem context view plus any zoom-in; C4 Models: https://c4model.com -->
 
 ## Decision Outcome
 
 **Chosen:** "[ Option N: <name> ]" — [ 1-sentence justification tied to specific drivers, e.g. "meets `HC 1` (ACID); best on `SP 2` & team expertise" ].
 **Start here:** [ `C1` — the first change in the Implementation Plan, for the reader who came to implement ]
+**Revisit when:** [ the driver change that reopens this decision, e.g. "volume > 10× today" ]
 
 ![C4/flowchart: target state with the chosen option integrated into the context]({{DIAGRAM:solution}})
-[ Embed the target-state view drawn during compile-adr. Mark every NEW / CHANGED / REMOVED element. ]
 
 ## Consequences
 
-[ 1-line trade-off takeaway, e.g. "**Trade-off:** self-managed ops for lower cost." Keep to ≤4 items per subsection. ]
+[ 1-line trade-off takeaway, e.g. "**Trade-off:** self-managed ops for lower cost." ]
 
 ### Positive Consequences <!-- optional -->
 
 * [ one claim per bullet, ≤10 words, no justification ]
-* ...
 
 ### Risks <!-- optional -->
 
 * [ one claim per bullet, ≤10 words ]
-* ...
+
+### Dissent <!-- optional -->
+
+* [ who — objection, and why it was overridden ]
 
 ### Security
 
 * [ one claim per bullet, ≤10 words ]
-* ...
 
 ## Decision Drivers
 
 * `HC 1` [ driver — metric, threshold, and measurement. One fact per bullet; ≤6 drivers ]
 * `SP 1` [ driver — metric, threshold, and measurement ]
-* ...
 
 ## Considered Options
 
-Assign each option a stable label `Option N: <name>` here; reuse it verbatim in every later section.
+Label each option per the skill's `<option-labeling>` entry; reuse the exact label everywhere below — `scripts/check_adr.py` enforces it.
 
 * Option 1: <name>
 * Option 2: <name>
-* ...
 
 ![Option comparison matrix: drivers × options with knock-out highlights]({{DIAGRAM:comparison-matrix}}) <!-- optional: omit when the table below carries the numbers -->
-[ Embed the option comparison matrix drawn during evaluate-options, or delete this line. Add an elimination tree only when each knock-out changes the next question. ]
 
 | Driver | Option 1: <name> | Option 2: <name> |
 |---|---|---|
 | `HC 1` <driver + threshold> | ✅ [ measured value ] — [ evidence ] | ❌ [ measured value ] — [ evidence ] |
 | `SP 1` <driver + threshold> | ⚠️ [ measured value ] — [ evidence ] | ✅ [ measured value ] — [ evidence ] |
 
-[ The matrix is the summary. A card's Driver impact rows add evidence and confidence; a mark never differs between the two. ]
-
 ## Evaluation of the Options <!-- required -->
 
-Repeat the block below once per option, in `Option N` order, using the option's exact `Option N: <name>` label.
+Repeat the block below once per option, in `Option N` order.
 
 ### Option N: <name>
 
@@ -118,9 +116,9 @@ Mark rule: ✅ meets the threshold with ≥10% headroom; ⚠️ meets it with <1
 
 Each row is one fact: name the driver it moves and the mechanism that moves it. A row that reads true for a competitor is a defect.
 
-#### Tech Details <!-- include for every option whose code is accessible -->
+#### Tech Details <!-- heavy tier; include for every option whose code is accessible -->
 
-[ Target-state view for this option per reference/diagram-contract.md: its own C4 delta (NEW / CHANGED / REMOVED) + sequence diagram(s) with the failure path, or the shared topology's `Δ` strip for a substitute, or `none new` ]
+[ Target-state view per **reference/diagram-contract.md** — its own C4 delta (NEW / CHANGED / REMOVED) + failure-path sequence, the shared topology's `Δ` strip for a substitute, or `none new` ]
 
 **Code changes** — one entry per change, using the IDs the Implementation Plan orders:
 
@@ -131,7 +129,7 @@ Each row is one fact: name the driver it moves and the mechanism that moves it. 
 
 ## Implementation Plan
 
-<!-- The change set and its order. Step-level TDD planning belongs to the delivery plan, not here. -->
+<!-- Heavy tier only. The change set and its order; step-level TDD planning belongs to the delivery plan. -->
 
 **Order:** [ `C1` → `C2` → `C3`; the safe stop point, e.g. "safe to stop after C2" ].
 
@@ -146,3 +144,7 @@ Each row is one fact: name the driver it moves and the mechanism that moves it. 
 
 ## References <!-- optional -->
 ````
+
+## Light variant (two-way doors)
+
+For a reversible, low-blast-radius decision, keep every section above except: no `#### Tech Details` in any option card, and no `## Implementation Plan`. Everything else stays — drivers, matrix, Verdict / What it is / How it works / Driver impact, Consequences with `**Revisit when:**`: a light record still shows its work; it skips only the change set.

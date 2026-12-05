@@ -92,13 +92,6 @@
 
 ---
 
-## Positive Highlights
-- The API reference table (endpoints, methods, descriptions) is well-structured and covers all public routes.
-- The troubleshooting section with common errors and fixes is a strong onboarding aid — this kind of section is frequently missing in microservice READMEs.
-- Clear separation between "local development" and "integration testing" environments reduces confusion about which setup to follow.
-
----
-
 ## Risks & Assumptions
 - Review is based on the README alone; accuracy of commands was cross-checked against `docker-compose.yml` and `application.yaml` but not against actual runtime behavior.
 - The environment variable gap may indicate the README is not updated as part of the feature workflow — a process gap, not just a one-time fix.

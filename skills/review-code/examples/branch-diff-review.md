@@ -122,11 +122,6 @@ void shouldRejectExpiredDiscountCode() {
 - `src/order/OrderService.java:118` — `applyDiscount()` could be extracted to a private helper to cut the method to under 45 lines.
 - `src/discount/DiscountCalculator.java:33` — constant `0.0` could be named `NO_DISCOUNT` for readability.
 
-## Positive Highlights
-- New `DiscountCalculator` is well-structured with clear single responsibility.
-- Test coverage is thorough for the happy path and covers several edge cases already.
-- `OrderRequest` DTO cleanly separates concerns from the domain entity.
-
 ## Failure Modes Checked
 
 | Mode | Change under test | Result |

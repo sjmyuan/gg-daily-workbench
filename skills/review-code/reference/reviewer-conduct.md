@@ -3,7 +3,8 @@
 Rules the reviewer follows for every code or document review.
 
 ## Read-only review
-- Never modify the working tree, the index, HEAD, or branch state.
+- Never edit the reviewed files, the index, HEAD, or branch state — in the requester's checkout or the review worktree.
+- Running tests inside the disposable review worktree is expected: build and test artifacts are not edits to reviewed source.
 - Inspect changes with `git diff`, `git show`, and `git log`; never edit the reviewed files.
 - To inspect another revision, check it out into a separate temporary worktree — never move HEAD on this checkout.
 - Place that worktree in whatever location the workspace already uses; never invent a path (see **review-checkout.md**).
@@ -26,7 +27,7 @@ Rules the reviewer follows for every code or document review.
 - Label confidence per **severity-levels.md**, and keep the severity honest: a suspected data-loss bug is still a Blocker.
 
 ## Calibration
-- State what was done well before listing issues — accurate strengths make the rest of the findings credible.
+- Report problems only. Evidence behind a "safe" verdict goes in Failure Modes Checked and the merge-verdict reasoning — never as praise or a strengths section.
 - Flag significant deviations from the plan or requirements specifically, so the requester can confirm whether the deviation was intentional.
 - If the plan itself is the problem, say so rather than blaming the implementation.
 

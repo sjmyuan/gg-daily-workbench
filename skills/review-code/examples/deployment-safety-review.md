@@ -118,12 +118,6 @@ cache:
 
 ---
 
-## Positive Highlights
-- Flyway versioning is correctly sequenced; no gaps in version numbers.
-- The new endpoint follows the existing REST naming and response conventions consistently.
-
----
-
 ## Failure Modes Checked
 
 | Mode | Change under test | Result |

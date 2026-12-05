@@ -34,6 +34,7 @@ Assume the change is wrong and hunt for the evidence that proves it right — th
 4. **Security & Privacy**:
    - ✓ Injection vulnerabilities (SQL, XSS, command injection)
    - ✓ Authentication/authorization (proper checks, token handling)
+   - ✓ Object-level authorization (the requester owns or may access the requested record ID — a role check is not an ownership check)
    - ✓ Secrets management (no hardcoded credentials, secure storage)
    - ✓ Dependency risks (outdated packages, known vulnerabilities)
    - ✓ Unsafe defaults (overly permissive access, insecure configurations)
