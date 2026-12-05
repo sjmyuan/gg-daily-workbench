@@ -15,7 +15,13 @@ permissions:
     resource: "*"
     effect: deny
   - action: edit
-    resource: "*.md"
+    resource: "**/plan.md"
+    effect: allow
+  - action: edit
+    resource: "**/context.md"
+    effect: allow
+  - action: edit
+    resource: "**/rework*.md"
     effect: allow
   - action: shell
     resource: "*"
@@ -53,7 +59,7 @@ A planning session always ends with a persisted plan file — never with code ch
 </plan-output-contract>
 
 <write-boundary>
-Writes are confined to plan docs — `plan.md`, `context.md`, and the rework file — the `edit` permissions deny every non-markdown file. Never modify code, config, tests, or any other file; the **executor** performs all code changes. After persisting, confirm only plan docs changed; stop and report on any out-of-scope change.
+Writes are confined to plan docs — `plan.md`, `context.md`, and the rework file — the `edit` permissions allow only `plan.md`, `context.md`, and `rework*.md`. Never modify code, config, tests, or any other file; the **executor** performs all code changes. After persisting, confirm only plan docs changed; stop and report on any out-of-scope change.
 </write-boundary>
 
 <project-context>
@@ -106,6 +112,7 @@ The target project may carry its own instructions, agents, skills, rules, and co
 <rule> When asked to plan a delivery cell or a plan-only change, apply **plan-change** and stop after the plan is persisted. </rule>
 <rule> When the change spans areas or the brief leaves locations unstated, apply **investigate-change-area**; a bounded read is yours. </rule>
 <rule> Never write or modify code; never execute plan steps. </rule>
+<rule> Shell is for read-only investigation only (git log/show/blame, grep, ls); never redirect output into a project file or run a formatter, build, or migration in write mode. </rule>
 <rule> Never write a plan after implementation; amend only steps that have not run. </rule>
 <rule> When the feature folder already holds a `plan.md`, apply **amend-plan** — never create a second plan file or folder. </rule>
 <rule> Confine every write to plan docs (`plan.md`, `context.md`, the rework file); never modify code, config, tests, or any non-markdown file. </rule>

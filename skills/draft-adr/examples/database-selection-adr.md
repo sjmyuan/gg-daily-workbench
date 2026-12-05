@@ -106,15 +106,14 @@ A fully managed PostgreSQL instance on GCP, reached over private IP by a single 
 | Cost model | $380/month now; +$240 per replica |
 | Migration cost | Greenfield — schema created, no data to move |
 
-#### Pros
+#### Pros and Cons
 
-* Moves `SP 1` — team has zero ramp-up
-* Moves `HC 1` — full SQL transactions
-
-#### Cons
-
-* Moves `SP 2` negatively past ~50 concurrent writers
-* Moves `HC 2` negatively once the single node saturates
+| Driver | Mark | Mechanism in this repo | Failure or limit it introduces | Evidence |
+|---|---|---|---|---|
+| `HC 1` ACID payment writes | ✅ | Planned `PaymentService` commits in one `@Transactional` on `payments` | Single primary; no multi-region writes | PostgreSQL docs, rollback test |
+| `SP 1` PostgreSQL expertise | ✅ | Same JDBC/JPA stack as planned `OrderRepository` | none | Team survey |
+| `SP 2` ≤ $400/month | ⚠️ | $380 for 1 primary; +$240 per replica | Second replica breaks the budget | GCP calculator |
+| `HC 2` p99 < 100ms | ✅ | p99 40ms on 1M seeded orders | Single node saturates; ceiling unmeasured | Load test 2026-07-02 |
 
 #### Tech Details
 
@@ -190,21 +189,20 @@ Dropped — fails `SP 1` (no experience) and `SP 2` ($600+/month).
 
 #### What it is
 
-A globally distributed, strongly consistent relational database on GCP.
+Planned `OrderRepository` datasource on Spanner via its JDBC driver, replacing Cloud SQL.
 
 #### How it works
 
-Shards data across regions and serves ACID transactions at horizontal scale.
+1. Planned `OrderRepository` → Spanner JDBC → `ReadWriteTransaction` per payment.
+2. Commit spans splits with external consistency; no application-side sharding.
 
-#### Pros
+#### Pros and Cons
 
-* Moves `HC 2` — no sharding needed at any volume
-* Moves `HC 1` — external consistency
-
-#### Cons
-
-* Moves `SP 2` negatively — $600+/month minimum
-* Moves `SP 1` negatively — zero team experience
+| Driver | Mark | Mechanism in this repo | Failure or limit it introduces | Evidence |
+|---|---|---|---|---|
+| `HC 2` p99 < 100ms | ✅ | 38ms p99 on the same 1M seeded orders | none | Load test 2026-07-02 |
+| `SP 2` ≤ $400/month | ❌ | $600+/month minimum at 1 node | Budget missed before any replica | GCP calculator |
+| `SP 1` PostgreSQL expertise | ❌ | Zero of 6 engineers have Spanner experience | 2-week ramp-up before `C1` | Team survey |
 
 ### Option 3: Firestore
 
@@ -214,23 +212,23 @@ Dropped — fails `HC 1`: no cross-collection transactions.
 
 #### What it is
 
-A serverless NoSQL document database on GCP.
+Planned `OrderRepository` as Firestore documents via the Spring Cloud GCP Firestore starter.
 
 #### How it works
 
-Stores JSON-like documents per collection and syncs clients in real time.
+1. Planned `OrderRepository` → one document per order under `orders`.
+2. `PaymentService` writes `payments` as a separate document: no cross-collection transaction, so `HC 1` fails.
 
-#### Pros
+#### Pros and Cons
 
-* Moves `SP 2` — $120/month at current volume
-* Moves `SP 3` — fully serverless
+| Driver | Mark | Mechanism in this repo | Failure or limit it introduces | Evidence |
+|---|---|---|---|---|
+| `SP 2` ≤ $400/month | ✅ | $120/month at 10K orders/day | Cost rises per read unit above that volume | Firestore pricing calculator |
+| `SP 3` Managed operations | ✅ | Serverless; no instance to patch | Vendor-managed indexes only | Provider feature list |
+| `HC 1` ACID payment writes | ❌ | No cross-collection transaction for `orders` + `payments` | Payment and order can diverge on failure | Vendor docs |
+| `HC 2` p99 < 100ms | ⚠️ | 55ms p99; history needs application-side joins | Join cost grows with history length | Load test 2026-07-02 |
 
-#### Cons
-
-* Moves `HC 1` negatively — no cross-collection transactions
-* Moves `HC 2` negatively — no JOINs, application-side assembly
-
-*(Options 2–3 abridged: Driver impact, Concerns, and Tech Details follow Option 1's shape.)*
+*(Option 3's Driver impact, Concerns, and Tech Details are omitted here; they follow Option 1's table shape.)*
 
 ## Implementation Plan
 

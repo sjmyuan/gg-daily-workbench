@@ -9,7 +9,7 @@
 User request: "My team's code reviews take days. The problem is clear — waiting and nitpicking — but I don't know the fix."
 
 ## Round 1 — focused mode
-Facilitator: "The idea is clear, so I'll run focused mode — only the gaps, one checkpoint."
+Facilitator: "The idea is clear, so I'll run focused mode — only the gaps, light checkpoints."
 
 ### clarify-idea (extract, don't re-ask)
 Facilitator: "Captured: reviews take days because of waiting and nitpicking. What would faster mean in practice?"
@@ -99,11 +99,11 @@ Facilitator: "Three sub-ideas for the rotation:"
 
 ```
 Rotation Queue
-├── By expertise
+├── Analogy — route by expertise
 │   └── Route to the owner of the touched area — fastest, most accurate review
-├── By availability
+├── Constraint flip — drop the owner rule
 │   └── Pick from reviewers free today — no waiting on a busy owner
-└── By fairness
+└── Inversion — spread the load
     └── Round-robin across the team — nobody is skipped
 ```
 

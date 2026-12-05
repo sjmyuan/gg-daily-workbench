@@ -36,7 +36,7 @@ The delivery index is the single source of truth; **update-delivery-index** and 
 | **develop-ready** | All dependency cells are **planned** (contracts agreed) |
 | **execute-ready** | Cell is **planned** AND its plan passed **plan-intake-check** |
 | **verify-ready** | Cell is **in-progress** AND the active plan or rework file shows every step ✅ or ⏭ with the `## Execution` handoff recorded |
-| **merge-ready** | Cell is **verified** AND all dependency cells are **done** |
+| **merge-ready** | Cell is **verified** AND all dependency cells are **done** AND, for a contract-first consumer, its re-verify against the merged provider passed |
 
 ## Gate waiver
 

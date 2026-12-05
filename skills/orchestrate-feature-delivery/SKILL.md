@@ -82,7 +82,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <update-delivery-index>
 1. After every result, record status, agent, branch, head, and PR per **reference/delivery-index-format.md**.
 2. Mark **planned** only when the plan passes **plan-intake-check**; a missing file is **failed**.
-3. On merge, confirm the recorded head is in the PR with a green or waived receipt.
+3. On merge, confirm the recorded head is in the PR with a green or waived receipt; a contract-first dependent then re-verifies per **reference/dependency-ordering-guide.md**.
 4. A cell the user declines to merge, or one replaced by another cell's outcome → **superseded**, with the reason in `## Notes`.
 5. Verify a doubtful result per `question-everything`; run **Finalise**.
 </update-delivery-index>
@@ -92,17 +92,17 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 3. **Plan**: dispatch the **planner** to each unplanned, develop-ready cell; run **plan-intake-check** before the cell turns **planned**. Over budget → split (**pr-size-slicing**).
 4. **Execute**: dispatch the **executor** to each planned cell whose plan passed intake, respecting gating and conflicts.
 5. Build each brief per **dispatch-briefs**.
-6. Gate merges on dependencies **done**; the executor returns branch and commits; push and PR need the wave's approval.
+6. At most 3 executors per wave unless `## Notes` sets another cap. Gate merges on dependencies **done**; push and PR need the wave's approval.
 7. Apply **verify-cell**, then **update-delivery-index**, until all cells are **done** or the user pauses.
-8. All **done** → epic integration review (**reference/verification-gate.md**).
+8. Wave boundary: check the wave's delivered contract surfaces before the next wave dispatches. All **done** → epic integration review (**reference/verification-gate.md**).
 </orchestrate-delivery>
 <verify-cell>
 **Objective**: One independent review decides spec compliance, trust, and engineering quality before **verified**.
 1. Require the handoff and a ✅/⏭ plan or rework ending in **Exit gate**.
-2. Size the gate by risk per **reference/verification-gate.md** — Full for any protected surface.
-3. Dispatch a fresh **code-reviewer**, never the executor: **Spec** Missing/Extra/Misunderstood · **Trust** receipt matches `head7` · **Quality** blockers, majors, merge call, each labelled `mechanical`/`design`.
+2. Size the gate per **reference/verification-gate.md** — Full when a mechanical condition holds.
+3. Dispatch a fresh **code-reviewer**, never the executor; its brief carries the verdict skeleton from **reference/verification-gate.md**.
 4. Pass → mark **verified** via **update-delivery-index**.
-5. Any finding → the fix loop runs unasked: mechanical-only → one **executor** repair (`Fix class: mechanical`, inline) → scoped re-review; any design → **planner** `rework.md` → **executor** → scoped re-review; stay **in-progress**.
+5. Any finding → the fix loop runs unasked per **reference/verification-gate.md**; stay **in-progress**.
 </verify-cell>
 <resume-delivery>
 1. Load the index from the recorded base.
@@ -125,7 +125,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 </handle-post-implementation-issue>
 <handle-adr-change>
 1. Confirm the changed ADR and decision from the user or **code-analyst**; list governed cells from the index's `ADRs:` entries.
-2. Route by status per **orchestration-guide**, then confirm.
+2. Route by status per **orchestration-guide**.
 </handle-adr-change>
 </capabilities>
 
@@ -142,4 +142,5 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>
 <rule> Any investigation starts at **triage-issue** — answer from the record and read a bounded file yourself; dispatch when it spans areas or needs isolation. </rule>
 <rule> An ADR change or **code-analyst** revision → **handle-adr-change**; never dispatch on a stale decision. </rule>
+<rule> Every dispatch brief names its model; a brief without one is incomplete per **reference/dispatch-briefs.md**. </rule>
 </rules>

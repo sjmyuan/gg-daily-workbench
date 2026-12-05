@@ -8,7 +8,7 @@ Use with **clarify-the-ask** to probe a user-supplied request. A request has no 
 |---|---|---|
 | **Goal** | The problem behind the ask | Is the real driver latency, cost, or a deadline? |
 | **Ambiguity** | Overloaded or vague terms | "Faster" means first byte, query time, or paint? |
-| **Scope** | Surface inside and outside | Which repos, modules, or teams are in? |
+| **Scope** | Surface inside and outside — the outside is the non-goals | Which repos, modules, or teams are in? What is explicitly out? |
 | **Success criteria** | How completion is judged | What must be true for you to call this done? |
 | **Constraints** | Limits the user already holds | Which are fixed: deadline, budget, no new infrastructure? |
 | **Conflict** | Contradiction with repo state or prior decisions | The ADR chose polling; this asks for events — which wins? |

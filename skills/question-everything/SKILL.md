@@ -38,13 +38,12 @@ The per-dimension rubric is [reference/questioning-dimensions.md](reference/ques
 </questioning-dimensions>
 
 <verification-principles>
-Verification decides whether a challenged result may be accepted. **Independence** and **traceability** hold per **result-doctrine**; four more principles apply:
+Verification decides whether a challenged result may be accepted. **Independence** and **traceability** hold per **result-doctrine**; three more principles apply:
 
 | Principle | Rule |
 |---|---|
 | **Primary sources** | Code, docs, data, logs — never the result itself. |
-| **Fresh instances** | A NEW agent on every dispatch. |
-| **Evidence-matched verifiers** | Code → a NEW `code-analyst` in `investigate` mode (or the closest code-reading agent); non-code → a NEW producer-type agent. |
+| **Evidence-matched verifiers** | Route each challenge to the agent that can read the evidence that settles it — [reference/verification-protocol.md](reference/verification-protocol.md#verifier-selection). |
 | **Depth by blast radius** | Skip structure; fidelity-check synthesis; single pass for new facts; full loop only for load-bearing decisions. |
 
 Full rules: **reference/verification-protocol.md**.
@@ -88,15 +87,16 @@ Template: **reference/verification-protocol.md**.
 **Objective**: Run the verification loop on a returned result — challenge, verify, and accept or repair — so only verified results are handed back to the caller.
 
 1. Load [reference/verification-protocol.md](reference/verification-protocol.md).
-2. Apply **question-the-result** to raise prioritized challenges on the returned result.
-3. Route each material challenge to an evidence-matched verifier — never the original instance.
-4. Match the verifier to the evidence: code claims → a NEW `code-analyst` in `investigate` mode (or the closest code-reading agent); non-code → a NEW agent of the producer's type.
+2. Set the verification depth from the protocol's tier table by blast radius; a **Skip**-tier result stays with the owning skill's checklist — dispatch no verifier.
+3. Apply **question-the-result** to raise prioritized challenges on the returned result.
+4. Route each material challenge to an evidence-matched verifier per **result-doctrine**, matching the verifier to the evidence per [reference/verification-protocol.md](reference/verification-protocol.md#verifier-selection).
 5. Carry the known context per **brief-context** with every brief.
 6. If no evidence-matched verifier is available, verify each challenge directly against primary sources.
 7. Collect per-challenge verdicts (AGREE / DISAGREE / UNCERTAIN), each traceable to its challenge and citing its primary source.
 8. Apply the protocol's **Comparison rules** and repair loop — verdict handling, round cap, and residual uncertainty stay there.
 9. In a dispatched sub-agent, return both versions and the repaired claims, with sources, to the caller — never address the user.
 10. Validate:
+   - The verification depth was set before any dispatch.
    - Every material challenge has a verdict citing a primary source.
    - No verdict came from the producing instance.
    - The round count is within the protocol's cap.
@@ -107,9 +107,9 @@ Template: **reference/verification-protocol.md**.
 </capabilities>
 
 <rules>
-<rule>When a returned result will be consumed downstream and being wrong is costly, apply **question-the-result**, then **verify-sub-agent-results** before it is accepted.</rule>
+<rule>When a returned result will be consumed downstream, apply **question-the-result**; then apply **verify-sub-agent-results** at the depth set by the protocol's verification depth — Skip-tier results are not dispatched to a verifier.</rule>
 <rule>When two agents or sub-agents return conflicting results, apply **question-the-result** to each, then **verify-sub-agent-results** to resolve the conflict.</rule>
 <rule>When the user asks to question, challenge, validate, or verify a returned result, apply **question-the-result**, adding **verify-sub-agent-results** when acceptance is required.</rule>
-<rule>Never verify a result in the agent that produced it — a NEW evidence-matched verifier closes every material challenge.</rule>
+<rule>Never verify a result in the agent that produced it — a NEW evidence-matched verifier closes every material challenge per [reference/verification-protocol.md](reference/verification-protocol.md#independence-rules).</rule>
 <rule>Never apply this skill to a user-supplied request — it has no primary source and belongs to `clarify-request`'s intake gate.</rule>
 </rules>

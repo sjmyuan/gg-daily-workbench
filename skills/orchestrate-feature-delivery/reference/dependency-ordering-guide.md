@@ -37,6 +37,15 @@ For a feature spanning multiple repos, order its PR merges:
 
 Prefer the order that lets downstream cells merge right after, minimizing blocking.
 
+## Contract-first re-verification
+
+A contract-first consumer is verified against stubs, so its verdict expires when the provider merges.
+
+- When A merges, each contract-first consumer B rebases onto the new base before B's merge.
+- B runs a scoped re-verify limited to the contract surface A delivered; A's real implementation replaces the stubs.
+- Consumer-side contract tests written during stubbing must pass on A's real implementation before B merges.
+- A failed re-verify returns B to **in-progress** via a pre-merge rework.
+
 ## Conflict resolution
 
 - Two features changing the same files in the same repo must be **serialized** or one of them **split** into its own feature.

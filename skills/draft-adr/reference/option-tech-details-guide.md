@@ -8,6 +8,7 @@ Determine the evidence base before producing anything:
 - **Existing evidence**: an area investigation's cited evidence (ADR citations or a findings doc — entry points, key locations, call chains). Use it directly — do not re-scan covered code.
 - **No evidence, code accessible**: build a lightweight evidence map on demand via the `investigate-code` skill — entry points, key locations with `file:line`, call chains for the affected flows.
 - **No evidence, no code access**: still show each change's real file content — an added-only diff for a new file, the exact config block for an existing one — mark every location **unverified**, and recommend a spike (`conduct-spike`) before relying on it. A prose description is not a change.
+- **Greenfield (no service code yet)**: name planned symbols and paths from the project's real layout (package, module, or directory that will exist), mark each **unverified**, and keep the Concreteness test. A generic "service layer" fails it.
 
 ## What each option's tech details contain
 

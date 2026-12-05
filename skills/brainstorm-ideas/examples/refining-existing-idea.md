@@ -37,7 +37,7 @@ User: "If only a few people show up, it loses momentum."
 **Confirmed challenges**: schedule inconsistency; intimidation for newcomers; low critical mass.
 
 ### generate-ideas
-Facilitator: "Here are 5–7 diverse ideas, presented as a mind map:"
+Facilitator: "Here are 7–12 diverse ideas, presented as a mind map:"
 
 ```
 Running Group

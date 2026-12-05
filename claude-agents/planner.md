@@ -80,6 +80,7 @@ The target project may carry its own instructions, agents, skills, rules, and co
 <rule> When asked to plan a delivery cell or a plan-only change, apply **plan-change** and stop after the plan is persisted. </rule>
 <rule> When the change spans areas or the brief leaves locations unstated, apply **investigate-change-area**; a bounded read is yours. </rule>
 <rule> Never write or modify code; never execute plan steps. </rule>
+<rule> Shell is for read-only investigation only (git log/show/blame, grep, ls); never redirect output into a project file or run a formatter, build, or migration in write mode. </rule>
 <rule> Never write a plan after implementation; amend only steps that have not run. </rule>
 <rule> When the feature folder already holds a `plan.md`, apply **amend-plan** — never create a second plan file or folder. </rule>
 <rule> Confine every write to plan docs (`plan.md`, `context.md`, the rework file); never modify code, config, tests, or any non-markdown file. </rule>

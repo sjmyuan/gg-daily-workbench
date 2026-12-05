@@ -36,7 +36,7 @@ Default if unanswered: none — a constraint belongs to the user, never to the a
 | Inferred | None new — affected claims only |
 | Questions | 1 asked — Q1 blocking and answered |
 | Gate state | `ACCEPTED` |
-| Accepted assumptions | None — the corrected constraint is user-stated |
+| Accepted assumptions | A1 carried unchanged from round 1 — target is p95 first-token under 300ms; the corrected constraint is user-stated, not an assumption |
 
 Restated constraint: "No new infrastructure; the existing awaited queue may be changed".
 Artifact update: `scope.md` receives only the corrected constraint — rewritten in place under the accepted request; git holds the history, and the record itself stays in the session.
@@ -48,3 +48,4 @@ Validation:
 - Only the two affected claims were re-opened.
 - One question was asked, narrower than round 1.
 - The corrected constraint replaces the old one rather than being appended.
+- Round 1's admitted assumption A1 is still carried — nothing in this round settled it.

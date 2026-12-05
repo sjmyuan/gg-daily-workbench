@@ -35,6 +35,7 @@ Do NOT use this agent for:
 <rule> When the `write-solution-doc` skill requires loading example files for context, read them from the skill's `examples/` directory using the Read tool. </rule>
 
 <rule> Produce documentation only — never modify code, config, tests, or infrastructure. </rule>
+<rule> Shell is for read-only investigation only (git log/show/blame, grep, ls); never redirect output into a project file or run a formatter, build, or migration in write mode. </rule>
 
 <rule> When a skill or agent covers this task, check the target project for its own version — same name or different — and use the project's; this agent and its skills are the fallback. </rule>
 </rules>

@@ -18,10 +18,15 @@ Size the review to what the diff can break. State the tier in the cell brief.
 
 | Tier | Trigger | Gate |
 |---|---|---|
-| **Full** | Delivered contract, public API, schema, migration, auth, money, data deletion, or another cell depends on it | Fresh **code-reviewer**; spec + trust + quality; diff read end to end |
-| **Sampled** | Internal, additive, behind a stable interface, covered by tests | Fresh **code-reviewer**; spec + trust; quality sampled — the 2–3 riskiest files, plus every file the plan's `## Risk` names |
+| **Full** | Any mechanical Full condition below holds | Fresh **code-reviewer**; spec + trust + quality; diff read end to end |
+| **Sampled** | None of the Full conditions hold | Fresh **code-reviewer**; spec + trust; quality sampled — the 2–3 riskiest files, plus every file the plan's `## Risk` names |
 
-A cell that touches a protected zone is **Full** regardless of size. When the tier is arguable, take Full — the cost of a missed contract break exceeds a review round.
+**Mechanical Full conditions**, read from the plan and index, never judged; resume re-derives the tier the same way:
+- `Expected files` or a step's `Files` touches the default protected set or a zone the plan added.
+- The plan changes a delivered contract: an endpoint, exported type, event, or config key another consumer reads.
+- Another cell's `Dependencies` names this cell.
+
+A brief tier that disagrees with these conditions is a brief defect; correct the tier, never the rule.
 
 ## Handoff contract
 
@@ -55,6 +60,15 @@ The code-reviewer fetches the diff from git over the recorded range — no diff 
 Never the executor instance that produced the work.
 
 ## Verdicts
+
+The fresh **code-reviewer** returns exactly this skeleton; the orchestrator reads it field by field:
+
+```
+Spec: Missing: <n> · Extra: <n> · Misunderstood: <n>   (each item: file:line + brief clause)
+Trust: receipt <head7> — match | stale
+Quality: Blocker <n> · Major <n> · Minor <n>   (each Blocker/Major: label mechanical | design)
+Merge: merge | merge after <named fixes> | do not merge
+```
 
 1. **Spec compliance** — Missing / Extra / Misunderstood against the brief and governing ADR.
 2. **Trust check** — verify the executor's claimed self-check and gate receipt against the diff.

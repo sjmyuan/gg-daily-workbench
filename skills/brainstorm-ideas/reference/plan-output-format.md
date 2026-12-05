@@ -30,7 +30,7 @@ Used by **compile-actionable-plan** to structure and verify the final plan.
 
 ## Guidance
 - Number every goal, decision, risk, and step; cite the IDs in `serves` so a reader can trace each choice.
-- Open `Plan` in plain language and define any term the user has not used.
+- Open `Plan` in plain language.
 - Give one line per reason in `Why this plan`: the goal, the risk, and any deliberate exclusion.
 - Record every confirmed candidate that is not a next step in `Decisions`, with its reason.
 - Order `Next steps` by execution; add a dependency note when order matters.

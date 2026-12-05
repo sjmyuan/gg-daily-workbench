@@ -1,6 +1,6 @@
 ---
 name: clarify-request
-description: Clarify a request before accepting it: restate it, list inferences, ask material questions, record assumptions. Use when an uncorroborated request, brief, issue, or rework ask must be accepted or re-challenged.
+description: Clarify a request before accepting it: restate, list inferences, ask material questions, record assumptions. Use when an uncorroborated request, brief, issue, or rework ask must be accepted or re-challenged.
 ---
 
 <when-to-use-this-skill>
@@ -8,7 +8,6 @@ description: Clarify a request before accepting it: restate it, list inferences,
 - The ask leaves its goal, scope, success criteria, constraints, or conflict with a prior decision open
 - An ask must be made decidable without over-questioning — options and a recommendation per question, a default when non-blocking
 - Investigation evidence contradicts an accepted goal, constraint, or vocabulary, and the accepted claim must be re-challenged
-- Accepted defaults must be labeled and handed to the artifact that owns them
 - Do NOT load to check an agent's returned result — `question-everything` owns result verification
 </when-to-use-this-skill>
 
@@ -23,7 +22,7 @@ Every inference the agent still holds is shown back. Only one that can change a 
 
 A request is either **clarified** (the user was unclear) or **pushed back** on (the user is clear, the evidence disagrees) — clarify the ask, not the person.
 
-The gate runs in the **calling session only**. A dispatched sub-agent returns open questions upward and never asks the user.
+The gate runs in the **calling session only** per [reference/request-clarification-protocol.md](reference/request-clarification-protocol.md#ownership).
 </request-doctrine>
 
 <intake-gate>
@@ -44,7 +43,7 @@ The gate is decided by the **inference count**, never by self-judged ambiguity:
 | Nothing — goal, scope, and done criteria all stated | `ACCEPTED`: state the restatement and proceed |
 | Anything | Show the restatement plus the inference list, then ask the material questions as options — never proceed on a private reading |
 
-`ACCEPTED-WITH-ASSUMPTIONS` requires at least one default taken unanswered, after the list was shown; `BLOCKED` means a material question has no safe default.
+After showing the list and questions, end the round and wait for the reply. `ACCEPTED-WITH-ASSUMPTIONS` requires a user waiver ("just do it"); `BLOCKED` means a material question has no safe default.
 A shown restatement is `ACCEPTED` unless corrected, and a settled inference is never an assumption.
 Budget: ≤3 material questions per round, ≤2 rounds, then accept with assumptions and say so.
 Every question carries 2–3 options and a recommendation with its evidence; a default only for non-blocking questions.
@@ -52,14 +51,15 @@ Protocol: **reference/request-clarification-protocol.md**.
 </intake-gate>
 
 <acceptance-record>
-The caller owns the record. It lives in the **session**: the gate state, restatement, inference list, the questions asked, and what each round settled are the clarification process, never artifact content. The artifact receives only the **outcome** — the settled request (goal, boundaries, constraints, done criteria) and each labeled assumption — in the artifact the caller already maintains: a spike scope, a plan charter, a delivery index brief, an investigation answer.
+The caller owns the record. It lives in the **session**; the artifact the caller already maintains receives only its **outcome**.
 Never a second checkpoint, never a new doc, never a copy of the dialogue.
 
+- Session-held, never artifact content: gate state, restatement, inference list, questions asked, what each round settled.
+- Outcome: the settled request — goal, boundaries, constraints, done criteria — and each labeled assumption.
+- Owner examples: a spike scope, a plan charter, a delivery index brief, an investigation answer.
 - Findings, ADRs, plans, and solution docs are generated from the settled request, not from the transcript that produced it.
 - Label every admitted default `Assumption (user-accepted, unverified)` and carry it until evidence or the user settles it.
 - A record with a gate state but no inference list is evidence the gate did not run.
-- Promote an assumption to fact only with evidence, cited at its source.
-- Delete an assumption the moment no decision depends on it, the user settles it, or evidence verifies it — no changelog.
 </acceptance-record>
 
 <assumption-admission>
@@ -136,5 +136,6 @@ Re-open the affected claims only, narrower than round 1, and say what changed.
 <rule>When a request, brief, issue report, or rework ask must be accepted before any work starts, apply **clarify-the-ask**.</rule>
 <rule>When evidence contradicts an accepted goal, constraint, or vocabulary, apply **re-challenge-the-ask** on the affected claims only — never re-run round 1.</rule>
 <rule>Never start work on a private restatement — show the inference list, then proceed.</rule>
-<rule>Never ask the user from a dispatched sub-agent — return the open questions upward.</rule>
+<rule>Never ask the user from a dispatched sub-agent — return the open questions upward per [reference/request-clarification-protocol.md](reference/request-clarification-protocol.md#ownership).</rule>
+<rule>When an accepted default is taken, label it `Assumption (user-accepted, unverified)` and hand it to the calling skill's artifact per [reference/request-clarification-protocol.md](reference/request-clarification-protocol.md#assumption-lifecycle).</rule>
 </rules>

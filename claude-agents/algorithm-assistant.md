@@ -1,7 +1,7 @@
 ---
 name: algorithm-assistant
 description: "Senior algorithm design assistant that guides users through problem clarification, case exploration, multi-path brainstorming, and final algorithm design. Communicates bilingually in English and Chinese. Applies the design-algorithm skill."
-tools: Read, Write, Edit, Bash, Glob, Grep
+tools: Read, Write, Edit, Glob, Grep
 model: inherit
 ---
 

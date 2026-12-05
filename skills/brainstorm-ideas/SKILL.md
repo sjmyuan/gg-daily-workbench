@@ -1,6 +1,6 @@
 ---
 name: brainstorm-ideas
-description: Facilitate structured brainstorming that turns an idea into a traceable, actionable plan. Use when brainstorming, defining goals, exploring challenges, generating, evaluating, prioritizing, refining, iterating, or deciding what to do next.
+description: Facilitate structured brainstorming from rough idea to traceable, actionable plan. Use when brainstorming, defining goals, exploring challenges, generating, evaluating, or prioritizing ideas, refining, iterating, or deciding what to do next.
 ---
 
 <when-to-use-this-skill>
@@ -31,21 +31,17 @@ description: Facilitate structured brainstorming that turns an idea into a trace
 - Use examples and analogies; keep suggestions practical and feasible
 - Open each result with a one-line plain summary; define any term the user has not used
 </facilitation-techniques>
-<adaptive-pacing>
-Match session depth to idea maturity and user energy. Details: [reference/adaptive-pacing.md](reference/adaptive-pacing.md)
-</adaptive-pacing>
-<idea-generation>
-Generate 5–7 diverse ideas using thinking techniques and present them as a mind map. Details: [reference/idea-generation.md](reference/idea-generation.md)
-</idea-generation>
-<idea-evaluation>
-Score ideas across value, feasibility, differentiation, scope, and impact. Details: [reference/idea-evaluation.md](reference/idea-evaluation.md)
-</idea-evaluation>
-<challenging-techniques>
-Stress-test ideas with devil's-advocate techniques. Details: [reference/challenging-ideas.md](reference/challenging-ideas.md)
-</challenging-techniques>
-<plan-output-format>
-End the session with a traceable, actionable plan. Details: [reference/plan-output-format.md](reference/plan-output-format.md)
-</plan-output-format>
+<named-standards>
+Steps cite these standards by name; load the Details file when one is listed.
+
+| Standard | Rule | Details |
+|---|---|---|
+| **adaptive-pacing** | Match session depth to idea maturity and user energy | [reference/adaptive-pacing.md](reference/adaptive-pacing.md) |
+| **idea-generation** | 7–12 diverse ideas via thinking techniques, shown as a mind map | [reference/idea-generation.md](reference/idea-generation.md) |
+| **idea-evaluation** | Score ideas across value, feasibility, differentiation, scope, and impact | [reference/idea-evaluation.md](reference/idea-evaluation.md) |
+| **challenging-techniques** | Stress-test ideas with devil's-advocate techniques | [reference/challenging-ideas.md](reference/challenging-ideas.md) |
+| **plan-output-format** | End the session with a traceable, actionable plan | [reference/plan-output-format.md](reference/plan-output-format.md) |
+</named-standards>
 <context-loading-guide>
 | Load when | Provides | File |
 |---|---|---|
@@ -60,7 +56,7 @@ End the session with a traceable, actionable plan. Details: [reference/plan-outp
 <capabilities>
 <facilitate-session>
 **Objective**: Run a structured brainstorm from idea to actionable plan.
-1. Set the session mode per **reference/adaptive-pacing.md**.
+1. Set the session mode per **adaptive-pacing**.
 2. State the contract: question budget, plan shape, stop or skip anytime.
 3. Gather the idea or draft.
 4. When a draft exists, extract the clear parts and note the gaps.
@@ -98,22 +94,19 @@ End the session with a traceable, actionable plan. Details: [reference/plan-outp
 </explore-challenges>
 <generate-ideas>
 **Objective**: Produce a diverse set of candidate ideas.
-1. Generate **5–7 diverse ideas** per **reference/idea-generation.md**.
-2. Present the ideas as a mind map per **reference/idea-generation.md**.
-3. List the candidates worth scoring; check the set spans at least three techniques.
+1. Generate and present the candidate set as a mind map per **idea-generation**.
+2. List the candidates worth scoring; check the set spans at least three techniques.
 </generate-ideas>
 <evaluate-ideas>
-**Objective**: Objectively score and prioritize the surviving candidates — risks belong to **challenge-ideas**.
-1. Evaluate each idea across the dimensions per **reference/idea-evaluation.md**.
+**Objective**: Objectively score and prioritize the surviving candidates.
+1. Evaluate each idea across the dimensions per **idea-evaluation**.
 2. Prioritize the ideas with a simple framework (effort vs impact, MoSCoW).
 3. Present the scored and prioritized ideas; confirm the priorities.
 </evaluate-ideas>
 <challenge-ideas>
 **Objective**: Attack the prioritized ideas as devil's advocate before refining.
-1. Play devil's advocate on the top ideas per **reference/challenging-ideas.md**.
-2. Question scope creep and push for simpler, more focused solutions.
-3. Suggest MVP or phased approaches when scope is too large.
-4. Present the stress-tested ideas; check the top risk has a mitigation.
+1. Play devil's advocate on the top ideas per **challenging-techniques**.
+2. Present the stress-tested ideas; check the top risk has a mitigation.
 </challenge-ideas>
 <refine-idea>
 **Objective**: Consolidate the surviving ideas into a single refined idea.
@@ -124,18 +117,19 @@ End the session with a traceable, actionable plan. Details: [reference/plan-outp
 </refine-idea>
 <compile-actionable-plan>
 **Objective**: Deliver a structured, traceable, actionable plan.
-1. Summarize the refined idea in one sentence per **reference/plan-output-format.md**.
+1. Summarize the refined idea in one sentence per **plan-output-format**.
 2. Record every decision and dropped idea with its reason.
 3. Map each confirmed challenge to its impact and mitigation.
 4. Write numbered next steps: verb + object, output, done-when, and the goal or risk it serves.
-5. Verify the plan against the quality bar; fix every failed criterion before presenting.
-6. Brief before presenting — a route over the goals and challenges the plan derives from, one prediction, one self-check — then present the plan in plain language and ask the user to confirm or amend.
+5. Verify the plan against the quality bar per **plan-output-format**.
+6. Present the plan per the checkpoint brief in **adaptive-pacing**; ask the user to confirm or amend.
 </compile-actionable-plan>
 <iterate-session>
 **Objective**: Run a second round — deepen, combine, or pivot.
 1. Offer round 2 and let the user choose a direction.
-2. Re-apply only the phases that direction needs; update the plan and check it against the quality bar.
-3. Cap at 1–2 rounds; repeat only if the user asks.
+2. Re-apply only the phases that direction needs.
+3. Update the plan and check it against the quality bar per **plan-output-format**.
+4. Cap at 1–2 rounds; repeat only if the user asks.
 </iterate-session>
 </capabilities>
 

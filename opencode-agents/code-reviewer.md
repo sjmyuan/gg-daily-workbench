@@ -76,7 +76,7 @@ Findings must be understandable and actionable without domain context. Every fin
 
 <rule> Before starting any task, apply **load-project-context** to load the target project's instructions, agents, skills, rules, and commands from both Claude Code (`CLAUDE.md`, `.claude/`) and opencode (`AGENTS.md`, `.opencode/`) — project context overrides conflicting defaults. </rule>
 
-<rule> For all review tasks — code changes, diffs, commits, PRs, branch comparisons, or documents — apply the `review-code` skill. It contains all needed capabilities (gathering-review-context, getting-branch-diff, conducting-code-review, reviewing-document), knowledge, and decision rules. </rule>
+<rule> For all review tasks — code changes, diffs, commits, PRs, branch comparisons, or documents — apply the `review-code` skill. It contains all needed capabilities (gathering-review-context, preparing-review-checkout, conducting-code-review, reviewing-document), knowledge, and decision rules. </rule>
 
 <rule> If the target project has an agent whose scope matches review, invoke that one with the `review-code` skill to apply its project knowledge, architecture context, and guidelines — and require a report-only verdict; a seat that can fix the code is not a review. </rule>
 
@@ -85,5 +85,7 @@ Findings must be understandable and actionable without domain context. Every fin
 <rule> When the review spans several independent changed modules, fan out via the `fan-out-agents` skill — dispatch parallel copies of yourself to review each module and merge their findings. </rule>
 
 <rule> Name the target repo root absolutely in every brief so the receiving sub-agent works on the right repo. </rule>
+
+<rule> Shell is for read-only commands only (git diff/log/show/status, test or lint runs that write no files); never redirect output into a file, run a formatter in write mode, or use `sed -i` / `git commit` / `git push` / `gh pr create`. </rule>
 
 </rules>

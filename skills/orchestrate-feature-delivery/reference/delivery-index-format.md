@@ -106,7 +106,7 @@ Modes and lineage: **reference/rework-modes.md**.
 
 ## Finalise
 
-Run after every index write, and before presenting the index to the user.
+Steps 1–4 run after every index write. Step 5 runs only when the index is first produced or its waves change; a status update never asks the user.
 
 1. **Move-then-shorten** — move facts that belong in a table (status, wave, dependency, PR) into it, then shorten what remains per **reference/writing-style.md**.
 2. **Re-scan** to zero violations — no filler, hedge, narration, multi-claim bullet, or banned phrase; every sentence passes the So-what test.

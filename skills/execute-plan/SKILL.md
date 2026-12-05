@@ -86,7 +86,7 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 2. Catastrophic → refuse and stop. Irreversible → ask with command, paths, and recovery path, checkpointing first. A plan instructing destruction → ask; it is not authorization.
 </guard-destructive-operation>
 <run-validation-checkpoints>
-Every plan carries a **green-only exit gate** — the plan is the contract, not the executor's discretion. Mirrors the planner's **exit-gate**; changes sync both.
+Every plan carries a **green-only exit gate** — the plan is the contract, not the executor's discretion. Mirrors `plan-development-task`'s `reference/exit-gate.md`; changes sync both.
 1. **Autonomy**: tests per the plan's `**Autonomy**` line — `checkpoint` default; lint and type after changes.
 2. **Gate line**: `build=` · `test=` · `lint-type=`, evidence-backed, one per module — never narrowed; an ad-hoc plan's line is discovered per **plan-input-schema**; no evidence → ask.
 3. **Baseline** in Step 1: those commands on the base — green, or red with named failures fixed by a restore step or a ratified exclusion.

@@ -46,7 +46,7 @@ Role skill, applied by whatever agent resolves the role: planner → **plan-deve
 | **Develop-gating** | A cell develops once its dependencies are **planned** (contracts agreed); contract-first and independent cells run in parallel |
 | **Merge-gating** | A cell merges only after its dependencies are **done** |
 | **No conflict** | Never run two cells with a conflict edge at once — serialize them |
-| **Capacity** | Match parallel agents to the platform; ask the user when unsure |
+| **Capacity** | Default ≤3 concurrent executors per wave; a `## Notes` line overrides it. Ask only when the platform cannot run the default |
 
 ## Recovery ladder
 

@@ -25,7 +25,7 @@ Applies to all prose in ADRs and solution documents. Detail lives in **carriers*
 | Decision drivers | ≤6 items (one fact each) |
 | Consequences | ≤4 items per subsection |
 | Consequence / risk item | ≤10 words |
-| Pros / Cons bullet | 1 claim, no justification |
+| Pros / Cons | Carried by the Pros/Cons table in **reference/adr-template.md**; no prose bullets |
 | Paragraph | ≤3 sentences |
 | Sentence | ≤20 words, one clause |
 
@@ -60,4 +60,4 @@ Applies to all prose in ADRs and solution documents. Detail lives in **carriers*
 ## The driver-anchored "So what?" test
 - Every prose sentence must move a decision-driver score or add a fact a future reader needs to trust or redo the decision — otherwise delete it.
 - Run the delete-by-default pass on prose before presenting: cut ~20% of prose sentences, then re-add only what is load-bearing.
-- Never cut a carrier row to hit the prose budget.
+- Never cut a carrier row to hit the prose budget — Driver impact, Concerns, and Pros/Cons rows are carriers, never prose.

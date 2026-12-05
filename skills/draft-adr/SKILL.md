@@ -15,7 +15,7 @@ description: Guide users through drafting well-structured ADRs, visualizing cont
 
 <knowledge>
 <seeded-brief>
-A seeding brief supplies the problem, decision drivers, candidate and rejected options, cited `file:line` evidence (its own citations, a notes doc, or a code location), and sibling constraints. Those are settled intake: run the flow headlessly from them — never re-derive the drivers, re-ask the user, re-read code for a cited location, or search for your own inputs. Return the ADR plus the cited evidence it relies on, any decision resting on an accepted assumption, and any constraint the evidence doc lacks.
+A seeding brief supplies the problem, decision drivers, candidate and rejected options, cited `file:line` evidence, and sibling constraints. Those are settled intake: run the flow headlessly from them — never re-derive the drivers, re-ask the user, or search for inputs beyond the brief. Read a cited `file:line` region only to copy its real lines into a diff. Return the ADR, the cited evidence it relies on, any decision resting on an accepted assumption, and any constraint the evidence doc lacks.
 </seeded-brief>
 
 <option-labeling>
@@ -23,7 +23,7 @@ Label every option `Option N: <name>` once in **define-considered-options** — 
 </option-labeling>
 
 <diagram-content>
-A diagram is judged by what it carries, not by node count: nodes name technology and responsibility, edges name verb, protocol, and sync/async, and the view shows the delta plus a failure path. One target-state view per option when the topology changes; a shared topology plus a delta strip for a substitute. Contract: **reference/diagram-contract.md**.
+Judge a diagram by what it carries, never by node count. Contract, including one view per option: **reference/diagram-contract.md**.
 </diagram-content>
 
 <context-loading-guide>
@@ -31,8 +31,9 @@ A diagram is judged by what it carries, not by node count: nodes name technology
 | Load when | Provides | File |
 |---|---|---|
 | Compiling the final ADR document (**compile-adr** step 3) | ADR markdown template with placeholders | [reference/adr-template.md](reference/adr-template.md) |
+| Before presenting the compiled ADR (**compile-adr** step 7) | Pre-presentation checklist; fix the ADR, not the checklist | [reference/adr-quality-checklist.md](reference/adr-quality-checklist.md) |
 | Prompting for decision drivers or brainstorming options | Driver categories and option prompts | [reference/prompting-guide.md](reference/prompting-guide.md) |
-| Detailing or rendering an option's technical implementation | Per-option change-set format and grounding contract | [reference/option-tech-details-guide.md](reference/option-tech-details-guide.md) |
+| Writing an option card or detailing its tech implementation | Concreteness test, change-set format, grounding contract | [reference/option-tech-details-guide.md](reference/option-tech-details-guide.md) |
 | Drawing or reviewing any ADR diagram | Label, delta, failure-path, per-option vs shared, anti-patterns | [reference/diagram-contract.md](reference/diagram-contract.md) |
 | Writing or reviewing any ADR prose | BLUF, caps, detail carriers, banned phrases | [reference/writing-style.md](reference/writing-style.md) |
 | Full walkthrough from a well-formed problem statement | Database-selection walkthrough (all capabilities) | [examples/database-selection.md](examples/database-selection.md) |
@@ -53,7 +54,7 @@ A diagram is judged by what it carries, not by node count: nodes name technology
 3. Resolve ambiguous terms and implicit assumptions.
 4. Restate the problem as a structured summary and ask: "Does this accurately capture the problem?" — brief first when the summary carries claims the user cannot check from the conversation: a route into the code, one prediction, one self-check.
 5. Iterate until the user confirms.
-6. Draw the context diagram per **reference/diagram-contract.md** — C4 context carrying volumes, protocols, and external dependencies, zooming to a flowchart or sequence where the decision turns on one flow.
+6. Draw the C4 context per **reference/diagram-contract.md**, zooming to a flowchart or sequence where one flow decides.
 </define-problem>
 
 <define-decision-drivers>
@@ -75,7 +76,7 @@ A diagram is judged by what it carries, not by node count: nodes name technology
 <evaluate-options>
 1. For each option, ask its strengths and the risks this mechanism introduces — never a generic risk list.
 2. Apply **detail-options-tech** to every option whose code is accessible — do not wait to be asked; apply its no-access branch otherwise.
-3. Present the option's fixed card per **reference/adr-template.md** — Verdict, What it is, How it works, Driver impact, Concerns, Pros, Cons, Tech Details — with its target-state view, then confirm. Its description names repo symbols; a sentence that would fit a competitor is a defect.
+3. Draft the option's fixed card per **reference/adr-template.md**, then pass the **Concreteness test** in **reference/option-tech-details-guide.md** on What it is and How it works — rewrite every failing sentence before the user sees it. Present the card with its target-state view, then confirm.
 4. Fill the driver-impact table per driver: the mark, the measured value, the evidence reference, and the confidence.
 5. After all options, fill the comparison matrix table; add a matrix diagram or an elimination tree only when each knock-out changes the next question, labelling each edge with the deciding evidence.
 6. Ask: "Given the evaluations, which option best satisfies the decision drivers?"
@@ -114,7 +115,7 @@ A diagram is judged by what it carries, not by node count: nodes name technology
 
 <rules>
 <rule>Run the linear pipeline with confirmation between steps: **define-problem** → **define-decision-drivers** → **define-considered-options** → **evaluate-options** → **compile-adr**.</rule>
-<rule>When a seeding brief supplies the problem, drivers, options, and cited evidence locations, run the flow headlessly from it per **seeded-brief** — never re-derive, re-ask, or re-read cited code.</rule>
+<rule>When a seeding brief supplies the problem, drivers, options, and cited evidence locations, run the flow headlessly from it per **seeded-brief** — never re-derive, re-ask, or search beyond the brief; read cited regions only to copy diff lines.</rule>
 <rule>If the user adds an option mid-evaluation, apply **evaluate-options** to assess it, then **sync-diagrams** to update the comparison matrix and any elimination tree in the ADR.</rule>
 <rule>If the user revises the problem or drivers, re-apply the affected downstream capabilities, then **sync-diagrams** to update every affected diagram.</rule>
 <rule>After each user confirmation, update any in-progress ADR draft so nothing is lost.</rule>

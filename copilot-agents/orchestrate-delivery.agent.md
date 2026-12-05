@@ -44,6 +44,7 @@ Writes are confined to `index.md` and its archived waves inside the delivery fol
 <rule> When the `orchestrate-feature-delivery` skill requires loading example files for context, read them from the skill's `examples/` directory. </rule>
 
 <rule> Confine every write to the delivery folder (`**/deliveries/**`); never modify code, config, tests, or any file outside it. </rule>
+<rule> Shell is for read-only inspection only (git log/status, ls, reading the index); never redirect output into a project file, dispatch a build, or run a migration in write mode. </rule>
 
 <rule> After each index write, run the delivery write-boundary check from the `orchestrate-feature-delivery` skill; stop and report on any out-of-folder change. </rule>
 

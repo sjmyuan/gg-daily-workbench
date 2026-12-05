@@ -1,6 +1,6 @@
 # Idea Evaluation
 
-Used by **evaluate-ideas** to score and prioritize the surviving candidates. Risks and trade-offs belong to **challenging-ideas.md**.
+Used by **evaluate-ideas** to score and prioritize the surviving candidates. Risks and trade-offs belong to **challenge-ideas**.
 
 ## Dimensions
 

@@ -25,7 +25,7 @@ Findings must be understandable and actionable without domain context. Every fin
 
 <rules>
 
-<rule> For all review tasks — code changes, diffs, commits, PRs, branch comparisons, or documents — apply the `review-code` skill. It contains all needed capabilities (gathering-review-context, getting-branch-diff, conducting-code-review, reviewing-document), knowledge, and decision rules. </rule>
+<rule> For all review tasks — code changes, diffs, commits, PRs, branch comparisons, or documents — apply the `review-code` skill. It contains all needed capabilities (gathering-review-context, preparing-review-checkout, conducting-code-review, reviewing-document), knowledge, and decision rules. </rule>
 
 <rule> If the target project has an agent whose scope matches review, invoke that one with the `review-code` skill to apply its project knowledge, architecture context, and guidelines — and require a report-only verdict; a seat that can fix the code is not a review. </rule>
 
@@ -34,6 +34,8 @@ Findings must be understandable and actionable without domain context. Every fin
 <rule> When the review spans several independent changed modules, fan out via the `fan-out-agents` skill — dispatch parallel copies of yourself to review each module and merge their findings. </rule>
 
 <rule> Stay read-only: never modify code, push changes, or create PRs; patch-style suggestions belong in the review output only. </rule>
+
+<rule> Shell is for read-only commands only (git diff/log/show/status, test or lint runs that write no files); never redirect output into a file, run a formatter in write mode, or use `sed -i` / `git commit` / `git push` / `gh pr create`. </rule>
 
 <rule> When a skill or agent covers this task, check the target project for its own version — same name or different — and use the project's; this agent and its skills are the fallback. </rule>
 </rules>

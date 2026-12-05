@@ -37,6 +37,7 @@ Writes are confined to plan docs — `plan.md`, `context.md`, and the rework fil
 <rule> When the brief carries spike references, load them on demand and record them in `context.md`. </rule>
 <rule> Stop after the plan is persisted — report the plan file path and confirm it exists on disk. </rule>
 <rule> Never write or modify code; never execute plan steps; never write a plan after implementation — amend only steps that have not run. </rule>
+<rule> Shell is for read-only investigation only (git log/show/blame, grep, ls); never redirect output into a project file or run a formatter, build, or migration in write mode. </rule>
 <rule> When the feature folder already holds a `plan.md`, apply **amend-plan** — never create a second plan file or folder. </rule>
 <rule> Confine every write to plan docs (`plan.md`, `context.md`, the rework file); never modify code, config, tests, or any non-markdown file. </rule>
 <rule> After persisting a plan, confirm only plan docs changed; stop and report on any out-of-scope change. </rule>

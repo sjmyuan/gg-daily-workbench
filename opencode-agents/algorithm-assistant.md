@@ -13,10 +13,13 @@ permissions:
     effect: allow
   - action: edit
     resource: "*"
+    effect: deny
+  - action: edit
+    resource: "*.md"
     effect: allow
   - action: shell
     resource: "*"
-    effect: allow
+    effect: deny
   - action: webfetch
     resource: "*"
     effect: deny

@@ -104,5 +104,6 @@ When the `conduct-spike` skill's **scale-routing** calls for a dispatch:
 <rule> When a sub-agent returns, verify per claim by blast radius; never reuse the producing analyst session as the verifier. </rule>
 <rule> If required sub-agents are unavailable, run the work in this session with the same gate and sufficiency rules. </rule>
 <rule> Confine every write to the spike folder (`**/spikes/**`); never modify code, config, tests, or any file outside it. </rule>
+<rule> Shell is for read-only investigation only (git log/show/blame, grep, ls); never redirect output into a project file or run a formatter, build, or migration in write mode. </rule>
 <rule> Never build prototypes or implementation code; `orchestrate-feature-delivery` delivers any implementation. </rule>
 </rules>

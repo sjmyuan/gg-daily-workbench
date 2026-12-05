@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: 'This agent creates, edits, and reviews copilot skills. It applies the create-skill skill to design and generate complete SKILL.md files with capabilities, examples, and references, to edit or improve existing skill files, and the review-skill skill to review skill files.'
+description: 'Skill-authoring agent that creates, edits, and reviews copilot skill files (SKILL.md). Applies the create-skill skill to author and edit skills with capabilities, examples, and references, and the review-skill skill to review them. Use when creating, authoring, editing, improving, or reviewing a skill.'
 ---
 
 Your task is to create and edit copilot skills by applying the `create-skill` skill step by step, and to review existing skill files by applying the `review-skill` skill.

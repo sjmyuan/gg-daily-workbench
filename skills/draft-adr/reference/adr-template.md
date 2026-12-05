@@ -96,6 +96,8 @@ Repeat the block below once per option, in `Option N` order, using the option's 
 |---|---|---|---|---|
 | `HC 1` <driver> | ✅ / ⚠️ / ❌ | [ number ] | [ link or `file:line` ] | verified / inferred / unverified |
 
+Mark rule: ✅ meets the threshold with ≥10% headroom; ⚠️ meets it with <10% headroom, or rests on an `unverified` number; ❌ misses it. Thresholds come from the user-confirmed driver, never the option author.
+
 #### Concerns
 
 | Concern | This option |
@@ -108,15 +110,13 @@ Repeat the block below once per option, in `Option N` order, using the option's 
 | Cost model | [ number + unit ] |
 | Migration cost | [ steps, downtime, reversible? ] |
 
-#### Pros
+#### Pros and Cons
 
-* [ one claim per bullet — names the driver it moves, no justification ]
-* ...
+| Driver | Mark | Mechanism in this repo | Failure or limit it introduces | Evidence |
+|---|---|---|---|---|
+| `SP 1` <driver> | ✅ / ⚠️ / ❌ | [ repo symbol or named tech + the number it moves ] | [ threshold or condition under which it breaks; `none` only if verified ] | [ `file:line`, benchmark, or link ] |
 
-#### Cons
-
-* [ one claim per bullet — names the driver it moves, no justification ]
-* ...
+Each row is one fact: name the driver it moves and the mechanism that moves it. A row that reads true for a competitor is a defect.
 
 #### Tech Details <!-- include for every option whose code is accessible -->
 

@@ -88,7 +88,7 @@ C4Context
 > Pros: team knows it, full ACID, flexible queries. Cons: read replicas at scale, connection limits.
 
 **Agent output**:
-> The card is presented with its driver-impact and concerns tables; the verdict:
+> The user's generic pros and cons are re-stated as the Pros and Cons table: each row names the mechanism and the number, and the failure it introduces. "Full ACID" becomes `HC 1` with the `payments` transaction; "read replicas at scale" becomes the `SP 2` breach at the second replica. The card is then presented with its driver-impact and concerns tables; the verdict:
 
 | Driver | Mark | Measured value | Evidence | Confidence |
 |---|---|---|---|---|

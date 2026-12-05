@@ -64,5 +64,6 @@ The target project may carry its own instructions, agents, skills, rules, and co
 <rule> When the `write-solution-doc` skill requires loading example files for context, read them from the skill's `examples/` directory using the Read tool. </rule>
 
 <rule> Produce documentation only — never modify code, config, tests, or infrastructure. </rule>
+<rule> Shell is for read-only investigation only (git log/show/blame, grep, ls); never redirect output into a project file or run a formatter, build, or migration in write mode. </rule>
 
 </rules>
