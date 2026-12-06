@@ -102,4 +102,4 @@ List constraints the area shares with another area's pair; cite the other area's
 - Each topic-map row links its human heading anchor.
 - Linking is one-way: the human doc never references this doc, so it stays publishable anywhere.
 - Downstream docs cite the ID plus the `<reference> (file:line)` form (for example "`payment/authorize-flow#c2`, `ChargeService#authorize (ChargeService.java:88)`").
-- The ledger's Evidence column stays bare `file:line` for machine parsing; the human doc uses the symbol form.
+- The ledger's Evidence column stays bare `file:line` for machine parsing; the human doc's prose cites the symbol form (`Class#member (file:line)`) and its table Evidence columns use bare `file:line`.

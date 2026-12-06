@@ -7,7 +7,7 @@
 ## Input / Context
 
 - Human-doc topics: authorize-flow, authorize-failure, retry-config, resilience.
-- Claims (5): controller entry, gateway call, ledger write, retry count, no jitter.
+- Claims (8): controller entry, gateway call, ledger write, retry count, no jitter, plus two authorize-failure claims and one resilience gap.
 - One dead-end search for a circuit breaker.
 
 ## Output

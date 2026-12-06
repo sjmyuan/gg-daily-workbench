@@ -6,7 +6,7 @@
 
 ## Input / Context
 
-- Confirmed questions: responsibility, entry points, authorize flow, failure behavior, retry config, circuit-breaker presence.
+- Confirmed questions: responsibility and entry points (answered by the Orientation section), authorize flow, failure behavior, retry config, circuit-breaker presence.
 - Evidence: `PaymentController.java:41`, `ChargeService.java:88`, `RetryConfig.java:12` (no circuit-breaker match).
 
 ## Output

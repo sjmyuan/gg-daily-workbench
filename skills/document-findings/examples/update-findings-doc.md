@@ -21,7 +21,7 @@
 **Changed human-doc topic** (only the affected topic; heading anchor stays stable):
 
 ```markdown
-## 5. Is there a circuit breaker on the gateway call?
+## 6. Is there a circuit breaker on the gateway call?
 
 **TL;DR:** Yes, a timeout-based breaker on the gateway client.
 

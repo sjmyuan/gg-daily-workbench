@@ -31,4 +31,4 @@
 5. How is retry configured for the charge call?
 6. Is there a circuit breaker on the gateway call?
 
-**Result**: 6 topics, ordered orientation → depth, within the 3–7 cap. Confirmed with the user before authoring `findings-payment.md`.
+**Result**: 6 questions, orientation → depth; 1–2 answered by the Orientation section, 3–6 become topic blocks (within the 3–7 cap). Confirmed before authoring `findings-payment.md`.

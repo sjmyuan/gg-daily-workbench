@@ -12,7 +12,7 @@
 ## Output
 
 ```markdown
-## 3. How does fee charging differ across flows?
+## 7. How does fee charging differ across flows?
 
 **TL;DR:** Checkout and refund round half-up; subscription floors.
 

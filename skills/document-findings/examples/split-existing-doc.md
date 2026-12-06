@@ -63,6 +63,8 @@ human-doc: docs/findings-payment.md
 
 # Evidence: Payment
 
+*(abridged — sections 3–4, Searched-negatives and Coverage, omitted)*
+
 ## 1. Topic map
 
 | Topic slug | Human heading | Claim IDs |

@@ -1,6 +1,6 @@
 ---
 name: document-findings
-description: Produce a per-area findings doc pair: a publishable human doc and a machine evidence doc of file:line claims. Prefer the project's own equivalent when one exists. Use when documenting, writing, compiling, splitting, explaining, updating, or verifying findings.
+description: Produce a per-area findings doc pair: a publishable human doc and a machine evidence doc of file:line claims (中文：梳理代码现状、编写调研文档). Prefer the project's own equivalent when one exists. Use when documenting, writing, compiling, splitting, explaining, updating, or verifying findings.
 ---
 
 <when-to-use-this-skill>
@@ -11,6 +11,7 @@ description: Produce a per-area findings doc pair: a publishable human doc and a
 - Update a doc pair when new evidence changes what is known
 - Verify a doc pair for cross-consistency and evidence coverage
 - Split a combined findings doc into a human doc and an evidence doc
+- 用户要求梳理代码现状 / 编写调研文档（中英双语均触发）
 </when-to-use-this-skill>
 
 <knowledge>
@@ -20,7 +21,7 @@ A findings doc pair explains what exists in a code **area** today: a human findi
 <doc-pair-model>
 | Content | Human `findings-<area>.md` | Evidence `evidence-<area>.md` |
 |---|---|---|
-| Metadata | YAML frontmatter: title, area, status | Machine block: area, spike, scope, related-areas, human doc |
+| Metadata | YAML frontmatter: title, area, status | Machine block: area, spike, status, scope, related-areas, human doc |
 | Summary, Orientation, Glossary, topic blocks | Yes | — |
 | `file:line` anchors | Inline, for checking | In the ledger |
 | Atomic claims, IDs, verdicts, confidence | — | Yes |
@@ -43,7 +44,8 @@ A findings doc pair explains what exists in a code **area** today: a human findi
 - Details and linking: **reference/evidence-and-ids.md**.
 </evidence-doc>
 <pipeline-integration>
-Pipeline: an area investigation → doc pair → `draft-adr` → `write-solution-doc`. A seeding brief's results, known locations, and searched-negatives are settled input — record them, never re-investigate. Details in **reference/pipeline-integration.md**.
+Pipeline: an area investigation → doc pair → `draft-adr` → `write-solution-doc`.
+A seeding brief's results, known locations, and searched-negatives are settled input — record them, never re-investigate. Details in **reference/pipeline-integration.md**.
 </pipeline-integration>
 
 <context-loading-guide>
@@ -56,13 +58,10 @@ Pipeline: an area investigation → doc pair → `draft-adr` → `write-solution
 | Building the evidence doc, ledger, IDs, and links | Evidence schema, confidence tags, coverage, slug IDs, linking | [reference/evidence-and-ids.md](reference/evidence-and-ids.md) |
 | Wiring the pair into a spike or downstream doc | Handoff, shared schema, citation rules | [reference/pipeline-integration.md](reference/pipeline-integration.md) |
 | Validating a pair before saving | Two-part checklist + severity | [reference/quality-checklist.md](reference/quality-checklist.md) |
-| Sourcing the area's questions | Question-sourcing walkthrough | [examples/collect-area-questions.md](examples/collect-area-questions.md) |
-| Authoring the human doc | Human doc example | [examples/author-findings-doc.md](examples/author-findings-doc.md) |
-| Comparing one thing across flows | Comparison-table pattern | [examples/compare-across-flows.md](examples/compare-across-flows.md) |
-| Building the evidence doc | Evidence doc example | [examples/author-evidence-doc.md](examples/author-evidence-doc.md) |
-| Splitting a combined findings doc | Split migration walkthrough | [examples/split-existing-doc.md](examples/split-existing-doc.md) |
-| Updating a pair on new evidence | In-place update example | [examples/update-findings-doc.md](examples/update-findings-doc.md) |
-| Validating a pair | Validation-report example | [examples/validate-findings-doc.md](examples/validate-findings-doc.md) |
+| Sourcing questions or authoring the human doc | Question + human doc walkthroughs | [examples/collect-area-questions.md](examples/collect-area-questions.md) · [examples/author-findings-doc.md](examples/author-findings-doc.md) |
+| Comparison-table topic pattern | Cross-flow comparison walkthrough | [examples/compare-across-flows.md](examples/compare-across-flows.md) |
+| Building the evidence doc | Evidence walkthrough | [examples/author-evidence-doc.md](examples/author-evidence-doc.md) |
+| Splitting, updating, or validating a pair | Migration · update · validation walkthroughs | [examples/split-existing-doc.md](examples/split-existing-doc.md) · [examples/update-findings-doc.md](examples/update-findings-doc.md) · [examples/validate-findings-doc.md](examples/validate-findings-doc.md) |
 </context-loading-guide>
 
 </knowledge>
@@ -77,7 +76,7 @@ Pipeline: an area investigation → doc pair → `draft-adr` → `write-solution
 4. Order orientation questions (what/where) before depth questions (flow, config, gotchas).
 5. Cap the list at 3–7 topics; ask the user to split the area when larger.
 6. Verify each question is answerable from the verified evidence and covers a single topic; drop any that fail.
-7. Confirm the question list with the user before authoring.
+7. Confirm the question list with the user before authoring; in a seeded run, the brief's intake record and scope stand in for the user — return the derived list with the pair.
 </collect-area-questions>
 <author-findings-doc>
 **Objective**: Write the publishable human findings doc for an area.
@@ -85,7 +84,7 @@ Pipeline: an area investigation → doc pair → `draft-adr` → `write-solution
 2. Write the Orientation index with a "Start here" pointer.
 3. For each confirmed question, write one topic block per **reference/topic-block-guide.md**, passing its concreteness test.
 4. Draw every diagram in those blocks via `draw-mermaid-diagrams` (`author-mermaid-diagram`).
-5. Keep `file:line` anchors inline for checking; add no claim IDs, confidence tags, or link to the evidence doc.
+5. Keep `file:line` anchors inline for checking; keep the doc self-contained per **human-doc-structure**.
 6. Apply **validate-findings-doc** (it validates diagrams via `draw-mermaid-diagrams`); fix findings and re-validate.
 7. Save to `<spike-folder>/docs/findings-<area>.md` (or the user-provided path); offer to refine any topic.
 </author-findings-doc>
@@ -100,6 +99,7 @@ Pipeline: an area investigation → doc pair → `draft-adr` → `write-solution
 6. Add the Coverage table (in-scope question, investigated, not investigated / gaps).
 7. Add cross-area references for constraints shared with another area's pair.
 8. Confirm every claim appears in the ledger and links back to its human topic heading.
+9. Apply **validate-findings-doc** (evidence-doc checks), then save to `<spike-folder>/docs/evidence-<area>.md` or the user-provided path.
 </author-evidence-doc>
 
 <split-findings-doc>
@@ -134,14 +134,14 @@ Pipeline: an area investigation → doc pair → `draft-adr` → `write-solution
 5. Check every human-doc topic claim appears in the ledger, and every ledger row links back to a topic.
 6. Check IDs are unique, area-scoped, and unrenumbered; citation format is valid.
 7. Check no target-state or decision content leaked in; validate every diagram via `draw-mermaid-diagrams` (0 errors).
-8. Report findings by severity (🚫 Blocker / 🔴 Major / 🟡 Minor / 🟢 Nit) and fix before saving; when the pair goes to the user, the Orientation section supplies the review route — never a second navigation artifact.
+8. Report findings by severity (🚫 Blocker / 🔴 Major / 🟡 Minor / 🟢 Nit) and fix before saving.
+9. When the pair goes to the user, the Orientation section supplies the review route — never a second navigation artifact.
 </validate-findings-doc>
 
 </capabilities>
 
 <rules>
-<rule>When a verified investigation of an area is available, apply **collect-area-questions**, then **author-findings-doc** and **author-evidence-doc**.</rule>
-<rule>When only the machine layer is requested, apply **author-evidence-doc** directly.</rule>
+<rule>When a verified investigation exists, apply **collect-area-questions**, then **author-findings-doc** and **author-evidence-doc**; machine layer only → **author-evidence-doc** directly.</rule>
 <rule>When an existing combined findings doc must be split, apply **split-findings-doc**.</rule>
 <rule>When new evidence changes an existing area, or the conversation answers a question about it, apply **update-findings-doc** to both docs.</rule>
 <rule>Before saving or delivering a pair, apply **validate-findings-doc**.</rule>

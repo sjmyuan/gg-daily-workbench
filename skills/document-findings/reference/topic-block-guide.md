@@ -6,6 +6,7 @@ Used by **collect-area-questions** and **author-findings-doc**.
 - Phrase each topic as a question a reader asks: "Where does a payment get authorized?", "How is retry configured?"
 - Use What / Where / How / Why / What-happens-when phrasing.
 - One topic = one question; split compound questions.
+- Orientation questions (what is this area / where are the entry points) may be answered by the Orientation section instead of topic blocks.
 - Order orientation questions (what/where) before depth questions (flow, config, gotchas).
 
 ## Starter question set
@@ -60,7 +61,8 @@ Pick the shape that best explains the answer — diagram-first.
 Run on every topic before publishing. A topic that survives a rename of the area is a summary, not a finding.
 
 - **Rename the module.** Substitute another module's name for every concrete noun; a sentence that still reads true is generic — replace it with the symbol, key, or value.
-- **Every topic carries at least one fact**: a symbol (`ChargeService#authorize`), a config key (`retry.attempts`), a table, a topic, an endpoint, or a stored value — with `file:line`, or for something absent, the named search that found nothing.
+- **Every topic carries at least one fact**: a symbol (`ChargeService#authorize`), a config key (`retry.attempts`), a table, an endpoint, or a stored value — with `file:line`.
+- For something absent, cite the named search that found nothing.
 - **Config and constants carry the real key path, value, and default** — never "configured" or "several settings".
 - **A flow names its real call targets**, not layers: `ChargeService#authorize` → `GatewayClient#post`, never "the service → the gateway".
 - **No unnumbered adjective.** "Robust", "flexible", "simple" become the number, flag, or mechanism that earns the claim.
