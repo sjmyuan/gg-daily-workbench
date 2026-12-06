@@ -20,6 +20,47 @@ Match the tier to the change, so the test runs instead of being skipped:
 
 Batching several edits before one run is fine — the protocol grades the shipped skill, not each draft. A contractual-only skill is proven by its gates: report `behavioral: not run` and the reason.
 
+## Eval corpus
+
+Results are only comparable across edits against a **frozen task set**. The corpus belongs to the skill under
+test, not to this one: it lives in the target skill at `reference/eval-corpus.md`, version-synced with it, routed
+from that skill's context-loading guide under a decision-point key ("A behavioral round runs").
+
+- Created at the skill's **first L2 run**: the three protocol tasks, their neutral framing, expected behaviors, the near-miss, and the arm-identifying tokens to avoid.
+- Every later edit re-runs against it: L0 the affected cells, L1+ the full corpus. A regression on a corpus task blocks delivery like any 🚫.
+- Grow it on evidence: a new failure mode earns a new task.
+- Retire a task after it has **decided 3 consecutive rounds** and replace it — a skill tuned to its own corpus is overfit, and the corpus is the skill's data, not the tester's.
+- No corpus exists for the bare model arm to see; it stays out of any tree the arms read.
+
+Each target skill reproduces this skeleton in its `reference/eval-corpus.md`:
+
+```markdown
+# Eval Corpus — <skill> · v<version>
+
+## Task <n>: <typical | hard | near-miss>
+- **Framing (neutral)**: <what the user actually says>
+- **Repo state**: <the existing plan, decision, or stale artifact it depends on>
+- **Machine checks**: <schema, exit codes, exact fields — scored without a judge>
+- **Judged items**: <register items a machine cannot score>
+- **Decided rounds**: <edit versions this task decided, e.g. v3, v4 — retire at 3>
+```
+
+## Instrument hierarchy
+
+Use the strongest instrument that can score the artifact:
+
+| Rank | Instrument | Scores |
+|---|---|---|
+| 1 | Machine check — schema, exit code, exact fields, test result | Anything decidable; pass/fail, no judge involved |
+| 2 | Pairwise comparison — side-by-side, **position-swapped, both orders**, tie allowed | Judgment artifacts where "better" is easier to call than "how good" |
+| 3 | Per-item rubric, blind, separate scorer | The claim register's predicted items |
+
+- A judge never scores what a machine can check; the rubric carries only the remainder.
+- Pairwise beats absolute scoring on calibration; report **win/tie/loss per task** alongside the per-item deltas, both orders averaged.
+- Judge controls: swap positions and average; note a large length gap (verbosity bias).
+- **Consistency probe**: score one known artifact twice before the run — two different scores = instrument defect, fix before trusting any delta.
+
+
 The test answers two questions, and the second is the one that improves the skill: **does the edit move the output**, and **what does every version get wrong**.
 
 ## Claim register (write before the rubric)
@@ -37,7 +78,10 @@ One row per element the edit adds, changes, or retires:
 
 ## Protocol
 
-1. Take three tasks: one typical, one hard, one near-miss outside the trigger. Prefer tasks whose answer depends on **repo state** — an existing plan, a prior decision, a stale artifact — because that is where a bare model most often misses.
+1. Take the tasks from the skill's **eval corpus** where one exists; otherwise take three — one typical, one hard,
+   one near-miss outside the trigger — and freeze them into `reference/eval-corpus.md` of the skill under test.
+   Prefer tasks whose answer depends on **repo state** — an existing plan, a prior decision, a stale artifact —
+   because that is where a bare model most often misses.
 2. For a skill that plans, reviews, or designs, make the hard task a **guarantee task**: an absolute clause ("never", "always", "exactly once") with a failure boundary the code cannot settle alone. Both arms fail it identically when neither decides the boundary, which makes it the best content-gap probe.
 3. **Neutralise the task text.** The prompt must not name the behaviour under test. "Present it for confirmation" tells the model to present, and a competent model then invents the skill's structure unaided. Use what a user would actually say: "we need to sign off before the ADRs".
 4. **Freeze the rubric** per **evaluation-process**, with two additions: one criterion **neither arm owns** ("would a reviewer approve this as-is" — a rubric built from the skill's own vocabulary cannot separate the skill from itself), and one **item per predicted element** from the register.
@@ -61,7 +105,7 @@ Report per task, then per item. The second table decides what stays.
 |---|---|---|---|---|---|
 | | | | | | |
 
-Also report the rubric, the model and scorer, the framing of each task, the run count, and the blinding limits. Report deltas; make no statistical claim from single-digit n.
+Also report the rubric, the model and scorer — **model ID, version, temperature, date** — the framing of each task, the run count, and the blinding limits. Report per-item deltas with their range across runs, and win/tie/loss where pairwise ran; make no statistical claim from single-digit n.
 
 ## Reading the result
 
@@ -77,6 +121,7 @@ Also report the rubric, the model and scorer, the framing of each task, the run 
 | An item moves for both arms | The instrument leaks — task text or rubric told them | Neutralise, re-run, and do not report the delta |
 | An item penalises behaviour the template mandates | Instrument defect | Fix the rubric; discard that item's delta |
 | Behaviour drifts one way after deleting a "redundant" rule | It was counterbalancing another rule | Restore it as one line, or state the balance where both live |
+| Pairwise wins, per-item rubric flat | Rubric calibration noise, not no-effect | Trust the pairwise direction; re-audit the rubric before cutting the element |
 | Loads on the near-miss | Description too broad | Tighten the trigger phrase, not the scenario list |
 
 ## Execution probe (optional, cheap)

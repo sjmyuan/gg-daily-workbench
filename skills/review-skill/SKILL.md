@@ -1,6 +1,6 @@
 ---
 name: review-skill
-version: 1
+version: 2
 description: Review skill files (SKILL.md) for content classification, structure, triggers, naming, prescriptiveness, examples, and tooling. Prefer the project's own equivalent when one exists. Use when reviewing or diagnosing a skill file's structure, triggers, naming, tooling, or prescriptiveness, or whether it needs refactoring; not for code, diffs, PRs, or documents (use review-code).
 ---
 

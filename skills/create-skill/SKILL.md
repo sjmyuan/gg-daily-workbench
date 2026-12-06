@@ -1,6 +1,6 @@
 ---
 name: create-skill
-version: 1
+version: 3
 description: Author, edit, and validate skill files (SKILL.md), plus the examples, references, and scripts they ship. Prefer the project's own equivalent when one exists. Use when creating, authoring, generating, building, extracting, editing, improving, revising, refactoring, or validating a skill.
 ---
 
@@ -44,7 +44,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 | Greenfield create flow | End-to-end walkthrough | [examples/create-skill-file.md](examples/create-skill-file.md) |
 | Mixed facts, steps, and prohibitions | Classification walkthrough | [examples/classify-skill-content.md](examples/classify-skill-content.md) |
 | Extracting an agent prompt or doc into a skill | Extraction walkthrough | [examples/extract-from-agent.md](examples/extract-from-agent.md) |
-| Validating before delivery | Validation-report walkthrough | [examples/validate-new-skill.md](examples/validate-new-skill.md) |
+| Validating before delivery | Validation-report walkthrough; frozen behavioral tasks | [examples/validate-new-skill.md](examples/validate-new-skill.md) · reference/eval-corpus.md |
 | Editing an existing skill (merge, retire, rename) | Edit walkthrough | [examples/editing-existing-skill.md](examples/editing-existing-skill.md) |
 </context-loading-guide>
 </knowledge>
@@ -54,7 +54,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 **Objective**: Gather what defines the new skill's purpose, scope, and capabilities.
 
 1. Run `clarify-request`'s intake gate, else fill its record from step 2's fields.
-2. Fill that record with **name** (action verb), **description**, **when-to-use**, **capabilities** (contractual or judgment per **empowerment-model**), **knowledge**, **rules**, **examples**, **references** — from supplied materials.
+2. Fill that record with **name** (action verb), **description**, **when-to-use**, **capabilities**, **knowledge**, **rules**, **examples**, **references** — from supplied materials.
 3. Set the gate state (`ACCEPTED` or `BLOCKED`) and one `Assumption (user-accepted, unverified)` per default; `BLOCKED` → write no file.
 4. Validate: every inference is a field or a labeled assumption; every capability has a regime; name, description, and triggers agree.
 </collect-skill-requirements>
@@ -78,7 +78,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 3. Write knowledge as facts and judgment under noun-phrase subsections per **section-semantics**.
 4. Extract rubrics and lookup tables to `reference/`; route each from its step, then write the `<context-loading-guide>` per **section-semantics**.
 5. Write each capability per its regime under an action-verb name: ordered steps or judgment content, ending with a gate or grade.
-6. Write `<rules>`: one routing rule per capability, one guard per known misapplication.
+6. Write `<rules>`: one routing rule per capability, one guard per known misapplication; state the untrusted-content guard per **skill-security** when ingesting external content.
 7. Re-run the **content-model** gates on the written sections; delete what breaks nothing.
 8. Write the frontmatter: `name` per **naming-conventions**; `description` per **description-quality**.
 9. Write `<when-to-use-this-skill>` per **description-quality**; every verb mirrors the trigger phrase.
@@ -91,7 +91,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 **Objective**: Create or update example files demonstrating each capability.
 
 1. Pick one scenario per capability per **example-standards** (walkthrough: [create-examples-and-references.md](examples/create-examples-and-references.md)).
-2. Reproduce the template's headings, field order, and statuses per **example-standards**, one `.md` per scenario under `examples/`; label any abridged output.
+2. Reproduce the template's headings, field order, and statuses per **example-standards**, one `.md` per scenario; label any abridged output.
 3. Validate the set per **example-standards**, then run `check_artifacts.py` from `review-skill`; tool absent → state the machine check did not run per **example-standards**.
 4. Measure per **size-limits**; over → **size-remediation**.
 </create-skill-examples>
@@ -102,7 +102,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 1. Identify knowledge too large for its step: rubrics, matrices, criteria, or artifact schemas that must load on demand.
 2. If a schema already exists, extend its owner file; never add a parallel template.
 3. Create one `.md` per topic with a title, the rubric, and a cross-reference to its capability.
-4. Emit every template as a literal fenced skeleton with fixed field order and required labels.
+4. Emit every template as a literal fenced skeleton with fixed field order.
 5. Check each file: skeletons literal, within **size-limits**; over → **size-remediation**.
 6. Route each reference per **section-semantics** — inline from its step or a guide row, never both under the same key.
 </create-skill-references>
@@ -111,7 +111,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 **Objective**: Add the minimum automation a capability step needs — a CLI invocation, or a justified Python script.
 
 1. Apply **script-and-cli-policy** (walkthrough: [examples/create-skill-scripts.md](examples/create-skill-scripts.md)).
-2. Place an accepted script at `scripts/<verb>_<object>.py` and declare `scripts/` in the directory layout per **section-semantics**.
+2. Place an accepted script at `scripts/<verb>_<object>.py`; declare `scripts/` per **section-semantics**.
 3. Write Python 3 stdlib only to the script contract: shebang, usage docstring, `main(argv) -> int`, exit 0/1/2, stable sorted output.
 4. Name the script path and output fields in the step that runs it.
 5. Validate with no arguments, then a passing and a failing sample; confirm exit codes and no dependency.
@@ -121,7 +121,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 **Objective**: Validate the created or edited skill files before delivery.
 
 1. Run the checks in **reference/validate-skill-procedure.md** in order, including 21's **behavioral-acceptance** run; content checks precede structural ones.
-2. Report each finding with a severity label per **severity-levels** and an actionable fix; re-run step 1 after the fix.
+2. Report each finding with a severity per **severity-levels** and an actionable fix; re-run step 1 after the fix.
 </validate-created-skill>
 
 <edit-skill>
@@ -140,7 +140,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 <rules>
 <rule>When the user requests a new skill, use **collect-skill-requirements** — it owns intake and the requirements record.</rule>
 <rule>When deciding what a skill must know, do, or forbid, use **classify-skill-content**; set each capability's regime per **empowerment-model** — the class decides the section.</rule>
-<rule>After requirements are confirmed, use **create-skill-file**, with **create-skill-examples** and **create-skill-references** in parallel.</rule>
+<rule>After requirements are confirmed, use **create-skill-file**, with **create-skill-examples** and **create-skill-references**.</rule>
 <rule>After creating or editing all files, use **validate-created-skill** before presenting the result.</rule>
 <rule>When creating or validating a skill, operate only on the user-provided files per **same-name-live-copy-ban**.</rule>
 <rule>When the user asks to edit or improve an existing skill, use **edit-skill**; run an open-ended "improve" through `review-skill` first.</rule>
