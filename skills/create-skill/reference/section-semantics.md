@@ -1,7 +1,19 @@
 # Section Semantics for Skill Files
 
-Scope: section order, directory layout, and structural violations. What each section **holds** is owned by
+Scope: section order, directory layout, structural violations, and the loading model that decides placement. What each section **holds** is owned by
 `content-model`; this file never restates it.
+
+## Loading model
+
+Content is placed by what pays for it, not by what fits:
+
+| Level | Context cost | Holds |
+|---|---|---|
+| Frontmatter `description` | Standing — always in the host's context | The load decision only |
+| SKILL.md body | Paid on every activation | What every run needs |
+| `reference/`, `examples/`, `scripts/` | Paid only when routed | Rubrics, walkthroughs, automation |
+
+**size-limits** budgets are this table made mechanical. Under budget but not needed every run → `reference/` anyway; over budget and needed every run → re-encode or cut, never bury.
 
 Used by **create-skill-file** (step 3) and **validate-created-skill** (checks 3–5).
 
@@ -13,6 +25,7 @@ Two sections carry no content class:
 | Section | Role |
 |---|---|
 | Frontmatter `description:` | Load decision — covers every activation scenario |
+| Frontmatter `version:` (optional) | Change counter — `edit-skill` bumps it on every content edit |
 | `<context-loading-guide>` in knowledge | Condition-first router (`Load when` \| `Provides` \| `File`); references tied to a step route inline from that step instead |
 
 One-line knowledge entries may share a single `<named-standards>` table (`name` \| rule \| reference); capability steps cite the name.

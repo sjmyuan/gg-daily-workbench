@@ -1,6 +1,7 @@
 # Description Quality Scoring
 
-Scope: the reviewer's description gate; `create-skill`'s description-quality carries the same rubric.
+Scope: the reviewer's description gate; `create-skill`'s description-quality carries the same rubric
+and owns the held-out trigger battery — this slice never diverges from it.
 
 Score each dimension 0–2 and sum for a total out of 10:
 
@@ -16,3 +17,9 @@ Score each dimension 0–2 and sum for a total out of 10:
 - **9–10**: Production-ready
 - **6–8**: Usable; address gaps before publishing
 - **≤5**: Likely to mis-fire or fail to load — rework required; flag as 🔴 Major
+
+## Held-out trigger battery (slice)
+
+- Compose 3–5 **positive phrasings** in user vocabulary absent from `description` and when-to-use — all must fire; a miss → 🔴 Major.
+- Compose 3–5 **negative near-misses** — adjacent-skill scenarios and one-word-off phrasings; sibling skills' positive triggers are this skill's negatives. None may fire; a fire → 🟡 Minor, 🔴 when it displaces the sibling.
+- Compose before reading the description, or take phrasings from real transcripts; the author never grades its own battery.

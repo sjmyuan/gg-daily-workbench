@@ -5,6 +5,8 @@ lever order as a slice; neither copy may diverge in a budget or severity.
 
 Sizes use **character count** (≈ tokens × 4) — the real context cost. Reformatting cannot change chars, so the budget cannot be gamed; line count is a secondary signal.
 
+`chars ≈ tokens × 4` holds for English. CJK text runs ≈1–1.5 chars per token, so a CJK-heavy file (≥30% non-ASCII) costs ~2–4× the tokens its char count suggests — judge it against **half the char budget**; `measure_sizes.py` reports `nonascii` and `tok_est` and applies the halved budget.
+
 | File | Char budget | Line budget | Over-budget severity |
 |---|---|---|---|
 | SKILL.md | 12,000 | 150 | ≤2× 🟡 Minor · >2× 🔴 Major |

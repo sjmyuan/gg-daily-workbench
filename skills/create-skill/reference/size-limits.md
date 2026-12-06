@@ -6,6 +6,8 @@ severity model; this copy carries the numbers and how to measure.
 Sizes use **character count** (≈ tokens × 4) — the real context cost. Reformatting cannot
 change chars; line count is a secondary scanability signal.
 
+`chars ≈ tokens × 4` holds for English. CJK text runs ≈1–1.5 chars per token, so a CJK-heavy file (≥30% non-ASCII) costs ~2–4× the tokens its char count suggests — judge it against **half the char budget**; `measure_sizes.py` reports `nonascii` and `tok_est` and applies the halved budget.
+
 | File | Char budget | Line budget |
 |---|---|---|
 | SKILL.md | 12,000 | 150 |
@@ -19,7 +21,7 @@ change chars; line count is a secondary scanability signal.
 ## Measure
 
 Run `measure_sizes.py` from the installed `review-skill` folder against the target file or skill;
-it reports chars, bytes, lines, long-line hits, and budget status per file type.
+it reports chars, bytes, non-ASCII share, token estimate, lines, long-line hits, and budget status per file type.
 
 Fallback when `review-skill` is not installed — count with `wc -m` (`wc -c` counts **bytes**, never
 use it), exclude table rows and the frontmatter `description` from the long-line scan, and state in

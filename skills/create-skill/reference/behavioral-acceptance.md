@@ -8,6 +8,16 @@ Used by **validate-skill-procedure** (check 21) and **validate-created-skill**.
 
 Run when the skill carries at least one judgment capability and representative tasks exist.
 
+## Tiers
+
+Match the tier to the change, so the test runs instead of being skipped:
+
+| Tier | Runs when | Protocol |
+|---|---|---|
+| **L0 affected cells** | The edit touches only elements already on the claim register | Re-run only the affected cells per protocol step 10, against the unchanged baseline |
+| **L1 smoke** | A new judgment element joins an existing skill | One typical task, n=2 per arm, near-miss kept, full per-item scoring |
+| **L2 full** | A new skill, a rewritten capability, or a changed deployment model | The full protocol |
+
 Batching several edits before one run is fine — the protocol grades the shipped skill, not each draft. A contractual-only skill is proven by its gates: report `behavioral: not run` and the reason.
 
 The test answers two questions, and the second is the one that improves the skill: **does the edit move the output**, and **what does every version get wrong**.
@@ -81,4 +91,5 @@ The probe catches what scoring cannot: plan-induced rework (a step that forces a
 - A model scoring its own output is weak evidence; prefer a separate scorer or a human spot-check. A scorer from the same model family may prefer its own style — name the scorer in the record.
 - Partial blinding is the normal case. Name what identifies an arm; never report a run as blind when the artifact text reveals it.
 - Never compare against a strawman baseline.
+- A gain on model M is not a gain on model M′: on a model or scorer change, re-run at L1 or above before trusting the register — the record names the model so the gap stays visible.
 - An untested skill is reported as untested, never as passing.

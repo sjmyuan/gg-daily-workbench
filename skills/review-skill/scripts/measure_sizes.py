@@ -9,6 +9,8 @@ Each <path> is a skill directory (walks all *.md) or an individual .md file.
 Reports per file:
   - chars  — Unicode code points, the budget unit (use this, NOT bytes)
   - bytes  — for reference only; emoji/multi-byte chars inflate bytes above chars
+  - nonascii share and tok_est — CJK-heavy files (>=30% non-ASCII) run ~1-1.5
+    chars/token, not ~4, so their char budget is halved before judging
   - lines
   - lines >120 and >200 chars, excluding documented exemptions:
     frontmatter `description`, table rows (start with `|`), mermaid blocks
@@ -125,20 +127,26 @@ def scan(path: Path) -> bool:
     over120, over200, stuffed = line_stats(text)
     category = classify(path)
 
+    nonascii = sum(1 for ch in text if ord(ch) > 127)
+    ratio = nonascii / chars if chars else 0.0
+    tok_est = (chars - nonascii) // 4 + int(nonascii / 1.1)
+    cjk = ratio >= 0.30
+
     budget = "n/a"
     over = False
     if category:
         char_cap, line_cap = BUDGETS[category]
-        over = chars > char_cap or nlines > line_cap
+        eff_cap = char_cap // 2 if cjk else char_cap
+        note = " (CJK-adjusted: half char budget)" if cjk else ""
+        over = chars > eff_cap or nlines > line_cap
         if over:
-            ratio = chars / char_cap
-            severity = "Major" if category == "SKILL.md" and ratio > 2 else "Minor"
-            budget = f"OVER {severity}: {chars}/{char_cap} chars, {nlines}/{line_cap} lines"
+            sev = "Major" if category == "SKILL.md" and chars / char_cap > 2 else "Minor"
+            budget = f"OVER {sev}: {chars}/{eff_cap} chars{note}, {nlines}/{line_cap} lines"
         else:
-            budget = "OK"
+            budget = f"OK{note}"
 
     print(f"{path}  [{category or 'other'}]")
-    print(f"  chars={chars} bytes={nbytes} lines={nlines}  budget: {budget}")
+    print(f"  chars={chars} bytes={nbytes} nonascii={ratio:.0%} tok_est≈{tok_est} lines={nlines}  budget: {budget}")
     if over200:
         print(f"  >200 chars: {len(over200)}  e.g. {over200[:8]}")
     if over120:

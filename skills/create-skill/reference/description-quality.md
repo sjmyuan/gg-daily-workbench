@@ -25,6 +25,15 @@ Example:
 
 **Interpretation**: 9–10 production-ready; 6–8 usable (address gaps); ≤5 rework required.
 
+## Held-out trigger battery
+
+The five-dimension score is the write-side self-check and is circular by construction: the author grades its own description against its own when-to-use list. The battery is the held-out half; a description ships only after both pass.
+
+- Before reading the description, compose 3–5 **positive phrasings** — real user vocabulary, no word copied from `description` or when-to-use. All must fire; a miss → under-trigger, 🔴.
+- Compose 3–5 **negative near-misses**: adjacent-skill scenarios and one-word-off phrasings. Enumerate the sibling skills in the same folder — their positive triggers are this skill's negatives. None may fire; a fire → over-trigger, 🟡 (🔴 when it displaces the sibling).
+- The author of the description never grades its own battery: derive phrasings before reading it, or take them from real transcripts.
+- Re-run after any description change; report `battery: positives x/x, negatives 0/x` in the validation record.
+
 ## Trigger-correctness rules
 - The `description` must explicitly state *when* to load — "Use when…" or "Use for…" phrase
 - Must include the primary intent verbs matching `<when-to-use-this-skill>`

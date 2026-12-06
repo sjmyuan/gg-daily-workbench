@@ -1,5 +1,6 @@
 ---
 name: review-skill
+version: 1
 description: Review skill files (SKILL.md) for content classification, structure, triggers, naming, prescriptiveness, examples, and tooling. Prefer the project's own equivalent when one exists. Use when reviewing or diagnosing a skill file's structure, triggers, naming, tooling, or prescriptiveness, or whether it needs refactoring; not for code, diffs, PRs, or documents (use review-code).
 ---
 
@@ -73,7 +74,7 @@ Steps cite these standards by name; load the Details file when one is listed.
    a. Adequacy: an unstated inferable fact, an objective no step produces, an undecidable step, a missing guard.
    b. Justification: an element whose removal breaks no step, objective, trigger, or quality bar; a guard with no nameable failure; an unjustified example, reference, or script.
    c. Content outranks form — a content defect that makes the agent act wrongly is 🔴; a form defect is 🟡 or 🟢 unless it breaks loading.
-   d. A capability that cannot be checked is inadequate: each ends with a gate or grade per **reference/evaluation-process.md**; absent → 🟡, absent with no validation example → 🔴.
+   d. A capability that cannot be checked is inadequate: gates and grades per **reference/evaluation-process.md**; absent → 🟡, absent with no validation example → 🔴.
    e. Prescriptiveness per **reference/empowerment-model.md** — scripted judgment work, missing tradeoffs or exemplars, missing reasons; behavioral evidence per **reference/behavioral-evidence.md**.
 3. **Check description and triggers** — load **reference/trigger-correctness.md**:
    a. Verify the two-part template via **reference/description-template.md**; missing trigger phrase → 🔴 Major.
@@ -81,35 +82,36 @@ Steps cite these standards by name; load the Details file when one is listed.
    c. Verify trigger verbs and scenarios match the when-to-use bullets both ways; gap → 🟡 Minor.
    d. Missing when-to-use → 🔴 Major.
    e. Scope contradiction between `description` and when-to-use → 🔴 Major.
+   f. Run the held-out trigger battery per **reference/description-scoring.md** — sibling skills' positive triggers are this skill's near-misses.
 4. **Run the structural checklist** — one mechanical pass, every item delegating to its reference:
    a. Sections present and in order per **reference/section-semantics.md**; missing → 🔴, out of order → 🟡.
    b. Size per **reference/size-limits.md**, remedies per **reference/size-remediation.md**; line or step merging → 🚫 Blocker.
    c. `<rules>` present, rubrics extracted.
-   d. `<context-loading-guide>` against the six routing rules per **reference/section-semantics.md** — decision-point keys, a mandatory first read, `Provides` answering a question, one owner per route, every on-demand file resolvable, grouped when large; run `scripts/check_context_routing.py`.
+   d. `<context-loading-guide>` against the six routing rules per **reference/section-semantics.md**; run `scripts/check_context_routing.py`.
    e. Skill and capability names take verbs, knowledge names take noun phrases — **reference/naming-conventions.md**.
    f. Measure with `python3 scripts/measure_sizes.py <skill-dir>` before judging size; `--diff` before and after a reduction.
 5. **Check conciseness, style, and growth** — apply **reference/conciseness-check.md** and **reference/size-limits.md** to every file:
    a. Writing style — load **reference/writing-style.md**; flag per its severity table.
    b. Platform-agnostic writing — load **reference/platform-agnostic-writing.md**; tool names or context paths → 🟡, several across files → 🔴.
-   c. Growth audit per **refactor-first** — count elements; report reshape candidates, superseded elements, and orphans; propose the reshape before adding.
+   c. Growth audit per **refactor-first** — count elements; report reshape candidates, superseded elements, and orphans; propose the reshape first.
 6. Cross-reference each capability against its linked examples per **reference/example-coverage-criteria.md**.
 7. **Review the example set** — load **reference/example-quality-criteria.md** and apply every criterion.
    a. Template fidelity and set-level continuity per **reference/artifact-consistency.md**; run `scripts/check_artifacts.py` when templates ship.
 8. Surface inconsistencies — mixed styles or disagreeing artifact schemas. Present both variants, ask which is canonical, never pick silently.
-9. Write the report from **examples/skill-file-review.md**, opening Overall Assessment with the verdict: "No change needed", "Refactor recommended", or "Changes recommended".
+9. Write the report from **examples/skill-file-review.md**, opening Overall Assessment with the verdict: no change needed / refactor recommended / changes recommended.
 10. Format each finding with a severity per **reference/severity-levels.md**, a file anchor, and an actionable fix.
     Content findings lead the report; size findings compress per the **size-limits** reporting-volume rule.
 11. **Check integration** — when the skill references another skill or dispatches/loads sub-agents, load
-    **reference/pipeline-integration.md** and verify the applicable axes from its own declarations, including
-    callee-side caller-agnosticism; skip if neither applies.
+    **reference/pipeline-integration.md** and verify the applicable axes from its own declarations; skip if neither applies.
     When it links another skill, run `python3 scripts/check_skill_links.py <skill-dir>` and report its findings per
     Axis 1 point 6; `--duplicates` lists same-name copies across skills.
 12. **Check tooling** — when the skill ships `scripts/` or invokes a CLI, load **reference/script-and-cli-policy.md**:
     a. Each script passes the four justification tests; re-implementing a standard CLI → 🟡 Minor.
     b. Python 3 stdlib only or a stated exception; dependency, network call, or prompt → 🔴 Major.
-    c. Contract met: path and name, shebang, usage docstring, exit codes, stable field-named output; gaps per its anti-pattern table.
+    c. Contract met — shebang, usage docstring, exit codes, stable field-named output; gaps per its anti-pattern table.
     d. Each script named by a capability step and declared in the layout; orphan → 🔴 Major.
     e. CLI steps detect availability, state a fallback, and check the exit code.
+    f. Security rows of the same reference: capped output, untrusted-content guard, mechanism over prose for irreversible actions.
 13. Verify completeness: every finding carries a severity; **Positive Highlights** and **Risks & Assumptions** are present and specific; a full review closes with the **Growth Audit** count line.
 </review-skill-file>
 

@@ -1,7 +1,11 @@
 # Skill File Section Semantics
 
-Scope: section order, directory layout, and structural violations. What each section **holds** is owned by
+Scope: section order, directory layout, and structural violations. The loading model is a slice of `create-skill`'s section-semantics and never diverges from it. What each section **holds** is owned by
 `content-model`; this file never restates it.
+
+## Loading model (slice)
+
+`description` sits in standing context; the SKILL.md body is paid on every activation; `reference/`, `examples/`, and `scripts/` are paid only when routed. Budgets are this economics made mechanical — under budget but not needed every run still moves to `reference/`.
 
 Used by **review-skill-file** (step 4), which also owns the naming checks.
 

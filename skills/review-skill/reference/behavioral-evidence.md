@@ -9,6 +9,7 @@ Scope: reviewing whether a skill was proven against the bare model. Owner: **beh
 | Judgment skill, no evidence claimed and none on record | 🟡 Minor |
 | Evidence claimed, but no rubric, run count, or task framing recorded | 🟡 Minor |
 | Flat delta left in place — "we tested it, it tied" | 🔴 Major |
+| Tier too low for the change — a new-skill edit shipped on an L0 record | 🟡 Minor |
 | Skill scored lower than baseline and was kept | 🔴 Major |
 | Contractual-only skill with no run | 🟢 Nit — its gates are the proof |
 
@@ -16,6 +17,7 @@ Scope: reviewing whether a skill was proven against the bare model. Owner: **beh
 
 - The rubric, frozen before output was seen.
 - Per task: baseline runs **n**, skill runs **n**, and the delta.
+- The tier — L0 affected cells / L1 smoke / L2 full per **behavioral-acceptance** — and, for L0, the affected cells against the unchanged baseline.
 - The task text, quoted — enough to judge whether it named the behaviour under test.
 - The near-miss result: did the skill decline, or fire?
 

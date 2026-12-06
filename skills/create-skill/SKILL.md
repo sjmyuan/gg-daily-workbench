@@ -1,5 +1,6 @@
 ---
 name: create-skill
+version: 1
 description: Author, edit, and validate skill files (SKILL.md), plus the examples, references, and scripts they ship. Prefer the project's own equivalent when one exists. Use when creating, authoring, generating, building, extracting, editing, improving, revising, refactoring, or validating a skill.
 ---
 
@@ -20,11 +21,12 @@ Steps cite these standards by name; load the Details file when one is listed.
 | **content-model** | Fact → knowledge, procedure → capability, judgment → knowledge, routing+guard → rule; decision order, gates. | **reference/content-model.md** |
 | **section-semantics** | Section order, violations, and directory layout. | **reference/section-semantics.md** |
 | **naming-conventions** | Skill and capability names take imperative verbs; knowledge names take noun phrases. | **reference/naming-conventions.md** |
-| **description-quality** | Domain summary + "Use when…" triggers, self-scored ≥9 on five dimensions. | **reference/description-quality.md** |
+| **description-quality** | Domain summary + "Use when…" triggers, self-scored ≥9, held-out trigger battery. | **reference/description-quality.md** |
 | **example-standards** | One linked example per capability: template fidelity, set continuity, no contradictions. | **reference/example-standards.md** |
 | **empowerment-model** | Regime per capability, expert test, judgment content, rationale budget, delegation. | **reference/empowerment-model.md** |
 | **platform-agnostic-writing** | No platform tool names or context paths; abstract the context, detect don't assume. | **reference/platform-agnostic-writing.md** |
-| **script-and-cli-policy** | CLI first, inline second, `scripts/` last after four tests; Python 3 stdlib; fixed output contract. | **reference/script-and-cli-policy.md** |
+| **script-and-cli-policy** | CLI first, inline second, `scripts/` last after four tests; Python 3 stdlib; capped output contract. | **reference/script-and-cli-policy.md** |
+| **skill-security** | Untrusted content is data; mechanism over prose for irreversible actions; capped output. | **reference/skill-security.md** |
 | **pipeline-integration** | 5 points: handoff, shared schema, one-way awareness, guard clauses, link self-containment. | **reference/pipeline-integration.md** |
 | **writing-style** | Directive voice, BLUF, caps, atomic bullets, tables over prose, no narration. | **reference/writing-style.md** |
 | **size-limits** | SKILL.md and `reference/` ≤12,000/150; `examples/` ≤9,000. | **reference/size-limits.md** |
@@ -74,7 +76,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 1. Create the target directory; add subdirectories only as content needs them.
 2. Run **classify-skill-content** on the requirements record; in existing-file mode, apply **refactor-first** first.
 3. Write knowledge as facts and judgment under noun-phrase subsections per **section-semantics**.
-4. Extract rubrics and lookup tables to `reference/`; route each from its step, then write the `<context-loading-guide>` per **section-semantics** — decision-point keys, the mandatory first read, `Provides`, one owner per route, grouped when large.
+4. Extract rubrics and lookup tables to `reference/`; route each from its step, then write the `<context-loading-guide>` per **section-semantics**.
 5. Write each capability per its regime under an action-verb name: ordered steps or judgment content, ending with a gate or grade.
 6. Write `<rules>`: one routing rule per capability, one guard per known misapplication.
 7. Re-run the **content-model** gates on the written sections; delete what breaks nothing.
@@ -90,7 +92,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 
 1. Pick one scenario per capability per **example-standards** (walkthrough: [create-examples-and-references.md](examples/create-examples-and-references.md)).
 2. Reproduce the template's headings, field order, and statuses per **example-standards**, one `.md` per scenario under `examples/`; label any abridged output.
-3. Validate the set per **example-standards**, then run `check_artifacts.py` from `review-skill` with the template's fields; tool absent → state the machine check did not run per **example-standards**.
+3. Validate the set per **example-standards**, then run `check_artifacts.py` from `review-skill`; tool absent → state the machine check did not run per **example-standards**.
 4. Measure per **size-limits**; over → **size-remediation**.
 </create-skill-examples>
 
@@ -141,7 +143,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 <rule>After requirements are confirmed, use **create-skill-file**, with **create-skill-examples** and **create-skill-references** in parallel.</rule>
 <rule>After creating or editing all files, use **validate-created-skill** before presenting the result.</rule>
 <rule>When creating or validating a skill, operate only on the user-provided files per **same-name-live-copy-ban**.</rule>
-<rule>When the user asks to edit or improve an existing skill, use **edit-skill**; run an open-ended "improve" through `review-skill` first per **reference/edit-skill-procedure.md**.</rule>
+<rule>When the user asks to edit or improve an existing skill, use **edit-skill**; run an open-ended "improve" through `review-skill` first.</rule>
 <rule>When an edit would add an element, apply **refactor-first** — reshape an existing rule, capability, knowledge row, reference, or example to carry it; append only when none can.</rule>
 <rule>When the user asks for a read-only review of an existing skill file, delegate to the `review-skill` skill instead.</rule>
 <rule>When a capability step needs automation, use **create-skill-scripts**.</rule>

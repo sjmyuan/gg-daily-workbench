@@ -113,6 +113,7 @@ Close every edit with the counts, taken at inventory and again after validation.
 
 One row per element type: capabilities, steps, knowledge rows, rules, guide rows, examples, references, chars.
 Summarize in one line: `−1 capability, −1 rule, −2 examples, −840 chars`. Any positive structural Δ must be the funded one.
+Bump the frontmatter `version` on every content edit and report old→new — installed copies drift silently without it.
 
 ## Review-first composition
 Open-ended "improve this skill" = diagnose then edit:

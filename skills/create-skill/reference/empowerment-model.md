@@ -53,7 +53,7 @@ A capability that hands work to the agent states three lists.
 |---|---|
 | May decide | Path, order, tooling, depth — reversible choices |
 | Must decide | The judgment calls the skill exists to delegate |
-| Must not decide | Irreversible actions, exact literals, scope changes — stop and ask |
+| Must not decide | Irreversible actions, exact literals, scope changes — stop and ask; prefer a platform-enforced restriction over prose per **skill-security** |
 
 ## Growth
 

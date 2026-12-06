@@ -1,6 +1,6 @@
 # Script and CLI Policy
 
-Scope: the reviewer's script-and-CLI check — the anti-pattern severities; `create-skill`'s copy owns the decision order and the contract, and neither diverges in a rule or severity.
+Scope: the reviewer's script-and-CLI check — the anti-pattern severities; `create-skill`'s copy owns the decision order and the contract, and neither diverges in a rule or severity. Security severities are a slice of `create-skill`'s **skill-security**, the owner.
 
 Used by **create-skill-scripts**, **validate-created-skill** (tooling step), and **review-skill-file** (tooling step).
 
@@ -76,3 +76,6 @@ One failing test → use a CLI or an inline one-liner and leave no script behind
 | Capability reports success without checking the exit code | 🔴 Major |
 | Output fields consumed by steps but not documented | 🟡 Minor |
 | Authoring-only script committed with the skill | 🟡 Minor — delete it |
+| Script or tool output enters context uncapped — no truncation, no cut count | 🟡 Minor — context flood |
+| Skill ingests untrusted content with no data-not-instruction guard | 🔴 Major when the core input is untrusted · 🟡 otherwise |
+| Irreversible action guarded only by prose where a platform restriction exists | 🟢 Nit |

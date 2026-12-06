@@ -22,5 +22,6 @@ A skill fires correctly only when its external trigger (frontmatter `description
 - `<when-to-use-this-skill>` entries are too vague (e.g., "User asks about X") without specifying the intent verb (review / fix / create / improve)
 - `<when-to-use-this-skill>` is absent — the agent has no post-load scope check
 - A scenario listed in `<when-to-use-this-skill>` has no corresponding keyword or verb phrase in `description`
+- `description` would fire for a sibling skill's own scenario — enumerate the sibling skills in the same folder and treat their positive triggers as this skill's near-misses
 - Trigger language in `description` contradicts or differs from `<when-to-use-this-skill>` scope (e.g., `description` says "fix" but `<when-to-use-this-skill>` only lists review scenarios)
 

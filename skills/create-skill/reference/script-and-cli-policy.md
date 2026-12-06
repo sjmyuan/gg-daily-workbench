@@ -35,6 +35,7 @@ A second script per concern is a deletion candidate; prefer a `--check` or `--di
 | Entry point | `main(argv) -> int`; no work at import time |
 | Exit codes | `0` pass, `1` findings, `2` usage error |
 | Output | Sorted, stable field names, no timestamps or author-machine paths |
+| Output size | Cap printed output — truncate past ~2,000 lines and report what was cut per **skill-security** |
 | Side effects | Read-only unless the capability declares a write |
 | Size | ≤150 lines |
 | No arguments | Print usage, exit `2` |
