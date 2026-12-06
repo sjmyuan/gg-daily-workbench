@@ -2,6 +2,8 @@
 
 Backs the `<solution-doc-structure>` knowledge entry and the **structure-solution-doc** capability. A complete solution document has 9 sections, produced in order.
 
+The 9-section scope is deliberately decision-only: NFR targets, rollout plans, and observability live inside §1 constraints and §8 RAID items — not in separate sections.
+
 ## Canonical sections and titles
 
 Use these exact titles. Sub-sections are numbered `N.M` when a section has multiple items; single-table sections take no sub-number.
@@ -51,15 +53,15 @@ Every `##` section opens with a `**Takeaway:**` line (≤15 words). Every diagra
 
 ## 5. Related Documents
 **Takeaway:** [reference set in one line]
-[Table]
+[Table: Title | Type | Link / Path | Relevance]
 
 ## 6. External Dependencies
 **Takeaway:** [dependency risk in one line]
-[Table with owning teams, contacts, SLA, fallback]
+[Table: System | Description | Owning Team | Contact | SLA | Fallback]
 
 ## 7. Maintainers
 **Takeaway:** [ownership picture in one line]
-[Table with maintainer teams and contacts]
+[Table: Component | Owning Team | Primary Contact | Secondary Contact]
 
 ## 8. RAID Analysis
 **Takeaway:** [top risk in one line]
@@ -74,16 +76,15 @@ Every `##` section opens with a `**Takeaway:**` line (≤15 words). Every diagra
 
 ## 9. RACI Matrix
 **Takeaway:** [accountability picture in one line]
-[Matrix table — one A per row]
+[Matrix table — tasks as rows, teams/roles as columns, R/A/C/I in cells, exactly one "A" per row]
 ````
 
 ## Rendering Rules (apply concise-writing)
 
-- Every `##` section opens with a bolded one-line takeaway (≤15 words).
 - Number sub-sections `N.M`; never invent alternate titles or numbering.
 - Use tables for structured data and fenced code blocks for Mermaid/JSON/YAML. Never restate what a table or diagram shows.
+- Use the exact table columns pinned in the template above; RAID and RACI columns per **reference/raid-raci-frameworks.md**.
 - For any section explicitly skipped, mark it as `[Skipped]`.
-- Validate every Mermaid diagram via `draw-mermaid-diagrams` (`validate-diagram-syntax`); fix to 0 errors.
 
 ## Concreteness test
 
@@ -94,4 +95,5 @@ Run before presenting. A section that survives a swap of the solution's name doc
 - **Every §3 flow names protocol, sync/async, and both endpoints**; a flow step that would fit any system is a defect.
 - **Every §4 contract is a schema code block**; a field-description table is metadata, never the schema.
 - **Every §8 item names the mechanism and the trigger**: "Pool exhaustion when concurrent writers exceed `maximum-pool-size: 20`", never "Risk: performance".
+- **Every RACI row carries exactly one "A"**: a row with no "A" has no one answerable; two split accountability.
 - **No unnumbered adjective**, and no sentence that would also describe a different product.

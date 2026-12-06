@@ -12,7 +12,7 @@
 
 ---
 
-## Capability 5: list-related-documents
+## list-related-documents
 
 **Q1**: Besides the payment provider RFCs, any other design docs or ADRs that influenced PayBridge?
 
@@ -44,7 +44,7 @@
 
 ---
 
-## Capability 6: list-external-dependencies
+## list-external-dependencies
 
 **Q1**: For Stripe — who owns the account and what's the SLA?
 
@@ -76,7 +76,7 @@
 
 ---
 
-## Capability 7: list-maintainers
+## list-maintainers
 
 **Q1**: Which team owns the PayBridge Orchestrator (the core routing engine)?
 

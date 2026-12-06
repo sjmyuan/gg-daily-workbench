@@ -22,4 +22,4 @@ When compiling a target-state document from a current-state baseline:
 
 ## Where these modes come from
 
-These are general-purpose modes. A spike's findings documents are compiled by the `document-findings` skill; a spike's solution document is compiled by this skill in **target-state mode**, seeded with the findings docs as referenced evidence. When run from a seeding brief, this skill owns the format rules.
+These are general-purpose modes. A seeding brief may seed a target-state compile with findings documents as referenced evidence; when run from a seeding brief, this skill owns the format rules.

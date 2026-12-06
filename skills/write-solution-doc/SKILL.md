@@ -1,16 +1,16 @@
 ---
 name: write-solution-doc
-description: Produce solution documentation with C4/sequence/flowchart diagrams, API/event schemas, RAID, and RACI for decisions and architectures. Prefer the project's own equivalent when one exists. Use when documenting a finalized solution decision or architecture, drawing C4 (C2/C3), sequence, or flowchart diagrams, defining API or event schemas, producing RAID analysis or a RACI matrix, or compiling a multi-section solution document.
+description: Produce solution documentation with C4, sequence/flowchart diagrams, API/event schemas, RAID, and RACI (中文：编写方案文档). Prefer the project's own equivalent when one exists. Use when documenting a finalized solution decision or compiling a multi-section solution document — including its C4 (C2/C3), sequence/flowchart, API or event schema, RAID analysis, and RACI matrix sections.
 ---
 
 <when-to-use-this-skill>
 - User wants to document a finalized solution decision or architecture
-- User needs a solution architecture document
-- User wants C4 (C2/C3), sequence, or flowchart diagrams
-- User needs API or event schemas
+- User wants the document's C4 (C2/C3), sequence, or flowchart diagrams authored within a document run
+- User needs API or event schemas for the document
 - User wants RAID analysis or a RACI matrix
 - User wants to compile a multi-section solution document
 - A decided option needs its target-state solution documented
+- 用户要求编写方案文档 / 解决方案文档（中英双语均触发）
 </when-to-use-this-skill>
 
 <knowledge>
@@ -19,7 +19,8 @@ description: Produce solution documentation with C4/sequence/flowchart diagrams,
 </solution-doc-structure>
 
 <current-state-mode>
-The same format documents **current state** and evolves a baseline into **target state**; load **reference/current-state-mode.md**, or **reference/seed-input-contract.md** when a seeding brief supplies mode and seed content.
+The same format documents **current state** and evolves a baseline into **target state**.
+Load **reference/current-state-mode.md**, or **reference/seed-input-contract.md** when a seeding brief supplies mode and seed content.
 </current-state-mode>
 
 <c4-model>
@@ -31,17 +32,15 @@ This skill chooses the type per section: messages → sequence, decisions → fl
 It also sets focus and splits a crowded view; `draw-mermaid-diagrams` owns authoring, validation, and sync.
 </diagram-delegation>
 
-<api-design-standards>
-Load **reference/api-design-standards.md** for contract fields and conventions.
-</api-design-standards>
-
-<governance-frameworks>
-Load **reference/raid-raci-frameworks.md** for the RAID item schema and RACI matrix rules.
-</governance-frameworks>
-
 <concise-writing>
 Prose follows BLUF, hard caps, atomic bullets, tables-over-prose, and single source of truth, with a ~20% delete pass. See [reference/writing-style.md](reference/writing-style.md).
 </concise-writing>
+
+<interview-protocol>
+Questioning protocol shared by all capabilities: ask 3–8 targeted questions (3–10 for **clarify-business-context**), one at a time, waiting for each answer before the next.
+After producing an artifact, present it and ask the user to confirm; refine from feedback until confirmed.
+Prefer propose-then-refine: when confirmed context already implies an answer, draft the row, diagram, or schema and ask for correction instead of questioning from scratch.
+</interview-protocol>
 
 <context-loading-guide>
 
@@ -61,121 +60,66 @@ Prose follows BLUF, hard caps, atomic bullets, tables-over-prose, and single sou
 <capabilities>
 
 <clarify-business-context>
-1. Detect the user's language (English or Chinese) and respond in it.
-2. Ask 3–10 targeted questions, one at a time, about the business context.
-3. Probe:
-   - The problem this solution solves.
-   - Alternatives considered and why this one was chosen.
-   - Business constraints (timeline, budget, compliance).
-   - Stakeholders and end users.
-   - Scope in and out.
-4. Wait for the response before asking the next question.
-5. Summarize the context and ask the user to confirm before continuing.
-6. If the user provides existing context, incorporate it directly and confirm understanding.
+1. Detect the user's language and respond in it.
+2. Ask 3–10 questions per **interview-protocol** about: the problem; alternatives and why this one; constraints (timeline, budget, compliance); stakeholders and end users; scope in and out.
+3. Summarize the context and ask the user to confirm before continuing.
+4. If the user provides existing context, incorporate it directly and confirm understanding.
 </clarify-business-context>
 
 <draw-c4-topology>
 1. From the confirmed context, identify the C2 containers involved by their real service names.
-2. Ask 3–8 clarifying questions, one at a time, about:
-   - Participating systems/services/applications.
-   - Communication style (sync HTTP, async messaging, gRPC).
-   - External systems and users.
-3. Produce a C2 Container diagram via `draw-mermaid-diagrams` (`C4Container`), then validate to 0 errors.
-4. On confirmation, zoom into the most critical container for a C3 diagram.
-5. Produce the C3 Component diagram via `draw-mermaid-diagrams` (`C4Component`), then validate to 0 errors.
-6. Ask the user to confirm; offer additional C3 diagrams if needed.
-7. Refine from feedback until confirmed.
+2. Ask 3–8 clarifying questions per **interview-protocol** about: participating systems/services/applications; communication style (sync HTTP, async messaging, gRPC); external systems and users.
+3. Produce a C2 Container diagram via `draw-mermaid-diagrams` (`C4Container`).
+4. On confirmation, zoom into the most critical container for a C3 diagram; offer additional C3 diagrams if needed.
+5. Produce a C3 Component diagram via `draw-mermaid-diagrams` (`C4Component`).
 </draw-c4-topology>
 
 <draw-interaction-diagrams>
 1. From the confirmed topology, identify the key interaction flows.
 2. Per flow, choose sequence, flowchart, or both; if unsure, explain the trade-off and ask.
-3. Ask 3–8 clarifying questions, one at a time, about:
-   - Which flows are most critical.
-   - Sequence diagrams: call order, sync vs async, error/edge flows.
-   - Flowcharts: decision points, branch conditions, start/end states.
+3. Ask 3–8 questions per **interview-protocol** about: which flows are most critical; call order, sync vs async, error/edge flows; decision points, branch conditions, start/end states.
 4. Produce one Mermaid diagram per critical flow via `draw-mermaid-diagrams` (`author-mermaid-diagram`).
-5. Apply `draw-mermaid-diagrams` (`validate-diagram-syntax`); fix to 0 errors.
-6. Ask the user to confirm each diagram; refine from feedback.
 </draw-interaction-diagrams>
 
 <design-api-event-schema>
-1. For each interaction, define the API contract or event schema.
-2. Ask 3–8 clarifying questions, one at a time, about:
-   - Preferred API style (REST, gRPC, GraphQL, async messaging).
-   - Required fields, types, validation.
-   - Auth requirements.
-   - Rate limiting, pagination, idempotency.
-3. Document each with endpoint/topic, method, request/response schema, auth, and error codes.
-4. Event schemas also include versioning and DLQ handling.
-5. Present each schema as a code block; tables carry field metadata and validation only.
-6. Ask the user to confirm each schema; refine from feedback.
+1. Ask 3–8 questions per **interview-protocol** about: API style (REST, gRPC, GraphQL, async); required fields, types, validation; auth; rate limiting, pagination, idempotency.
+2. Document each contract per **reference/api-design-standards.md**: endpoint/topic, method, schemas as code blocks, auth, error codes; events also carry versioning and DLQ handling.
 </design-api-event-schema>
 
 <list-related-documents>
-1. Ask 2–5 questions, one at a time, about:
-   - Design docs, RFCs, ADRs.
-   - External API or vendor specs.
-   - Regulatory/compliance documents.
-   - Prior solution docs.
-2. List each with title, type (RFC/ADR/Design/External), link/path, and one-line relevance.
-3. Present as a table.
-4. Ask the user to confirm.
+1. Ask 2–5 questions per **interview-protocol** about: design docs, RFCs, ADRs; external API or vendor specs; regulatory/compliance documents; prior solution docs.
+2. List each as a table row: title, type (RFC/ADR/Design/External), link/path, one-line relevance.
 </list-related-documents>
 
 <list-external-dependencies>
 1. From the diagrams and interactions, identify external systems/services depended on.
-2. For each, ask the user for:
-   - Name and description.
-   - Owning team.
-   - Primary contact.
-   - SLA/availability.
-   - Fallback if unavailable.
-3. Present as a table.
-4. Ask the user to confirm, adding or removing as needed.
+2. Per dependency, ask per **interview-protocol** for: name and description; owning team; primary contact; SLA/availability; fallback — present all as one table.
 </list-external-dependencies>
 
 <list-maintainers>
-1. For each component, identify:
-   - Component name.
-   - Owning team.
-   - Primary contact.
-   - Secondary contact.
-2. Present as a table.
-3. Ask the user to confirm and allow edits.
+1. For each component, identify: component name; owning team; primary contact; secondary contact — present as one table.
 </list-maintainers>
 
 <list-raids>
 1. Identify Risks, Assumptions, Issues, and Dependencies across all four categories.
-2. Per category, ask 3–5 targeted questions, one at a time, to surface missed items.
-3. Example probes:
-   - Risks: "What if the primary database is unavailable?"
-   - Assumptions: "Are we assuming <100ms upstream responses?"
-   - Issues: "Any unresolved disagreements or missing specs?"
-   - Dependencies: "Do we depend on another team before go-live?"
-4. Document each item: ID, Category, Description (mechanism + trigger), Impact (H/M/L), Probability (Risks only), Mitigation, Owner, Status.
-5. Present as a table per category.
-6. Ask the user to confirm and allow edits.
+2. Per category, ask 3–5 questions per **interview-protocol** — e.g. "What if the primary DB is unavailable?" / "Assuming <100ms upstream?" / "Unresolved disagreements?" / "Need another team first?"
+3. Document each item and present one table per category, per **reference/raid-raci-frameworks.md**.
 </list-raids>
 
 <list-raci>
 1. Identify key tasks, decisions, and deliverables across design, implementation, testing, deployment, and operations.
 2. Identify all teams/roles involved.
-3. Ask 3–8 clarifying questions, one at a time, to assign R/A/C/I per task.
-4. Remind the user: only ONE "A" per row.
-5. Present a matrix: tasks as rows, roles as columns, R/A/C/I in cells.
-6. Ask the user to confirm and allow edits.
+3. Ask 3–8 clarifying questions per **interview-protocol** to assign R/A/C/I per task.
+4. Apply the RACI rules in **reference/raid-raci-frameworks.md** — exactly one "A" per row; a row with no "A" is a defect; `R/A` in one cell means the same role is both responsible and accountable.
+5. Present the matrix: tasks as rows, roles as columns, R/A/C/I in cells.
 </list-raci>
 
 <structure-solution-doc>
-1. Load **reference/solution-doc-structure.md** and compile all confirmed sections using its canonical titles, `N.M` numbering, and template (apply **concise-writing**).
-2. Open every `##` section with a `**Takeaway:**` line (≤15 words); tables and diagrams carry the detail.
-3. Use tables for structured data and code blocks for Mermaid and JSON/YAML schemas; never restate a table or diagram.
-4. Mark explicitly skipped sections as `[Skipped]`.
-5. Validate every Mermaid block via `draw-mermaid-diagrams` (`validate-diagram-syntax`); fix to 0 errors.
-6. Match the user's language preference.
-7. Run the concise check (see **concise-writing**): ≤20-word sentences, no banned phrases, one claim per bullet, a takeaway per heading, no restated fact, ~20% cut. Pass the **Concreteness test** in **reference/solution-doc-structure.md**.
-8. Brief before presenting — a route over the document's decision points, one prediction on a target-state claim, and one self-check — then present it and offer to refine any section; record `reviewed`, or `waived` when the user declines to read. In a seeding brief, return the route, prediction, and self-check instead of presenting; the caller briefs and records the state.
+1. Load **reference/solution-doc-structure.md** and compile all confirmed sections using its canonical titles, `N.M` numbering, template, and rendering rules (apply **concise-writing**).
+2. Run the quality gates before presenting: the concise check per **concise-writing** (`reference/writing-style.md`) and the template's **Concreteness test**.
+3. Brief before presenting: a route over the document's decision points, one prediction on a target-state claim, and one self-check.
+4. Present the document and offer to refine any section; record `reviewed`, or `waived` when the user declines to read.
+5. In a seeding brief, return the route, prediction, and self-check instead of presenting; the caller briefs and records the state.
 </structure-solution-doc>
 
 <sync-diagrams>
@@ -190,14 +134,17 @@ Prose follows BLUF, hard caps, atomic bullets, tables-over-prose, and single sou
 <rules>
 <rule>When a seeding brief supplies a mode and seed content, run headlessly per **reference/seed-input-contract.md** — never run **clarify-business-context**.</rule>
 <rule>When the user provides a solution decision to document, begin with **clarify-business-context**.</rule>
-<rule>Follow the sequence unless asked otherwise: clarify-business-context → draw-c4-topology → draw-interaction-diagrams → design-api-event-schema → list-related-documents → list-external-dependencies → list-maintainers → list-raids → list-raci → structure-solution-doc. **sync-diagrams** is cross-cutting.</rule>
+<rule>Follow the sequence unless asked otherwise: clarify-business-context → draw-c4-topology → draw-interaction-diagrams → design-api-event-schema → list-related-documents →
+list-external-dependencies → list-maintainers → list-raids → list-raci → structure-solution-doc. **sync-diagrams** is cross-cutting.</rule>
 <rule>When a correction or new finding changes confirmed content, apply **sync-diagrams** before continuing.</rule>
 <rule>When the user provides existing diagrams or architecture, incorporate them directly and confirm whether to reuse, modify, or add alongside.</rule>
 <rule>When the user confirms ("looks good", "proceed", "next"), move to the next capability.</rule>
-<rule>When drawing, validating, or syncing any diagram, apply the `draw-mermaid-diagrams` skill for mechanics.</rule>
+<rule>When drawing, validating, or syncing any diagram, apply the `draw-mermaid-diagrams` skill for mechanics — validate via `validate-diagram-syntax` to 0 errors before presenting.</rule>
 <rule>When the user says "skip [section]", skip that capability and mark the section `[Skipped]`.</rule>
 <rule>When the user asks to jump to a capability, skip ahead and continue from there.</rule>
 <rule>When the user says "draft all" or "generate full document", draft all sections at once via **structure-solution-doc**, then offer to refine.</rule>
 <rule>When the user provides section content, incorporate it directly and confirm.</rule>
 <rule>When the user switches language mid-session, switch subsequent output wholesale, keep confirmed content in its original language, and leave technical terms in English.</rule>
+<rule>When information is missing or the user cannot answer, mark the field `TBD (ask <team>)` and continue — never infer or invent a value.</rule>
+<rule>When the compiled document's destination is unspecified, ask once whether to write it to a file or present it in the session, then honor the choice.</rule>
 </rules>

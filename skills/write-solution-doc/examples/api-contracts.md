@@ -17,7 +17,7 @@
 
 ---
 
-## Capability 4: design-api-event-schema
+## design-api-event-schema
 
 **Q1**: What API style/format do you prefer for REST? JSON, Protobuf, or something else?
 
@@ -51,7 +51,7 @@
 
 | Field | Value |
 |---|---|
-| **Endpoint** | `GET /api/v1/inventory/stock` |
+| **Endpoint** | `POST /api/v1/inventory/stock/check` |
 | **Auth** | OAuth2 Bearer token (scope: `inventory:read`) |
 | **Rate Limit** | 1000 req/s per service account |
 | **Description** | Batch check stock availability for multiple SKUs |
@@ -98,7 +98,7 @@
 | 400 | `INVALID_SKUS` | `{"error":"INVALID_SKUS","message":"SKU-XXX is not a valid format","details":["SKU-XXX"]}` |
 | 401 | `UNAUTHORIZED` | `{"error":"UNAUTHORIZED","message":"Invalid or expired token"}` |
 | 403 | `INSUFFICIENT_SCOPE` | `{"error":"INSUFFICIENT_SCOPE","message":"Token lacks inventory:read scope"}` |
-| 429 | `RATE_LIMITED` | `{"error":"RATE_LIMITED","message":"Too many requests","retry_after":30}` |
+| 429 | `RATE_LIMITED` | `{"error":"RATE_LIMITED","message":"Too many requests"}` + `Retry-After: 30` header |
 
 ---
 
@@ -239,8 +239,10 @@
     },
     {
       "name": "timestamp",
-      "type": "long",
-      "logicalType": "timestamp-millis"
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      }
     },
     {
       "name": "schema_version",

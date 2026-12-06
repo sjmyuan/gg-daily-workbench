@@ -13,7 +13,7 @@ Applies to all solution-document prose. Tables and diagrams carry the detail; pr
 |---|---|
 | Section opening takeaway | 1 sentence (≤15 words) |
 | Business context / decision rationale | ≤3 sentences |
-| RAID item | ≤10 words, one claim |
+| RAID item | ≤12 words; mechanism + trigger counts as one claim |
 | Table row / cell | one claim, no justification |
 | Paragraph | ≤3 sentences |
 | Sentence | ≤20 words, one clause |

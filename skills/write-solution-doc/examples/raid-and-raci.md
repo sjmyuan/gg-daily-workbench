@@ -12,7 +12,7 @@
 
 ---
 
-## Capability 8: list-raids
+## list-raids
 
 **Assistant starts with Risks category...**
 
@@ -84,7 +84,7 @@
 
 ---
 
-## Capability 9: list-raci
+## list-raci
 
 **Assistant identifies tasks and teams, then assigns RACI...**
 
@@ -112,7 +112,7 @@
 | Implement Kafka Connect CDC connectors | R/A | — | C | I | C |
 | Develop Flink stream processing jobs | R/A | C | — | I | — |
 | Design Snowflake target schema | C | R/A | — | I | — |
-| Load testing (2x peak volume) | R | C | R | I | — |
+| Load testing (2x peak volume) | R/A | C | R | I | — |
 | Deployment & go-live | C | I | R/A | I | — |
 | Rollback procedure documentation | R | C | R/A | I | — |
 | Decommission batch ETL (post go-live) | R | C | I | A | — |

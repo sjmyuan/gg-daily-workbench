@@ -12,7 +12,7 @@
 
 ---
 
-## Capability 2: draw-c4-topology
+## draw-c4-topology
 
 **Since the user provided detailed architecture, the assistant skips most discovery questions and goes straight to diagramming...**
 
@@ -90,7 +90,7 @@ C4Component
 
 ---
 
-## Capability 3: draw-interaction-diagrams
+## draw-interaction-diagrams
 
 **The assistant maps each flow to a type:**
 - **Send DM flow** → Sequence diagram (runtime message passing between participants)

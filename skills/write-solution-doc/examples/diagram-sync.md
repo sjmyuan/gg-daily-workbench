@@ -139,13 +139,15 @@ sequenceDiagram
     participant Mod as "Moderation Service (external)"
     participant Chat as "Chat Service"
     participant Mongo as "MongoDB"
+    participant Redis
     participant GW as "WebSocket Gateway"
     actor Recipient as "Recipient SPA"
 
     Mod->>Chat: POST /webhooks/moderation {"message_id":"m_1","verdict":"flagged"}
     Chat->>Chat: verifyWebhookSignature()<br/>rejects forged callbacks
     Chat->>Mongo: UPDATE messages SET status="flagged"
-    Chat->>GW: WS publish dm:moderated
+    Chat->>Redis: PUBLISH dm:moderated
+    GW->>Redis: SUBSCRIBE dm:moderated
     GW->>Recipient: WS {"type":"message_moderated",...}
     Chat-->>Mod: 200 OK
 ```
