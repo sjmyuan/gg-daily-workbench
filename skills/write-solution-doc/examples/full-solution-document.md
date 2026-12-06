@@ -163,7 +163,7 @@ ShopMesh splits Orders, Catalog, and Payments into independently deployable serv
 | Partitioning key | `order_id` |
 | DLQ | `orders.dlq` after 3 retries |
 
-**Example value**:
+**Example value** (JSON rendering):
 ```json
 {
   "event_id": "9c1d84f2-6b7a-4c31-9e02-1a5d7f8b3c21",

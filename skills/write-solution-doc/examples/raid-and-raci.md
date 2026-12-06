@@ -120,7 +120,7 @@
 **Legend**: R = Responsible, A = Accountable, C = Consulted, I = Informed, — = Not involved
 
 > A few notes:
-> - Data Platform is heavily loaded with R/A on 6 rows — consider delegating "Decommission batch ETL" to Analytics after the transition period.
+> - Data Platform is heavily loaded with R or R/A on 6 rows — consider delegating "Decommission batch ETL" to Analytics after the transition period.
 > - SRE holds A for both infrastructure provisioning and go-live deployment, which is appropriate.
 > - DB Ops has a single but critical responsibility (logical replication enablement).
 >

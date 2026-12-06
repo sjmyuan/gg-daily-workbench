@@ -1,6 +1,6 @@
 # RAID and RACI Frameworks
 
-Backs the `<governance-frameworks>` knowledge entry, used by **list-raids** and **list-raci**.
+Used by **list-raids** and **list-raci**; loaded inline from their steps.
 
 ## RAID
 

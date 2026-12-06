@@ -1,15 +1,16 @@
 ---
 name: write-solution-doc
-description: Produce solution documentation with C4, sequence/flowchart diagrams, API/event schemas, RAID, and RACI (中文：编写方案文档). Prefer the project's own equivalent when one exists. Use when documenting a finalized solution decision or compiling a multi-section solution document — including its C4 (C2/C3), sequence/flowchart, API or event schema, RAID analysis, and RACI matrix sections.
+description: Produce C4, sequence/flowchart, API/event schema, RAID, and RACI solution documentation (中文：编写方案文档). Prefer the project's own equivalent when one exists. Use when documenting a finalized solution decision, the current architecture (as-is), or compiling a multi-section solution document — including its C4 (C2/C3), sequence/flowchart, API or event schema, RAID, and RACI matrix sections.
 ---
 
 <when-to-use-this-skill>
 - User wants to document a finalized solution decision or architecture
-- User wants the document's C4 (C2/C3), sequence, or flowchart diagrams authored within a document run
+- User wants the document's C4 (C2/C3), sequence, or flowchart diagrams as part of compiling a solution document
 - User needs API or event schemas for the document
 - User wants RAID analysis or a RACI matrix
 - User wants to compile a multi-section solution document
 - A decided option needs its target-state solution documented
+- User wants to document the current architecture (as-is) or evolve a baseline into the target state
 - 用户要求编写方案文档 / 解决方案文档（中英双语均触发）
 </when-to-use-this-skill>
 
@@ -87,7 +88,7 @@ Prefer propose-then-refine: when confirmed context already implies an answer, dr
 </design-api-event-schema>
 
 <list-related-documents>
-1. Ask 2–5 questions per **interview-protocol** about: design docs, RFCs, ADRs; external API or vendor specs; regulatory/compliance documents; prior solution docs.
+1. Ask 3–5 questions per **interview-protocol** about: design docs, RFCs, ADRs; external API or vendor specs; regulatory/compliance documents; prior solution docs.
 2. List each as a table row: title, type (RFC/ADR/Design/External), link/path, one-line relevance.
 </list-related-documents>
 
@@ -140,8 +141,7 @@ list-external-dependencies → list-maintainers → list-raids → list-raci →
 <rule>When the user provides existing diagrams or architecture, incorporate them directly and confirm whether to reuse, modify, or add alongside.</rule>
 <rule>When the user confirms ("looks good", "proceed", "next"), move to the next capability.</rule>
 <rule>When drawing, validating, or syncing any diagram, apply the `draw-mermaid-diagrams` skill for mechanics — validate via `validate-diagram-syntax` to 0 errors before presenting.</rule>
-<rule>When the user says "skip [section]", skip that capability and mark the section `[Skipped]`.</rule>
-<rule>When the user asks to jump to a capability, skip ahead and continue from there.</rule>
+<rule>When the user says "skip [section]" or asks to jump to a capability, adjust the sequence — mark skipped sections `[Skipped]` and continue from the jumped-to capability.</rule>
 <rule>When the user says "draft all" or "generate full document", draft all sections at once via **structure-solution-doc**, then offer to refine.</rule>
 <rule>When the user provides section content, incorporate it directly and confirm.</rule>
 <rule>When the user switches language mid-session, switch subsequent output wholesale, keep confirmed content in its original language, and leave technical terms in English.</rule>

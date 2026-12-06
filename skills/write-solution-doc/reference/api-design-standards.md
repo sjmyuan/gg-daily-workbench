@@ -1,10 +1,15 @@
 # API and Event Design Standards
 
-Backs the `<api-design-standards>` knowledge entry, used by **design-api-event-schema**.
+Used by **design-api-event-schema**; loaded inline from its step.
 
 ## REST / RPC contract
 
-Each contract documents: **endpoint name** + HTTP method (or channel/queue); **request and response schemas** as a **code block** (JSON, Protobuf, Avro); **authentication & authorization** (OAuth2, API key, mTLS); **error handling** conventions (status codes, error body); **rate limiting, pagination, idempotency** where relevant.
+Each contract documents:
+- **Endpoint name** + HTTP method (or channel/queue)
+- **Request and response schemas** as a **code block** (JSON, Protobuf, Avro)
+- **Authentication & authorization** (OAuth2, API key, mTLS)
+- **Error handling** conventions (status codes, error body)
+- **Rate limiting, pagination, idempotency** where relevant
 
 The schema is the source of truth. Tables carry metadata and validation only — field, type, required, constraint. A field-description table never substitutes for the schema.
 
