@@ -131,13 +131,13 @@ A rename or removal must update every mention in the edited skill and its declar
 - `<context-loading-guide>` rows
 - `<rules>` routing and `<knowledge>` self-links
 - sibling files the skill itself declares (never fetch other skills)
+- agent definitions in the workspace that reference the edited skill or its capability names — search them (grep the agents folders); update their routing rules; route the agent-file rewrite to `craft-prompt`'s **craft-agent-file**
 - every skill or agent name in the edited skill — keep the ones it invokes, drop the ones that only load it
 - shared examples another skill declares — update both sides in the same change
 - the canonical artifact template when a field, zone, or status vocabulary changes
 
 ## Edit discipline
-- Read and inventory the skill before editing — never edit blind.
-- The inventory is the ledger's "before" column.
+- Read and inventory the skill before editing — never edit blind; the inventory is the ledger's "before" column.
 - Leave untouched text untouched — preserve its wording and meaning; rewrite only the sentences the change is about.
 - Fund a budget overrun by deleting duplicated or superseded content, never by re-wording sentences the change does not touch.
 - Retire every element the change supersedes.

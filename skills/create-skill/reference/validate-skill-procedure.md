@@ -17,7 +17,7 @@ Used by **validate-created-skill** (step 1). Run the checks in order and report 
 | 11 | Every capability has a linked example; examples meet **example-standards**, stay traceable, and contradict no rule. | 🔴 Major (subset-only: 🟡 Minor) |
 | 12 | Rules route "when → capability" and carry one guard per known misapplication, without restating capability content. | 🟡 Minor |
 | 13 | Each capability ends with a gate or grade per **evaluation-process**. | 🟡 Minor (with no validation example: 🔴 Major) |
-| 14 | Declared pipeline and sub-agent integration points hold per **pipeline-integration**; check only relationships the files declare themselves. A callee naming the skill or agent that loads it → 🟡 Minor. | 🟡 Minor |
+| 14 | Declared pipeline and agent integration points hold per **pipeline-integration**; check the relationships the files declare themselves plus workspace agent definitions that reference the skill or its capability names — update their routing rules and route the agent rewrite to `craft-prompt`. A callee naming the skill or agent that loads it → 🟡 Minor. | 🟡 Minor |
 | 15 | Scripts and CLI steps meet **script-and-cli-policy**: justified, Python stdlib only or stated exception, fields documented, named by a step, no dependencies/network/prompts, capped output; untrusted-content and permission guards per **skill-security**. | 🔴 Major (orphan script) / 🟡 Minor |
 | 16 | Findings reported with **severity-levels**; each has an actionable fix. | — |
 | 17 | Artifact templates are literal, single-owner skeletons; examples reproduce headings, field labels, order, and statuses; abridged output is labelled. | 🔴 Major (label-only: 🟡 Minor) |

@@ -14,11 +14,11 @@ Referenced skill `draft-release-notes/SKILL.md` already covers: release-note sec
 
 Platform unspecified — ask the user. User answers: opencode.
 
-Format loaded from **reference/agent-file-formats.md**: `.md` suffix, `description` + `mode` + `permission` frontmatter.
+Format loaded from **reference/agent-file-formats.md**: `.md` suffix, `description` + `mode` + `permissions` frontmatter.
 
 ## Tool match
 
-Agent task = drafting release notes from git history. Tools chosen per the opencode schema: read and search permissions for history inspection; edit permission for writing the output file.
+Agent task = drafting release notes from git history. Permissions chosen per the opencode V2 schema: `read`, `glob`, `grep` for history inspection; `edit` for writing the output file; `shell` for git commands; `skill` for loading the referenced skill; network denied.
 
 ## Frontmatter
 
@@ -26,18 +26,31 @@ Agent task = drafting release notes from git history. Tools chosen per the openc
 ---
 description: "Writes release notes from git history by applying the draft-release-notes skill."
 mode: primary
-permission:
-  read: allow
-  glob: allow
-  grep: allow
-  list: allow
-  edit: allow
-  bash: allow
-  todowrite: allow
-  lsp: allow
-  skill: allow
-  webfetch: allow
-  websearch: deny
+permissions:
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
+  - action: skill
+    resource: "*"
+    effect: allow
 ---
 ```
 
@@ -70,5 +83,6 @@ Do NOT use this agent for:
 
 ## Verification
 
-- Frontmatter matches the opencode format from the reference: `description`, `mode`, `permission` present.
+- Frontmatter matches the opencode V2 format from the reference: `description`, `mode`, ordered `permissions` with `{ action, resource, effect }` rules.
+- Every capability the rules name exists in `draft-release-notes` — no silent misroute.
 - No knowledge, capability steps, or routing rules from `draft-release-notes` are duplicated — the wrapper only adds agent scope and delegation.

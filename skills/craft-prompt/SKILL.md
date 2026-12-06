@@ -1,5 +1,6 @@
 ---
 name: craft-prompt
+version: 1
 description: Craft and refine prompts and agent files for copilot, claude, or opencode by applying the SKR framework. Prefer the project's own equivalent when one exists. Use when creating, refining, or improving a prompt, agent, or persona definition.
 ---
 
@@ -33,7 +34,7 @@ Copilot, Claude, and opencode agent files share a SKR body but differ in frontma
 </agent-file-formats>
 
 <agent-file-frontmatter>
-Agent files start with YAML frontmatter; the required fields vary by platform. `description` is always required; `name`, `tools`, `mode`, and `permission` are platform-specific.
+Agent files start with YAML frontmatter; the required fields vary by platform. `description` is always required; `name`, `tools`, `mode`, and `permissions` are platform-specific.
 </agent-file-frontmatter>
 
 <agent-file-best-practices>
@@ -43,6 +44,8 @@ Agent files that delegate to referenced skills contain only wrapper-layer conten
 |---|---|
 | Agent wrapper | Agent scope, tool restrictions, delegation rules, behavior constraints |
 | Referenced skill | Domain knowledge, procedural capability steps, domain routing rules |
+
+A wrapper's routing rules name only capabilities that exist in the referenced skill — a name the skill no longer defines misroutes silently; verify after any edit to either side.
 </agent-file-best-practices>
 
 <agent-file-rules-vs-capabilities>
@@ -123,7 +126,7 @@ Generated prompts and agent files use directive voice, BLUF, hard caps, atomic b
 7. Never duplicate the referenced skill's content.
 8. Present the agent file in a fenced markdown code block.
 9. Ask which section needs adjustment.
-10. Verify the file matches the platform's frontmatter, follows the style rules, and contains no duplicated skill content.
+10. Verify the file matches the platform's frontmatter, follows the style rules, contains no duplicated skill content, and names only capabilities that exist in the referenced skills.
 </craft-agent-file>
 
 </capabilities>
@@ -137,4 +140,5 @@ Generated prompts and agent files use directive voice, BLUF, hard caps, atomic b
 <rule>When the user asks for an agent file for copilot, claude, or opencode, use **craft-agent-file** with the matching format from **reference/agent-file-formats.md**.</rule>
 <rule>When the user asks for an agent file with skill references, first use **collect-prompt-knowledge**, **identify-prompt-skills**, and **define-prompt-rules**, then **craft-agent-file**.</rule>
 <rule>When refining an agent file that delegates to a skill, read the skill first and strip duplication from the wrapper.</rule>
+<rule>When the target prompt or agent file shares a name with a live installed copy, edit only the user-provided file — never a same-named live copy.</rule>
 </rules>

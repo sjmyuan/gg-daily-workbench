@@ -13,6 +13,12 @@ Options:
     --list          Print each offending link as `path:line: -> target [CODE]`.
     --duplicates    Report basenames appearing in more than one skill, marking
                     copies that differ. Informational: exits 0.
+    --agents DIR    Check the agent files in DIR against the skills given as
+                    PATH: a bold capability in a routing rule must be defined
+                    by the agent, by a checked skill, or by an applied skill's
+                    reference folder, or name a sibling agent file; a
+                    backticked name followed by "skill" must resolve to a
+                    checked skill. Exits 1 on findings.
     -h, --help      Show this help.
 
 Default output: one finding per line, `path:line: CODE message`, sorted, with the
@@ -21,6 +27,10 @@ path relative to the skill's parent folder (e.g. `conduct-spike/SKILL.md:109`).
     ABS      link target is absolute or a file:// URL — not portable
     CROSSPATH  a path or command points into a sibling skill's folder; name the
                skill instead so this one still works when installed alone
+    AGENTCAP   an agent routing rule names a capability that neither the agent
+                nor any checked skill defines
+    AGENTSKILL an agent references a backticked skill that is not among the
+                checked skills
 
 Codes are stable field names. Missing relative targets are not reported here —
 check_artifacts.py owns that. Exit codes: 0 clean, 1 findings, 2 usage error.
@@ -38,6 +48,13 @@ LINK = re.compile(r"\]\(([^)\s]+)\)")
 CODE_SPAN = re.compile(r"`[^`]*`")
 SKIP = ("http://", "https://", "mailto:", "#")
 ABS = re.compile(r"^(?:/|file:|[A-Za-z]:[\\/])")
+RULE_BLOCK = re.compile(r"<rule>(.*?)</rule>", re.DOTALL)
+BOLD_CAP = re.compile(r"\*\*([a-z][a-z0-9-]+)\*\*")
+BACKTICK = re.compile(r"`([a-z0-9-]+)`")
+SKILL_REF = re.compile(r"`([a-z0-9-]+)` skill\b")
+TAG = re.compile(r"<([a-z][a-z0-9-]+)>")
+STRUCTURAL = {"knowledge", "capabilities", "rules", "rule",
+              "when-to-use-this-skill", "named-standards", "context-loading-guide"}
 
 
 def skill_roots(paths: list[Path]) -> list[Path]:
@@ -127,19 +144,73 @@ def duplicates(roots: list[Path]) -> list[tuple[Path, str, str]]:
     return rows
 
 
+def agent_findings(agents_dir: Path, roots: list[Path]) -> list[tuple[str, int, str, str]]:
+    """(agent path, line, code, message) for broken agent→skill references.
+
+    A bold capability in a routing rule is valid when the agent itself defines
+    it, when any checked skill defines it (an applied skill's `reference/`
+    folder counts too), or when it names a sibling agent file or a checked
+    skill; a backticked name followed by "skill" must resolve to a checked
+    skill.
+    """
+    skills = {root.name: root for root in roots}
+    agent_paths = sorted(p for p in agents_dir.glob("*.md") if p.is_file())
+    agent_names = {p.stem.removesuffix(".agent") for p in agent_paths}
+    known: set[str] = set()
+    for root in roots:
+        body = (root / "SKILL.md").read_text(encoding="utf-8", errors="replace")
+        known.update(t for t in TAG.findall(body) if t not in STRUCTURAL)
+    findings: list[tuple[str, int, str, str]] = []
+    for agent in agent_paths:
+        text = agent.read_text(encoding="utf-8", errors="replace")
+        rel = str(agent.relative_to(agents_dir.parent))
+        bolded = set(BOLD_CAP.findall(text))
+        applied = sorted(({name for name in BACKTICK.findall(text) if name in skills}
+                          | {name for name in bolded if name in skills}))
+        for match in SKILL_REF.finditer(text):
+            if match.group(1) not in skills:
+                line = text.count("\n", 0, match.start()) + 1
+                findings.append((rel, line, "AGENTSKILL",
+                                 f"references skill '{match.group(1)}' that is not among the checked skills"))
+        seen: set[str] = set()
+        for block in RULE_BLOCK.finditer(text):
+            for name in BOLD_CAP.findall(block.group(1)):
+                if (name in seen or name in skills or name in agent_names
+                        or name in known or f"<{name}>" in text
+                        or any((skills[s] / "reference" / f"{name}.md").is_file() for s in applied)):
+                    continue
+                seen.add(name)
+                line = text.count("\n", 0, block.start()) + 1
+                findings.append((rel, line, "AGENTCAP",
+                                 f"rule names capability '{name}' that neither the agent"
+                                 f" nor any checked skill defines"))
+    return findings
+
+
 def main(argv: list[str]) -> int:
     if not argv or "-h" in argv or "--help" in argv:
         print(__doc__.strip())
         return 0 if argv else 2
     mode, paths = "check", []
-    for arg in argv:
+    agents_dir: Path | None = None
+    index = 0
+    while index < len(argv):
+        arg = argv[index]
         if arg in {"--list", "--duplicates"}:
             mode = arg[2:]
+        elif arg == "--agents":
+            index += 1
+            if index >= len(argv):
+                print("error: --agents needs a directory", file=sys.stderr)
+                return 2
+            agents_dir = Path(argv[index])
+            mode = "agents"
         elif arg.startswith("-"):
             print(f"error: unknown option {arg}", file=sys.stderr)
             return 2
         else:
             paths.append(arg)
+        index += 1
     if not paths:
         print("error: no path given", file=sys.stderr)
         return 2
@@ -153,6 +224,15 @@ def main(argv: list[str]) -> int:
         for origin, name, detail in duplicates(roots):
             print(f"{origin}: DUP {name} {detail}")
         return 0
+
+    if mode == "agents":
+        if agents_dir is None or not agents_dir.is_dir():
+            print(f"error: agents directory not found: {agents_dir}", file=sys.stderr)
+            return 2
+        rows = agent_findings(agents_dir, roots)
+        for path, number, code, message in sorted(rows):
+            print(f"{path}:{number}: {code} {message}")
+        return 1 if rows else 0
 
     rows = [(str(md.relative_to(root.parent)), n, code, target)
             for root in roots for md in sorted(root.rglob("*.md"))

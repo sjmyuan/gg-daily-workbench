@@ -60,7 +60,7 @@ Delete or rewrite:
 
 ## Agent-file wrapper pattern
 
-Agent files that delegate to a skill contain only wrapper content: agent scope, tool restrictions, delegation rules, behavior constraints. Never duplicate the referenced skill's knowledge or steps.
+Agent files that delegate to a skill contain only wrapper content: agent scope, tool restrictions, delegation rules, behavior constraints. Never duplicate the referenced skill's knowledge or steps. A wrapper's routing rules name only capabilities the referenced skill defines — a name the skill no longer defines misroutes silently.
 
 ```
 Your task is to <task> by applying the `<skill>` skill step by step.

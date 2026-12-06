@@ -39,6 +39,7 @@ A parent dispatches an agent with "load skill X, apply capability Y" (e.g., `dra
 3. **Return contract** — the skill states what the agent returns to the orchestrator (e.g., "return the assumed solution"). Missing → 🟡 Minor.
 4. **One-way invocation awareness** — the agent definition (caller) names the skill it loads; the skill documents the input it requires and names no agent that loads it. Skill names its loader → 🟡 Minor.
 5. **Guard clause** — loading without the seed input is prevented. Absence → 🟡 Minor.
+6. **Discovery by search** — the skill cannot name its loaders, so this direction is found in the workspace, not in the skill's text: search the agent definitions for the skill's name and capability tags, and run `python3 scripts/check_skill_links.py --agents <agents-dir> <skills-root>` (once per platform's agent folder). Report each `AGENTCAP`/`AGENTSKILL` finding — a routing rule naming a capability the skill no longer defines → 🔴 Major (the agent silently misroutes); a reference to a missing skill → 🔴 Major. The loader side also confirms the wrapper duplicates no skill content.
 
 ## Cross-references
 

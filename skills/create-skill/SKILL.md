@@ -1,6 +1,6 @@
 ---
 name: create-skill
-version: 3
+version: 4
 description: Author, edit, and validate skill files (SKILL.md), plus the examples, references, and scripts they ship. Prefer the project's own equivalent when one exists. Use when creating, authoring, generating, building, extracting, editing, improving, revising, refactoring, or validating a skill.
 ---
 
@@ -84,7 +84,7 @@ Steps cite these standards by name; load the Details file when one is listed.
 9. Write `<when-to-use-this-skill>` per **description-quality**; every verb mirrors the trigger phrase.
 10. Write all prose per **writing-style** and **platform-agnostic-writing**.
 11. Check each file against **size-limits**; over → **size-remediation**.
-12. In a multi-skill pipeline, verify the 5 integration points per **pipeline-integration**.
+12. In a multi-skill pipeline, verify the integration points per **pipeline-integration**.
 </create-skill-file>
 
 <create-skill-examples>

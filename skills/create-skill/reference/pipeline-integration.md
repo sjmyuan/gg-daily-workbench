@@ -40,6 +40,31 @@ Why: a caller list couples the callee to every adopter and goes stale on the nex
 | "Inside a spike pipeline (via `conduct-spike`)" | "A multi-step pipeline returns a sub-agent result that must be verified" |
 | "When `review-code` raises a challenge" | "A returned agent claim must be verified before it is trusted" |
 
+## Skill↔agent integration (author obligations)
+
+Author both directions when they apply; `review-skill`'s copy reviews the same points at reviewer severities.
+
+### The skill dispatches sub-agents
+
+1. Brief template — context, scope, expected output; carry every seed file; the agent cannot see the parent conversation.
+2. Output contract — require a structured return format from each agent.
+3. Availability detection — detect suitable agents; fall back to direct execution when none exist.
+4. Verification loop — question returned results; verify with a NEW evidence-matched agent, never the original instance.
+5. Result merging — collect, de-duplicate, synthesize, cross-check parallel results.
+6. Safety boundary — read-only agents write nothing; write agents get explicit artifact paths.
+
+### The skill is loaded by a sub-agent
+
+1. Input schema — document what a seeding brief must provide before execution.
+2. Self-containment — execute without the parent's conversational context.
+3. Return contract — state what the agent returns to the orchestrator.
+4. One-way invocation awareness — the agent definition names the skill it loads; the skill names no agent that loads it.
+5. Guard clause — prevent loading without the seed input.
+
+### Workspace agent definitions
+
+One-way awareness hides a skill's loaders from its own text: find them by search, not declaration. When the workspace holds agent definitions, search them for the skill's name and capability names before finishing an edit; update their routing rules, and route the agent-file rewrite to `craft-prompt`'s **craft-agent-file**.
+
 ## Severities
 
 | Defect | Severity |

@@ -110,6 +110,7 @@ Each file uses native **OpenCode V2** frontmatter per the
 | Agent | Purpose | Applies skill(s) |
 |---|---|---|
 | `algorithm-assistant.md` | **Primary** — conversational algorithm design assistant that clarifies, explores cases, brainstorms, explains, and designs algorithms bilingually | `design-algorithm` |
+| `annual-review-writer.md` | **Primary** — conversational Thoughtworks-style annual-review writer that interviews for evidence, maps facts to the PS grade matrix, and writes a pyramid-structured self-review plus an evidence ledger | `write-annual-review` |
 | `blog-assistant.md` | **Primary** — conversational blog-writing assistant that gathers ideas, fills gaps, and maintains the article document | `write-blog` |
 | `english-corrector.md` | **Primary** — corrects English grammar, spelling, punctuation, and style while preserving meaning, tone, and format | `correct-english` |
 | `translator.md` | **Primary** — translates text and Markdown blog posts between English and Chinese, preserving formatting and adapting idiom | `translate-en-cn` |
@@ -130,7 +131,7 @@ Each file uses native **OpenCode V2** frontmatter per the
 
 - One markdown file per agent; **the filename becomes the agent ID** (e.g. `code-reviewer.md` → `code-reviewer`). There is no `name:` field.
 - `description` explains the purpose; opencode shows it to the model choosing a subagent.
-- `mode`: `primary` | `subagent` | `all` — V2 defaults a new custom agent to `primary`. `algorithm-assistant.md`, `blog-assistant.md`, `english-corrector.md`, `orchestrate-delivery.md`, `prompt-engineer.md`, `skill-creator.md`, `translator.md`, and `user-story-writer.md` are `primary`; `code-analyst.md`, `code-reviewer.md`, and `spike-conductor.md` are `all` (usable as primary or dispatched); `executor.md`, `learner.md`, `planner.md`, `solution-doc-writer.md`, and `svg-assistant.md` are `subagent` (dispatch targets only).
+- `mode`: `primary` | `subagent` | `all` — V2 defaults a new custom agent to `primary`. `algorithm-assistant.md`, `annual-review-writer.md`, `blog-assistant.md`, `english-corrector.md`, `orchestrate-delivery.md`, `prompt-engineer.md`, `skill-creator.md`, `translator.md`, and `user-story-writer.md` are `primary`; `code-analyst.md`, `code-reviewer.md`, and `spike-conductor.md` are `all` (usable as primary or dispatched); `executor.md`, `learner.md`, `planner.md`, `solution-doc-writer.md`, and `svg-assistant.md` are `subagent` (dispatch targets only).
 - `permissions` is an **ordered list** of `{ action, resource, effect }` rules; the **last matching rule wins**, so broad rules precede exceptions.
 - Action names are V2 strings: `read`, `edit`, `glob`, `grep`, `shell`, `subagent`, `skill`, `question`, `webfetch`, `websearch`, `external_directory`, MCP tools. `bash`, `task`, `write`, `patch` are V1 names; `list`, `lsp`, and `todowrite` are not V2 permission actions.
 - The markdown body is the agent's system prompt.
@@ -222,4 +223,9 @@ python3 skills/review-skill/scripts/check_skill_links.py skills
 
 # Same basename in several skills — a `differ` row is a slice to check against the registry
 python3 skills/review-skill/scripts/check_skill_links.py --duplicates skills
+
+# Agent routing rules name capabilities the skills still define — once per platform folder
+python3 skills/review-skill/scripts/check_skill_links.py --agents claude-agents skills
+python3 skills/review-skill/scripts/check_skill_links.py --agents opencode-agents skills
+python3 skills/review-skill/scripts/check_skill_links.py --agents copilot-agents skills
 ```
