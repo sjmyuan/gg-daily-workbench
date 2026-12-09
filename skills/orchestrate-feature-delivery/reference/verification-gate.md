@@ -7,10 +7,10 @@ The gate is independent and owns three questions: **did it build what was decide
 
 | Layer | Owns | Does not |
 |---|---|---|
-| **execute-plan** | Self-check of its own diff before hand-off, bounded to the changed files; in-boundary fixes | A second full quality review, spec re-derivation, or `review-code` when a gate follows |
+| **execute-plan** | Self-check of its own diff before hand-off, bounded to the changed files; in-boundary fixes | A second full quality review, spec re-derivation, or `review-code` under `Mode: delivery` |
 | **verify-cell** (orchestrator) | Independent spec compliance, trust, **and quality**; bounded fix loop; breaker | Code changes; re-deriving the spec |
 
-`execute-plan` runs the full **review-code** pass only when it executes standalone — with no gate behind it. In a delivery cell the independent gate is that review, and paying for both is a duplicated cost per cell per rework round.
+`execute-plan` runs the full **review-code** pass only when it executes standalone — no `Mode: delivery` in the brief. A delivery cell's independent gate is that review, and paying for both is a duplicated cost per cell per rework round.
 
 ## Risk-proportioned gate
 

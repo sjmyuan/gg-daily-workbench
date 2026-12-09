@@ -128,7 +128,7 @@ Context must **shrink**, not only stop growing:
 | Range | `base7..head7` |
 | PR | number/URL, or `pending approval` |
 | Gate receipt | 1 line: commands + exit codes + counts (`build=0 · test=412 passed · lint=0`) |
-| Self-check | 1 line: `clean | fixed:<n>` — never a review-code pass when a gate follows |
+| Self-check | 1 line: `clean | fixed:<n>` — never a review-code pass in `Mode: delivery` |
 
 Deferred concerns go to `## Open concerns` — they persist across rounds and are deleted when resolved.
 Never append a round to `context.md`.

@@ -78,7 +78,7 @@ The target project may carry its own instructions, agents, skills, rules, and co
 3. Apply the `execute-plan` skill to load and run the plan (⏳ → 🔄 → ✅) with incremental validation and the Scope Boundary check.
 4. For rework cells, run only the steps in the active rework file; never re-run or modify the frozen original steps.
 5. Commit small-step per `execute-plan` conventions; report the final status list and commit hashes per the **orchestrator-handoff** contract.
-6. Keep the self-check bounded to your own diff: no spec re-derivation, and no `review-code` pass when the brief names a gate tier — **verify-cell** owns that review.
+6. Keep the self-check bounded to your own diff: no spec re-derivation, and never a `review-code` pass in `Mode: delivery` — the independent **verify-cell** gate always follows; a missing gate tier is reported back, never self-reviewed.
 </execute-change>
 
 <handle-resume>

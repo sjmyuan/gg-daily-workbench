@@ -91,7 +91,7 @@ Run on every brief; a failed hard field stops the dispatch:
 - Paths are absolute, anchored, and verified to exist on disk; the repo root, branch, and the callee's `plan.md` / active rework path are named.
 - The callee's intake fields are filled.
 - `Mode: delivery` is stated; push handling is `Push: batched` unless the user asked per cell.
-- The gate tier is stated (`Full`/`Sampled`), and the executor is told an independent gate follows — self-check only, no `review-code` pass.
+- The gate tier is stated (`Full`/`Sampled`) — it sizes the gate, never decides whether one exists; `Mode: delivery` alone does, and it means the executor self-checks only, no `review-code` pass.
 - A repair dispatch states `Fix class: mechanical` and carries the labelled findings inline; a design round names the `rework.md` path.
 - The resolved agent, its role skill, and the model are named — a default agent standing in for a role never arrives unlabeled.
 - Any dependency that is planned or done carries its contract surface.

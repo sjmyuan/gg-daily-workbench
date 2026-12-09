@@ -25,7 +25,7 @@ Status: DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
 Range:  <base7>..<head7>   (base = branch point on first run, previous head for a rework)
 PR:     <reference | none>
 Gate:   build=0 · test=<N> passed · lint=0   (or the ratified waiver)
-Self-check: clean | fixed:<n>   (never a review-code pass when a gate follows)
+Self-check: clean | fixed:<n>   (never a review-code pass in Mode: delivery)
 Needs:  <amendment request, only when NEEDS_CONTEXT>
 ```
 

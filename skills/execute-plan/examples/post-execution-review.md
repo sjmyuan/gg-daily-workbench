@@ -1,6 +1,6 @@
 # Plan Executor: Post-Execution Review Example
 
-**Scenario**: A 5-step refactoring plan finished standalone — **no independent gate follows** (not a delivery cell). Demonstrates **review-post-execution**: the full `review-code` pass, a fix applied in place (logged as a deviation, no new step) with the Exit gate re-run, and a Minor logged. The plan file and context file remain the record.
+**Scenario**: A 5-step refactoring plan finished standalone — no `Mode: delivery` (not a delivery cell), so no independent gate follows. Demonstrates **review-post-execution**: the full `review-code` pass, a fix applied in place (logged as a deviation, no new step) with the Exit gate re-run, and a Minor logged. The plan file and context file remain the record.
 
 ## Context
 

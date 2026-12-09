@@ -7,7 +7,7 @@ description: Execute structured development plans with progress tracking, valida
 - You need to execute an outlined plan — implementation, refactor, bug-fix, restore, or a delivery cell's plan
 - A structured plan needs carrying out with progress tracking and validation checkpoints
 - A started plan needs resuming after interruption or context reset
-- All steps are complete and a post-execution review with review-code is needed
+- All steps are complete and a standalone post-execution review with review-code is needed — a delivery cell's review belongs to its gate, not here
 - A step failed or is blocked, or a pending step is defective and needs an amendment request
 - You need to execute a rework plan (`rework.md`) — run only its steps, never the completed originals
 - Do NOT load when no plan exists yet — a described problem needs planning first, not execution
@@ -110,7 +110,7 @@ Every plan carries a **green-only exit gate** — the plan is the contract, not 
 </commit-step>
 <review-post-execution>
 1. Sweep your own diff against the plan's objectives and Scope Boundary — bounded to the changed files, no spec re-derivation.
-2. Run the full **review-code** pass only when no gate follows; a named gate tier means **verify-cell** owns it — both is a duplicated cost.
+2. Run the full **review-code** pass only when standalone — no `Mode: delivery` in the brief. `Mode: delivery` means the independent **verify-cell** gate always follows, whatever the tier line says; a missing gate tier is reported back, never self-reviewed. Both is a duplicated cost.
 3. Per Blocker/Major: **check-scope-boundary** — inside the step's objective, fix and log the deviation; outside it, return `NEEDS_CONTEXT` for an amendment. Log 🟡/🟢 only.
 4. Re-run the **Exit gate** after the last fix; keep `plan.md` + `context.md` as the record.
 </review-post-execution>
