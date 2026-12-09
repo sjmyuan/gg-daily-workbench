@@ -70,7 +70,8 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 1. Mark 🔄, state the approach, and apply **check-scope-boundary**.
 2. Resolve the `Source` per **change-provenance**, then write the change per **execution-conventions**.
 3. Apply **place-tests** before any test code.
-4. Validate against the objective and provenance proof, mark ✅, record files, `Source`, validation.
+4. Validate against the objective and provenance proof.
+5. Refactor in place while green — deduplicate, sharpen names, extract what this step's own diff made obvious; a widening change goes back through **check-scope-boundary**, a behavior change is a new unit. Re-run the step's tests; mark ✅ and record files, `Source`, validation.
 </execute-step>
 <handle-errors>
 1. Mark ❌ with details, find the root cause, and classify the fix with **check-scope-boundary** — in-boundary → fix, log, retry; material → hold and ask.

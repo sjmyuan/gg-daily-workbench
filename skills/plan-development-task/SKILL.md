@@ -26,7 +26,7 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 | **change-type-classification** | mechanical · bug fix · feature · refactor; two fits → one question. | **reference/change-type-classification.md** |
 | **test-strategy** | One evidence strategy per plan; unit granularity is yours; `test-first` never waived. | **reference/test-strategy.md** |
 | **test-quality** | Each planned test names the production change it catches and exercises real behavior, never mocks. | **reference/test-quality.md** |
-| **tdd-guardrails** | No behavior change without a failing test first; skipping needs a recorded justification. Hard to test → refactor only when the requested behavior needs it. | **reference/tdd-guardrails.md** |
+| **tdd-guardrails** | Three-beat loop — failing test first, green, in-unit refactor while green; skipping a beat needs a recorded justification. Hard to test → refactor only when the requested behavior needs it. | **reference/tdd-guardrails.md** |
 | **plan-prerequisites** | Step 1 covers branch, dirt, toolchain, gate commands, and the baseline. | **reference/plan-prerequisites.md** |
 | **scope-boundary** | Gates on behavior, never paths — a new guard included: **May change** · **Must not change** · **Protected zones** · **Must match**; stop only on material change. | **reference/scope-boundary.md** |
 | **plan-amendment** | Amend in place: ✅ frozen, letter suffixes for insertions, `⏭ abandoned — <reason>`, never renumber. | **reference/plan-amendment.md** |

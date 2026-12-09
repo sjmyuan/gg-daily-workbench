@@ -79,7 +79,7 @@ or a deviation. What landed is the commit and its diff; never restate it in `pla
 | Implementation | The **approach** in prose — which seam moves, what behavior results — one line. Never source code, a diff hunk, a signature, a file dump, or a TODO list; the only literals are a git operation for `base`/`port` or a path or identifier. Frozen — the executor never rewrites it. |
 | Validation | Behavioral or `Must match` equality; the exit gate's pass rule is every gate command exit 0 — never a commit hash. |
 | Status | Generated plans use `⏳`; the executor owns `🔄 ✅ ❌ 🚫`; the planner sets `⏭` only. `**Status**` is canonical — the heading glyph mirrors it. |
-| Step shape | A step is a **unit with one verdict**, never a phase. Test, implement, refactor, and cleanup fold into the unit they serve; a step earns existence only when its `Validation` differs from its neighbour's. |
+| Step shape | A step is a **unit with one verdict**, never a phase. Test, implement, refactor, and cleanup fold into the unit they serve and run inside it in order — green, then cleaned while green; a step earns existence only when its `Validation` differs from its neighbour's. |
 | Open by design | A step whose shape depends on unread code states the check that closes it plus a fallback, and appears in `## Risk` — never a guessed change. |
 | Risk | Two or three assumptions, each naming the step that tests it; the step expected to break first; accepted gaps named without a step. Six lines maximum. |
 | Exit gate | Final step, six fields, `Source: no-op · n/a · n/a`; its `Status` line carries the receipt — commands, exit codes, and counts. Never abandoned or deferred — only a ratified waiver removes it. |

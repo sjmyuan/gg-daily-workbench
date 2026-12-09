@@ -84,7 +84,7 @@ Applying **commit-step**: staged only the handler; committed `refactor(handler):
 **Validation**: Handler compiles and runs successfully; code reduced 70 → 35 lines
 **Status**: ✅ Completed · commit `m2n3o4p5`
 
-Applying **commit-step**: committed `refactor(handler): route validation through DataValidator`.
+Applying **execute-step** beat 5 — refactor while green: the diff left a duplicated null-guard beside the `validate()` call; removed it and re-ran the handler tests — 18 passed, still green. Then **commit-step**: committed `refactor(handler): route validation through DataValidator`.
 
 ### Step 5: Write Unit Tests for Validator ✅
 

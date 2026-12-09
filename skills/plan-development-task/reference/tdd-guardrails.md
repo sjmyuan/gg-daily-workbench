@@ -10,6 +10,8 @@ NO BEHAVIOR CHANGE WITHOUT A FAILING TEST FIRST
 
 Applies to bug fixes, features, and behavior-changing refactors.
 
+The loop is three beats inside the unit: **RED** (the test fails for the target reason) → **GREEN** (make it pass) → **REFACTOR** (clean in place while it stays green). The third beat is executor-owned and folds into the unit — never a standalone step; skipping it for a step whose own diff left rough edges is recorded as a justification in `context.md`. A refactor that changes behavior is a new unit with its own failing test.
+
 - Fewer, merged units are allowed when a test is still written first and watched to fail. Consolidation never means skipping the failing run.
 - Skipping test creation is allowed only for non-behavioral changes — config values with no logic, type-only additions, docs, and mechanical restores or ports (see **change-provenance**). Record the justification in `context.md`.
 
