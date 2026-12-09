@@ -164,7 +164,7 @@ Adoption belongs to the **dispatching parent**, not to the agent doing the work.
 - **Why it matters**: V2 resolves skills, instructions (`AGENTS.md`), agent definitions, project config, shell cwd, and the internal/external file-access boundary from the **session location**, not from path arguments. A child starts at its parent's location, so the parent must place it at the target repo.
 - **Parent's job**: set the session location (via the dispatch `directory` argument, or `tools.opencode.session_move` in the parent's own call) before the unit starts work, and keep its own location when its `*/deliveries/*` and `*/spikes/*` rules must match the artifact base.
 - **Child's job**: read the project context where it was placed, and report when that location is clearly the wrong repo instead of relocating itself.
-- **Dispatched briefs**: name the target repo root absolutely so the child never has to guess between equally plausible repos.
+- **Dispatched briefs**: the child starts fresh and sees only the brief — name the target repo root absolutely (so it never guesses between equally plausible repos) and every artifact it must open (cell folder, `plan.md` / active rework file, `context.md`), each verified to exist on disk.
 - **Artifacts stay absolute**: the resolved base (often `my-work`, outside the repo) is written by absolute path. V2 wildcards compile `*` to `.*`, so `*/deliveries/*` and `*/spikes/*` still match an external absolute path.
 - `claude-agents/` is unchanged: work-dir adoption is an opencode V2 concept (`tools.opencode.session_move`); Claude Code has no session work dir to switch.
 

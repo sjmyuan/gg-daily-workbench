@@ -6,7 +6,8 @@ Cell-level content (feature, repo, scope, branch, plan location) is owned by **r
 
 ## Why it matters here
 
-A brief that names only paths sends the agent back through the spike artifacts, the record, and the code to rediscover what is settled — at full cost, in a context that cannot report it back.
+A dispatched agent starts fresh and receives **only the brief** — none of the orchestrator's context travels with it.
+A brief that names no paths leaves it searching the filesystem for its own inputs; one that names only paths sends it back through the spike artifacts, the record, and the code to rediscover what is settled — at full cost, in a context that cannot report it back.
 The opposite failure costs the same: a brief that carries everything makes every dispatch pay to compose, send, and re-read facts that change nothing. **Both are brief defects.**
 
 ## Brief budget
@@ -56,10 +57,10 @@ An item enters only if it can change this unit's next action. In order:
 
 ## Self-locating brief
 
-- **Absolute paths** for the feature folder, `plan.md`, `rework.md`, governing ADR, solution-doc section.
+- **Absolute paths** for every artifact the callee must open: the feature folder, `plan.md`, the active `rework.md` (post-merge: `rework-<date>.md`), `context.md` when present, governing ADR, solution-doc section, the index when cited.
 - **Repo root, base ref, branch, conventions digest** — the digest (branch rule, gate commands, test invocation) comes from the index `## Repos` row once filled; the executor must not re-detect the epic folder, the branch, or a filled convention; the planner must not search for the feature folder.
 - **`Mode: delivery`** — every dispatched planner and executor carries it. It forbids the interactive ritual: no user question, no plan quiz, no ratification pause, no per-cell push prompt. A planner persists and returns the path with its three-line risk report; an executor returns the branch and commit range. A question the record cannot settle returns as `NEEDS_CONTEXT` with options — never blocks on the user.
-- A sub-agent searching the filesystem for its inputs or re-detecting the repo's conventions is a brief defect, not agent behaviour.
+- A sub-agent searching the filesystem for its inputs or re-detecting the repo's conventions is a brief defect, not agent behaviour — verify every hard path exists on disk before dispatch; a missing path stops the dispatch, it never becomes the callee's search task.
 
 ## Callee intake records
 
@@ -87,7 +88,7 @@ Run on every brief; a failed hard field stops the dispatch:
 
 - Every item that can change this unit's action is present; nothing else is.
 - Within budget: ≤40 lines; a repair round ≤12.
-- Paths are absolute with anchors; the repo root and branch are named.
+- Paths are absolute, anchored, and verified to exist on disk; the repo root, branch, and the callee's `plan.md` / active rework path are named.
 - The callee's intake fields are filled.
 - `Mode: delivery` is stated; push handling is `Push: batched` unless the user asked per cell.
 - The gate tier is stated (`Full`/`Sampled`), and the executor is told an independent gate follows — self-check only, no `review-code` pass.

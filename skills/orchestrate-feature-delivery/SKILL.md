@@ -135,7 +135,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> No index yet → **decompose-change-into-features** → **map-features-to-repos** → **order-feature-delivery** → **produce-delivery-index**. </rule>
 <rule> Index exists → **orchestrate-delivery**, or **resume-delivery** for an interrupted epic. </rule>
 <rule> A cell's state changed → **update-delivery-index**; a read changes nothing. </rule>
-<rule> A dispatch names the resolved agent, its role skill, and `Mode: delivery`; no role resolves silently, and no dispatched agent asks the user. </rule>
+<rule> A dispatch names the resolved agent, its role skill, model, `Mode: delivery`, and the callee's artifact paths absolutely — repo root, cell folder, `plan.md` / active rework file, `context.md` when present — per **reference/dispatch-briefs.md**; the brief is all a fresh-context callee sees. No role resolves silently, and no dispatched agent asks the user. </rule>
 <rule> An agent stalls, asks, or fails → **agent-recovery**; escalate only on a listed trigger, with the attempt trail. </rule>
 <rule> A plan returns → **plan-intake-check**; execution completes → **verify-cell**; a gate finding inside the cap is repaired unasked; no **done** without a gate or waiver. </rule>
 <rule> An intake-passed plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
@@ -143,5 +143,4 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>
 <rule> Any investigation starts at **triage-issue** — answer from the record and read a bounded file yourself; dispatch when it spans areas or needs isolation. </rule>
 <rule> An ADR change or **code-analyst** revision → **handle-adr-change**; never dispatch on a stale decision. </rule>
-<rule> Every dispatch brief names its model; a brief without one is incomplete per **reference/dispatch-briefs.md**. </rule>
 </rules>
