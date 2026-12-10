@@ -1,6 +1,6 @@
 ---
 name: orchestrate-feature-delivery
-version: 4
+version: 5
 description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, or reworking delivered or reverted code.
 ---
 
@@ -39,7 +39,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | **verification-gate** | One gate owns spec **and** quality; Full for protected surfaces, else Sampled. | [verification-gate](reference/verification-gate.md) |
 | **goal-priority** | Findings, issues, and dispatches rank by contribution to the goal — the epic's decisions and the cell's done means; goal-irrelevant, non-blocking work defers or drops, never jumps the queue. | [verification-gate](reference/verification-gate.md), [investigation-triage](reference/investigation-triage.md) |
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
-| **plan-intake** | Six mechanical checks before **planned**; never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
+| **plan-intake** | Six mechanical checks; a goal-blocking fail holds the executor, a non-blocking defect is recorded and execution proceeds (**goal-priority**); never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
 | **agent-dispatch** | Resolve the role first; dispatch only for its stated reasons; the brief is a delta within budget. | [orchestration-guide](reference/orchestration-guide.md) |
 | **agent-recovery** | Clear a stall before the user: answer, do, re-brief, retry; stop only when no rung clears it. | [orchestration-guide](reference/orchestration-guide.md) |
 | **rework-modes** | Sibling `rework.md` (post-merge dated); `plan.md` frozen; post-merge adds a feature. | [rework-modes](reference/rework-modes.md) |

@@ -35,7 +35,7 @@ Run those exact commands on the base commit and record the verdict.
 |---|---|
 | `green` | Proceed |
 | `red` — tooling missing | Stop and ask: install or provision |
-| `red` — pre-existing failures | Add a **Restore baseline** step, or a user-ratified exclusion naming each failure |
+| `red` — pre-existing failures | **Goal triage**: the goal is the plan title's outcome plus `context.md` `## Done means` — read both before judging. Failures the plan's work cannot mask — outside **May change**'s behavior and every done-means surface — become a **recorded exclusion** naming each (`Excluded (goal-irrelevant): <failures>`), reported in the next update; any other failure still takes a **Restore baseline** step or a user-ratified exclusion |
 | `red` — unknown cause | Stop and ask |
 
 Rule: `baseline: green` or `baseline: red — <command>: <named failures>`. A gate that cannot be
@@ -43,6 +43,8 @@ green at the base is not a gate; it is a step that will be skipped.
 
 Unrelated failures outside the gate commands stay noted, not blocking — but they never shrink the
 gate's scope.
+
+A recorded goal-irrelevant exclusion rides into the gate step's `Validation` — `all green except <named failures>` — and is **not a waiver**: no ratification, no narrowed commands, and it is void the moment a named failure touches the plan's work.
 
 ## 3. The Exit Gate step
 
@@ -104,7 +106,7 @@ The only escape, and only with the user:
 | "Too small to need a build" | Small edits break compilation in other modules |
 | "The suite is slow" | Pay it once; a red merge costs more |
 | "Only config and docs changed" | Config breaks startup — waive it explicitly if truly inert |
-| "The failures are unrelated" | Name them and get ratification, or fix them |
+| "The failures are unrelated" | Name them and goal-triage: a recorded exclusion only when the goal cannot mask them — else ratify or fix |
 | "It was green before my last edit" | Then re-run it and prove it — once, recorded |
 | "The test is flaky" | One verbatim re-run, both results recorded; still red is red — exclusion via waiver |
 | "CI is the real gate" | The gate is local and blocking; CI runs later and never substitutes for it |
@@ -112,7 +114,7 @@ The only escape, and only with the user:
 ## 8. Checklist
 
 - [ ] `Gate` line present, evidence-backed, one row per module
-- [ ] Baseline recorded; a red baseline resolved by a step or a ratified exclusion
+- [ ] Baseline recorded; a red baseline resolved by a step, a ratified exclusion, or a recorded goal-irrelevant exclusion naming each failure
 - [ ] Exit Gate is the final step, with a pass rule and a receipt requirement
 - [ ] Every gate command runs locally; no remote pipeline status is required or awaited
 - [ ] No forbidden narrowing phrase anywhere in the gate

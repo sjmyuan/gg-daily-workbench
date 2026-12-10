@@ -2,7 +2,7 @@
 
 Used by every `plan-*` capability, **amend-plan**, and **export-plan**. Grade the plan before presenting it.
 
-Rows 1 and 7 are **pass/fail gates** — a fail blocks the plan. The rest are **graded**: a plan of only Acceptable rows is exportable, a plan with a Fail row is not. Grade, never tick: a conformant plan can still be weak, and that is what this rubric is for.
+Rows 1 and 7 are **pass/fail gates** — a fail blocks the plan. The rest are **graded**: a plan of only Acceptable rows is exportable; a graded Fail is goal-triaged in **Grading**. Grade, never tick: a conformant plan can still be weak, and that is what this rubric is for.
 
 ## The rubric
 
@@ -21,8 +21,8 @@ Rows 1 and 7 are **pass/fail gates** — a fail blocks the plan. The rest are **
 
 ## Grading
 
-- **Exportable**: no Fail row, and rows 1 and 7 pass.
-- **Revise**: one Fail row — fix it, do not re-grade the rest.
+- **Exportable**: rows 1 and 7 pass, and no Fail row is goal-blocking: the goal is the plan title's outcome plus `context.md` `## Done means`, and a graded Fail whose non-handling does not affect that goal is recorded in `context.md` `## Open concerns` and reported — never an export blocker.
+- **Revise**: one goal-blocking Fail row — fix it, do not re-grade the rest.
 - **Stop and ask**: row 1 or 7 fails for a reason only the user can settle (an unratified waiver, an unknowable expected behavior).
 
 ## Presenting the plan

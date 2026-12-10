@@ -1,5 +1,6 @@
 ---
 name: plan-development-task
+version: 3
 description: Plan development work — diagnose the change, choose the evidence that proves it, shape units an executor can run, and amend in-flight plans. Prefer the project's own equivalent when one exists. Use when fixing a bug, adding a feature, refactoring, restoring, porting, copying, keeping, reworking, or amending a plan.
 ---
 
@@ -31,7 +32,7 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 | **scope-boundary** | Gates on behavior, never paths — a new guard included: **May change** · **Must not change** · **Protected zones** · **Must match**; stop only on material change. | **reference/scope-boundary.md** |
 | **plan-amendment** | Amend in place: ✅ frozen, letter suffixes for insertions, `⏭ abandoned — <reason>`, never renumber. | **reference/plan-amendment.md** |
 | **rework-plan-convention** | A sibling rework file holds only the delta; `plan.md` stays frozen. | **reference/rework-plan-convention.md** |
-| **exit-gate** | Green-only: evidence-backed `**Gate**` line, baseline in Step 1, final local run; red → `❌`/`🚫`, never `✅`; only a ratified waiver escapes. | **reference/exit-gate.md** |
+| **exit-gate** | Green-only: evidence-backed `**Gate**` line, baseline in Step 1, final local run; red → `❌`/`🚫`, never `✅`; only a ratified waiver escapes; a goal-irrelevant red is a recorded exclusion, not a stop. | **reference/exit-gate.md** |
 | **plan-quality** | Grade every plan against the rubric: rows 1 and 7 pass/fail, the rest graded. | **reference/plan-rubric.md** |
 | **concise-writing** | BLUF and hard caps; `context.md` is a 40–60-line charter, never steps or logs. | **reference/doc-budgets.md**, **reference/writing-style.md** |
 </named-standards>
@@ -101,7 +102,7 @@ Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 3. A delivery cell uses `deliveries/<epic-name>/{repo}/{feature-name}/`; else **resolve-artifact-location** gives `{base}/feature-implementations/`.
 4. Write `plan.md` per **reference/plan-file-format.md** and `context.md` per **doc-budgets** — a standalone plan creates no `index.md` (delivery-side state only); refuse a plan whose gate is missing, narrowed, or unratified.
 5. Curate `context.md` to the charter: the **admission test** turns pre-flight evidence into a decision or an Unknown, never a paste; over budget → cut duplication with `plan.md`.
-6. Grade the plan per **plan-rubric** — no Fail row, and rows 1 and 7 pass — then report the saved location so the user can invoke **execute-plan**.
+6. Grade the plan per **plan-rubric** — no goal-blocking Fail row, and rows 1 and 7 pass — then report the saved location so the user can invoke **execute-plan**.
 </export-plan>
 </capabilities>
 
@@ -112,7 +113,7 @@ Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 <rule> When both restructuring and new behavior are needed, apply **plan-refactor** before **plan-feature-implementation**. </rule>
 <rule> When generating any plan, apply **plan-prerequisites** and **define-scope-boundary**. </rule>
 <rule> When generating or grading any plan, apply **exit-gate** — evidence-backed `Gate` commands, a proven baseline, a green-only Exit Gate never abandoned, deferred, or met by a subset. </rule>
-<rule> When the gate baseline is red and no restore step or ratified exclusion names the failures, or a waiver is unratified, stop and ask — never export that plan. </rule>
+<rule> A red gate baseline: failures the goal cannot mask → a recorded exclusion per **exit-gate** and export; unnamed, goal-relevant, or unratified-waiver red → stop and ask — never export that plan. </rule>
 <rule> When planning a rework for an implemented feature, apply **rework-plan-convention** and **export-plan** — never overwrite implemented steps. </rule>
 <rule> When a rework would materially change the original **Must not change** behavior or touch a protected zone, refuse and ask — never write silently. </rule>
 <rule> When an in-flight plan has a defect in steps that have not run, apply **amend-plan** — never a second plan file or folder. </rule>

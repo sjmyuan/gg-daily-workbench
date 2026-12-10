@@ -67,6 +67,7 @@ or a deviation. What landed is the commit and its diff; never restate it in `pla
 | Element | Rule |
 |---|---|
 | Title | `# Plan: <feature> — <outcome>`; one line. |
+| Goal | The title's outcome line **is the plan's goal**; its verifiable form is `context.md` `## Done means`. Every goal-triage — baseline exclusions, defect deferrals — judges against these two; neither is ever implicit. |
 | Metadata | `Type` (`bug-fix` · `feature` · `refactor` · `restore`); `Branch` as `<branch>` off `<base>`; `Test strategy` (`test-first` · `characterization-first` · `type/config-only` · `none (mechanical)`) + why it fits. |
 | Gate | One `**Gate**` line — `build=` · `test=` · `lint-type=`, each evidence-backed (`file:line`); a request naming performance/security adds `bench=`/`audit=` (see **exit-gate**); monorepos repeat the line per module. `**Gate waiver**` only when user-ratified (see **exit-gate**). |
 | Autonomy | `stepwise` runs the gate every step, `checkpoint` at milestones with affected tests per step, `auto` when cheap. Omitted → `checkpoint`; `stepwise` is chosen, never defaulted into. |
@@ -128,7 +129,7 @@ Written when executed behavior must change; `plan.md` stays frozen (see **rework
 ```
 
 Rework step numbers restart at 1 in the rework file; the frozen `plan.md` numbering is untouched.
-The file carries only the delta and inherits `context.md` by reference.
+The file carries only the delta and inherits `context.md` by reference. Its `## Done means` is the rework's goal for goal-triage; the original goal stays in the inherited `context.md`.
 
 ## context.md
 

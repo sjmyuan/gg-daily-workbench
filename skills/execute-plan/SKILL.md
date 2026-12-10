@@ -1,5 +1,6 @@
 ---
 name: execute-plan
+version: 3
 description: Execute structured development plans with progress tracking, validation, and recovery. Prefer the project's own equivalent when one exists. Use when executing, resuming, recovering, or reviewing an executed plan, a delivery cell, or a rework plan.
 ---
 
@@ -90,8 +91,8 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 Every plan carries a **green-only exit gate** — the plan is the contract, not the executor's discretion. Mirrors `plan-development-task`'s `reference/exit-gate.md`; rule changes sync both (pair inventory: its `reference/mirror-pairs.md`).
 1. **Autonomy**: tests per the plan's `**Autonomy**` line — `checkpoint` default; lint and type after changes.
 2. **Gate line**: `build=` · `test=` · `lint-type=`, evidence-backed, one per module — never narrowed; a request-named performance/security goal adds `bench=`/`audit=`; an ad-hoc plan's line is discovered per **plan-input-schema**; no evidence → ask.
-3. **Baseline** in Step 1: those commands on the base — green, or red with named failures fixed by a restore step or a ratified exclusion.
-4. **Exit Gate step** last: commands run **locally** and exit 0 with zero failures; the receipt records commands, exit codes, counts. A red repaired in place commits as a follow-up bound to the failing step; the gate step stays `no-op`.
+3. **Baseline** in Step 1: those commands on the base — green, or red with named failures fixed by a restore step or a ratified exclusion; failures named by the plan's `Excluded (goal-irrelevant)` line proceed and stay excluded at the gate.
+4. **Exit Gate step** last: commands run **locally** and exit 0 with zero failures beyond the plan's recorded exclusions; the receipt records commands, exit codes, counts. A red repaired in place commits as a follow-up bound to the failing step; the gate step stays `no-op`.
 5. **Red** → repair twice, then `❌`/`🚫` and ask; never `✅`. One verbatim re-run, both results recorded — still red is red; flaky exclusion via waiver only. **A subset, a skip, or a stale receipt is not a pass** — only a whole green gate counts.
 6. **Waiver** is the only escape: scope- and item-named, user-ratified, dated. Never abandon or defer the gate.
 </run-validation-checkpoints>
