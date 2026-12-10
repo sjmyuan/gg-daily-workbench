@@ -53,7 +53,7 @@ The orchestrator must verify spec compliance, report trust, and judge quality be
 
 ## 4. Handle the open concern
 
-- The hard-coded retry cap is a Minor, outside spec scope and not load-bearing.
+- The hard-coded retry cap is a Minor, outside spec scope and not load-bearing — **goal-irrelevant**, so it defers instead of dispatching a fix round.
 - No index record; it stays in `## Open concerns` and rolls into the epic integration review.
 
 ## 5. Update the index
@@ -67,10 +67,10 @@ The orchestrator must verify spec compliance, report trust, and judge quality be
 
 ## 6. Fix-round variant
 
-Had the code-reviewer returned findings, the label routes the round — both rounds are dispatched **unasked**; findings inside the cap are never presented for approval:
+Had the code-reviewer returned findings, **goal triage** runs first (**goal-priority**): a finding that touches a done-means item, the spec, a contract, or the merge recommendation routes to a fix round **unasked**; a goal-irrelevant one (taste, formatting, whitespace) defers to `## Open concerns` — as §4's Minor did — and never dispatches alone:
 
-- **All mechanical** → one **executor** dispatch with the findings inline and `Fix class: mechanical`; it repairs in place and records a `Gate repair:` line per finding in `## Execution`, then a scoped re-review.
-- **Any design** → the **planner** writes `rework.md` with a `**Gate findings**:` line (mechanical ones ride along), then the **executor**, then a scoped re-review.
+- **All goal-relevant mechanical** → one **executor** dispatch with the findings inline and `Fix class: mechanical`; it repairs in place and records a `Gate repair:` line per finding in `## Execution`, then a scoped re-review.
+- **Any goal-relevant design** → the **planner** writes `rework.md` with a `**Gate findings**:` line (mechanical ones ride along), then the **executor**, then a scoped re-review.
 The loop is capped at 2 rounds (see **reference/verification-gate.md**).
 
 - Findings travel **inline** in the fix-round brief; the scoped re-review receives them plus the rework file's **path** (or the `Gate repair:` lines).

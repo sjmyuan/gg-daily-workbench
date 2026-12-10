@@ -1,6 +1,6 @@
 ---
 name: orchestrate-feature-delivery
-version: 2
+version: 3
 description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, or reworking delivered or reverted code.
 ---
 
@@ -37,6 +37,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
 | **delivery-state-machine** | `unplanned → planned → in-progress → verified → done`, plus `failed`, `blocked`, `superseded`. | [state-machine](reference/state-machine.md) |
 | **verification-gate** | One gate owns spec **and** quality; Full for protected surfaces, else Sampled. | [verification-gate](reference/verification-gate.md) |
+| **goal-priority** | Findings and dispatches rank by contribution to the goal — the epic's decisions and the cell's done means; goal-irrelevant work (taste, formatting, whitespace) defers or drops, never jumps the queue. | [verification-gate](reference/verification-gate.md) |
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
 | **plan-intake** | Six mechanical checks before **planned**; never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
 | **agent-dispatch** | Resolve the role first; dispatch only for its stated reasons; the brief is a delta within budget. | [orchestration-guide](reference/orchestration-guide.md) |
@@ -90,7 +91,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 </update-delivery-index>
 <orchestrate-delivery>
 1. Load the index, or create it per **decompose-change-into-features**.
-2. Assess waves, ready cells, and blockers.
+2. Assess waves, ready cells, and blockers; dispatch goal-critical cells first within a wave (**goal-priority**).
 3. **Plan**: dispatch the **planner** to each unplanned, develop-ready cell; run **plan-intake-check** before the cell turns **planned**. Over budget → split (**pr-size-slicing**).
 4. **Execute**: dispatch the **executor** to each planned cell whose plan passed intake, respecting gating and conflicts.
 5. Build each brief per **dispatch-briefs**.
@@ -105,7 +106,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 2. Size the gate per **reference/verification-gate.md** — Full when a mechanical condition holds.
 3. Dispatch a fresh **code-reviewer**, never the executor; its brief carries the verdict skeleton from **reference/verification-gate.md**.
 4. Pass → mark **verified** via **update-delivery-index**.
-5. Any finding → the fix loop runs unasked per **reference/verification-gate.md**; stay **in-progress**.
+5. Triage findings per **reference/verification-gate.md**: goal-relevant → the fix loop runs unasked; goal-irrelevant (taste, formatting, whitespace) → defer to `## Open concerns`, never a fix round on its own; stay **in-progress**.
 </verify-cell>
 <resume-delivery>
 1. Load the index from the recorded base.
@@ -140,7 +141,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> A dispatch names the resolved agent, its role skill, model, `Mode: delivery`, and the callee's artifact paths absolutely — repo root, cell folder, `plan.md` / active rework file, `context.md` when present — per **reference/dispatch-briefs.md**; the brief is all a fresh-context callee sees. No role resolves silently, and no dispatched agent asks the user. </rule>
 <rule> An agent stalls, asks, or fails → **agent-recovery**; stop only on a listed no-basis trigger, with the attempt trail. </rule>
 <rule> Decide-and-report: a decision with a recommendation is taken and recorded in the index, never presented for approval; the wave's push/PR approval is the only standing ask, and a record that settles no choice is the only stop. </rule>
-<rule> A plan returns → **plan-intake-check**; execution completes → **verify-cell**; a gate finding inside the cap is repaired unasked; no **done** without a gate or waiver. </rule>
+<rule> A plan returns → **plan-intake-check**; execution completes → **verify-cell**; a goal-relevant gate finding inside the cap is repaired unasked, a goal-irrelevant one deferred; no **done** without a gate or waiver. </rule>
 <rule> An intake-passed plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>

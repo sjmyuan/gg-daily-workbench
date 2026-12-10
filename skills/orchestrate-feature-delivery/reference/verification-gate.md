@@ -85,28 +85,30 @@ All three land in one verdict. A cell with clean spec, a true receipt, and a Maj
 
 ## Bounded fix loop
 
+**Goal triage runs before any fix round** (**goal-priority**). A finding is **goal-relevant** when it touches a done-means item, the spec verdict, a delivered contract, or the merge recommendation — route those per the table. A finding that touches none of these — taste, formatting, whitespace, style nits — is **goal-irrelevant**: it defers to the cell's `## Open concerns` (cap ≤5) and never triggers a fix round by itself; it rides along only when a goal-relevant round already runs, and is fixed-or-dropped at the epic integration review. Deferral is a record, not a discard.
+
 | Round | Action |
 |---|---|
 | Pass | Mark the cell **verified** via **update-delivery-index** |
-| All labelled **mechanical** | One **executor** dispatch with the labelled findings inline and `Fix class: mechanical` — it repairs in place and records a `Gate repair:` line per finding in `## Execution`; then a scoped re-review |
-| Any **design** finding | Dispatch the **planner** with every finding — it writes a sibling `rework.md` (mechanical ones ride along); then the **executor**; then a scoped re-review |
+| All goal-relevant, labelled **mechanical** | One **executor** dispatch with the labelled findings inline and `Fix class: mechanical` — it repairs in place and records a `Gate repair:` line per finding in `## Execution`; then a scoped re-review |
+| Any goal-relevant **design** finding | Dispatch the **planner** with every finding — it writes a sibling `rework.md` (mechanical ones ride along); then the **executor**; then a scoped re-review |
 | Cap (2 rounds) | The gap is structural — route it through **triage-issue** (L2 revision or L3 spike) and record the choice in `## Notes`; **blocked** only when the record supports no route |
 | Recurs after a mechanical round | The repair was too small — run round 2 as a design rework via the **planner**, never a repeat of the repair |
 | Recurs after a design round (or round 2) | The finding is structural — same routing as the cap; do not spend another round |
 
 Never silently discard a finding.
 
-- **The loop is not an interrupt**: findings inside the cap are dispatched immediately, never presented for approval — the user gets the outcome in the next update, not an approval request.
+- **The loop is not an interrupt**: goal-relevant findings inside the cap are dispatched immediately, never presented for approval — the user gets the outcome in the next update, not an approval request.
 - The fix-round brief carries the prior round's **verification result** — each unresolved/new finding with its verdict and `mechanical`/`design` label — so the planner or executor works against what failed, never a blank re-run. The planner records it as the rework header's `Gate findings:` line.
 - The scoped **re-review** receives the prior findings (inline) plus the new `rework.md` (path) — or, for a gate repair, the findings and their `Gate repair:` lines. It confirms each is resolved and re-checks only the changed scope.
 - A design fix is a **rework** — planned then executed, never a direct executor edit. A mechanical fix is a **gate repair** — no behaviour change, inside the boundary, recorded as a `Gate repair:` line, never a second plan artifact.
 - The cell stays **in-progress** through the rework; the `rework.md` file is the record of a design fix, `## Execution` the record of a gate repair — never the index.
-- Roll deferred Minors into the epic integration review.
+- Roll deferred Minors — every goal-irrelevant finding among them — into the epic integration review.
 
 ## Epic integration review
 
 When all cells are **done**, run one cross-cell review + integration test pass over the epic — this is the one review the orchestrator may do in-session or delegate, and it is the place cross-cell contracts are judged.
-Triage the deferred Minors from each cell's `context.md` `## Open concerns`; surface residual load-bearing findings to the user.
+Triage the deferred Minors from each cell's `context.md` `## Open concerns`; surface residual load-bearing findings to the user; goal-irrelevant ones default to drop — fixed only when the user asks.
 Per-cell gates do not cover cross-cell interaction.
 
 ## Dispatch discipline
@@ -125,5 +127,5 @@ Per-cell gates do not cover cross-cell interaction.
 - [ ] Gate tier stated and justified; Full for any protected zone or contract surface.
 - [ ] code-reviewer fetched the diff over the recorded range, and is a fresh instance.
 - [ ] All three verdicts present: spec compliance, trust, quality — with one merge recommendation.
-- [ ] Fix loop dispatched unasked, within 2 rounds; a structural or unresolved finding routed through **triage-issue**, or the cell stopped **blocked**.
+- [ ] Goal-relevant findings: fix loop dispatched unasked, within 2 rounds; goal-irrelevant ones deferred to `## Open concerns`; a structural or unresolved finding routed through **triage-issue**, or the cell stopped **blocked**.
 - [ ] Fix findings dispatched to the planner; the `rework.md` file is the record.

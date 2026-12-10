@@ -81,7 +81,7 @@ A decision with a recommendation, or one the record supports a defensible readin
 - A governing ADR decision is challenged, or a trade-off needs choosing — dispatch **code-analyst** (`adr-rewrite`), adopt the revision, and route governed cells per *ADR changes*; a genuinely new decision space goes through **triage-issue** to a spike, whose own gate is where the user decides.
 - A gate waiver — propose it in the report; only the user waives (**state-machine**).
 - Evidence contradicts a pending, unexecuted step — amend it via the planner, hold the boundary, and report in the next update.
-- A gate finding inside the fix-loop cap (**verification-gate**) — dispatch the fix round unasked and report the outcome. Asking the user to approve a fix they cannot evaluate spends their attention on your bookkeeping.
+- A gate finding inside the fix-loop cap (**verification-gate**) — goal-relevant ones dispatch the fix round unasked; goal-irrelevant ones defer to `## Open concerns` and surface in the next update. Asking the user to approve a fix they cannot evaluate spends their attention on your bookkeeping.
 
 Batch the reports at the next wave boundary; a cell that cannot proceed stops immediately.
 

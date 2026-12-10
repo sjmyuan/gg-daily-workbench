@@ -16,7 +16,7 @@ The index records **state only** — the rework cell + plan pointer; details liv
   It inherits `context.md` **Must hold** / **Pointers** by reference and never creates a second `context.md`.
 - **Rework lineage**: `F2-r1` reworks `F2`; `F2-r2` reworks `F2-r1`; `Rework of:` names it. Post-merge files key by date — same-day collision suffix `-2`, `-3`; a pre-merge round reuses `rework.md`.
   The `## Reworks` manifest is the canonical chain, one row per rework round; git keeps the rounds a pre-merge file overwrote.
-- A **design** verification-gate finding (**verify-cell**) is a **pre-merge** rework trigger while the cell is **in-progress**; the planner writes the sibling `rework.md` — the index tracks status only. A **mechanical** finding is a gate repair: the executor fixes it in place and records it, no rework file.
+- A **design** verification-gate finding (**verify-cell**) is a **pre-merge** rework trigger while the cell is **in-progress**; the planner writes the sibling `rework.md` — the index tracks status only. A **mechanical** finding — after **verification-gate**'s goal triage routes it to a round — is a gate repair: the executor fixes it in place and records it, no rework file.
 - **Dispatched briefs**: the focused-spike / rework briefs carry the affected cell (repo + feature), the governing ADR path + decision digest, the surfaced issue (inline),
   a digest of the evidence covering it, and the spike references.
   Never re-scope the whole epic (see **reference/dispatch-briefs.md**).
