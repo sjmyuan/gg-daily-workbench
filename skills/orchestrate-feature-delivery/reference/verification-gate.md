@@ -108,7 +108,7 @@ Never silently discard a finding.
 ## Epic integration review
 
 When all cells are **done**, run one cross-cell review + integration test pass over the epic — this is the one review the orchestrator may do in-session or delegate, and it is the place cross-cell contracts are judged.
-Triage the deferred Minors from each cell's `context.md` `## Open concerns`; surface residual load-bearing findings to the user; goal-irrelevant ones default to drop — fixed only when the user asks.
+Triage the deferred Minors from each cell's `context.md` `## Open concerns` and the goal-gate deferrals in the index `## Notes` (**investigation-triage**); surface residual load-bearing findings to the user; goal-irrelevant ones default to drop — fixed only when the user asks.
 Per-cell gates do not cover cross-cell interaction.
 
 ## Dispatch discipline

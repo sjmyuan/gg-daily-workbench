@@ -1,6 +1,6 @@
 ---
 name: orchestrate-feature-delivery
-version: 3
+version: 4
 description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, or reworking delivered or reverted code.
 ---
 
@@ -37,7 +37,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
 | **delivery-state-machine** | `unplanned → planned → in-progress → verified → done`, plus `failed`, `blocked`, `superseded`. | [state-machine](reference/state-machine.md) |
 | **verification-gate** | One gate owns spec **and** quality; Full for protected surfaces, else Sampled. | [verification-gate](reference/verification-gate.md) |
-| **goal-priority** | Findings and dispatches rank by contribution to the goal — the epic's decisions and the cell's done means; goal-irrelevant work (taste, formatting, whitespace) defers or drops, never jumps the queue. | [verification-gate](reference/verification-gate.md) |
+| **goal-priority** | Findings, issues, and dispatches rank by contribution to the goal — the epic's decisions and the cell's done means; goal-irrelevant, non-blocking work defers or drops, never jumps the queue. | [verification-gate](reference/verification-gate.md), [investigation-triage](reference/investigation-triage.md) |
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
 | **plan-intake** | Six mechanical checks before **planned**; never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
 | **agent-dispatch** | Resolve the role first; dispatch only for its stated reasons; the brief is a delta within budget. | [orchestration-guide](reference/orchestration-guide.md) |
@@ -116,7 +116,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 </resume-delivery>
 <triage-issue>
 **Objective**: Choose the cheapest rung that answers the issue — and take it yourself when you can.
-1. State the question and what may answer it: the record, a bounded read, or an area beyond sight.
+1. Goal gate first per **reference/investigation-triage.md**: unrelated to the goal and blocking nothing → record it in the index `## Notes` and defer; a free record answer may be given on the way. Otherwise state the question and what may answer it: the record, a bounded read, or an area beyond sight.
 2. Descend the ladder per **reference/investigation-triage.md**; stop at the first rung that answers. Dispatch when it spans areas or needs isolation.
 3. Escalate one rung at a time, saying why the cheaper one failed; dispatch a specialist only on a stated trigger.
 </triage-issue>
@@ -145,6 +145,6 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> An intake-passed plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>
-<rule> Any investigation starts at **triage-issue** — answer from the record and read a bounded file yourself; dispatch when it spans areas or needs isolation. </rule>
+<rule> Any investigation starts at **triage-issue** — answer from the record and read a bounded file yourself; dispatch when it spans areas or needs isolation; a goal-irrelevant, non-blocking issue defers there, recorded in `## Notes`, never preempting goal work. </rule>
 <rule> An ADR change or **code-analyst** revision → **handle-adr-change**; never dispatch on a stale decision. </rule>
 </rules>

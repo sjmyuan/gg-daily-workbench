@@ -8,6 +8,8 @@ Pick the cheapest rung that actually answers the question, and take it yourself 
 The **intake gate** runs before any rung: restate the ask, itemize every inference, and admit each as `Assumption (user-accepted, unverified)` in the index (see `clarify-request`) — ask only a load-bearing inference with no defensible reading.
 It costs nothing — a precondition, not a rung.
 
+The **goal gate** runs with it (**goal-priority**): an issue unrelated to the epic's goal — no cell's done means, no delivered contract, no governing decision — and blocking nothing (no wave, merge, or active cell) is **deferred, not runged**: record it in the index `## Notes` as `Deferred: <issue> (goal-irrelevant, non-blocking)`, mention it in the next update, and continue the current work — a free L0 answer may be given on the way. It is fixed-or-dropped at the epic integration review, or immediately once the user makes it a priority or it starts blocking. Everything else enters the ladder at its usual rung.
+
 | Rung | Answers | Test | Action | Dispatches | Artifacts |
 |---|---|---|---|---|---|
 | **L0 Answer** | What did we decide, why, or what is the status? | Index, `context.md`, plan/rework, ADR, findings/evidence, git log settle it | Read in-session and answer | 0 | none |
@@ -83,6 +85,7 @@ A brief carrying all five **is** the intake gate's result: the investigator adop
 ## Checklist
 
 - [ ] Request restated, every inference itemized — admitted, or stopped on before any rung was chosen.
+- [ ] Goal gate: a goal-irrelevant, non-blocking issue deferred in the index `## Notes`, not runged.
 - [ ] Question stated in one sentence.
 - [ ] L1 brief carries the intake record, the L0 record digest, known locations, and absolute paths.
 - [ ] Recorded artifacts checked before any read or dispatch; an in-session read recorded with its `file:line`.

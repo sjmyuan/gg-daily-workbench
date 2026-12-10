@@ -1,9 +1,15 @@
 # Example: Triage an Issue Before Dispatching
 
-**Scenario**: Epic `wallet-migration` is in delivery. Cell `order-service/F2` is **done** and merged. The user raises four issues in sequence, each one rung higher than the last.
+**Scenario**: Epic `wallet-migration` is in delivery. Cell `order-service/F2` is **done** and merged. The user raises five issues in sequence; issues 1–4 each land one rung higher than the last, and Issue 0 never takes one.
 Every issue passes `clarify-request`'s gate first; issues 1–3 restate to zero inferences and pass at once, so the gate is shown once — at Issue 4, where it changes the outcome.
 
 **Applies**: **triage-issue** → **handle-post-implementation-issue**
+
+## Issue 0 — "The merged F2 diff has a stray trailing-whitespace line"
+
+**Goal gate — defer, no rung.**
+
+The complaint touches no done means, no delivered contract, and no governing decision, and it blocks nothing — taste, not goal. The orchestrator records `Deferred: trailing whitespace in F2 diff (goal-irrelevant, non-blocking)` in the index `## Notes`, answers in one line, and continues the wave; it is fixed-or-dropped at the epic integration review unless the user elevates it or it starts blocking.
 
 ## Issue 1 — "Why does the wallet retry three times?"
 
@@ -62,10 +68,11 @@ The orchestrator dispatches **spike-conductor** with a delta brief — original 
 
 | Issue | Rung | Dispatches | Artifacts |
 |---|---|---|---|
+| 0 | Goal gate — deferred | 0 | index `## Notes` line |
 | 1 | L0 Answer | 0 | none |
 | 2 | L1 Evidence | 0 | none |
 | 3 | L2 Decision | 1 | ADR update; rework cell follows |
 | 4 | L3 Spike | ≥3 | delta spike artifacts |
 
-**Checks**: Issue 4 was gated and its inferences admitted before a rung was chosen.
+**Checks**: Issue 0 was deferred by the goal gate before any rung; Issue 4 was gated and its inferences admitted before a rung was chosen.
 Its L3 trigger came from the answered scope, not the wording; every rung was stated with its justification; no artifact was written at L0/L1.
