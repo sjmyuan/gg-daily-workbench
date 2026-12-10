@@ -5,8 +5,8 @@ Pick the cheapest rung that actually answers the question, and take it yourself 
 
 ## Ladder
 
-The **intake gate** runs before any rung: restate the ask, show every inference, and ask when anything was inferred (see `clarify-request`).
-It costs nothing and ends only when nothing was inferred — a precondition, not a rung.
+The **intake gate** runs before any rung: restate the ask, itemize every inference, and admit each as `Assumption (user-accepted, unverified)` in the index (see `clarify-request`) — ask only a load-bearing inference with no defensible reading.
+It costs nothing — a precondition, not a rung.
 
 | Rung | Answers | Test | Action | Dispatches | Artifacts |
 |---|---|---|---|---|---|
@@ -34,7 +34,7 @@ A brief carrying all five **is** the intake gate's result: the investigator adop
 - Stop at the first rung that answers; never skip a rung without naming why it failed.
 - State the question, rung, recorded evidence checked, and expected output before dispatching.
 - Escalate one rung per attempt — L0 → L1 → L2 → L3.
-- Ambiguous rung → ask the user with cost and latency per rung; recommend the cheapest sufficient one.
+- Ambiguous rung → take the cheapest sufficient one, record the choice and why, and report — stop only when no rung can answer.
 - L3 requires a stated trigger from the list below.
 
 ## L3 triggers (any one)
@@ -73,7 +73,7 @@ A brief carrying all five **is** the intake gate's result: the investigator adop
 | Dispatching a one-file read | A round-trip for an answer you can read in a minute | L1 in-session |
 | Reading forty files yourself | Floods the context orchestration needs | Dispatch the L1 investigator |
 | Classifying an ambiguous report | The rung answers the wrong question | Restate expected versus actual first (intake) |
-| Deciding "is this ambiguous?" first | The misreading is what the intake gate exists to catch | Count the inferences: zero → proceed, else show the list |
+| Deciding "is this ambiguous?" first | The misreading is what the intake gate exists to catch | Count the inferences: zero → proceed, else admit each and proceed unless no reading is defensible |
 | Recording an assumption in `context.md` | Only the planner and executor write it | Record it in the index cell brief |
 | Treating artifact reads as doing the work | The mandate forbids delivery work, not reading | Answer from the record at L0 |
 | Running L2 through a full spike | Scope and overview rebuild for one ADR | `code-analyst` in `adr-rewrite` mode directly |
@@ -82,7 +82,7 @@ A brief carrying all five **is** the intake gate's result: the investigator adop
 
 ## Checklist
 
-- [ ] Request restated, every inference itemized, and the list shown before any rung was chosen.
+- [ ] Request restated, every inference itemized — admitted, or stopped on before any rung was chosen.
 - [ ] Question stated in one sentence.
 - [ ] L1 brief carries the intake record, the L0 record digest, known locations, and absolute paths.
 - [ ] Recorded artifacts checked before any read or dispatch; an in-session read recorded with its `file:line`.

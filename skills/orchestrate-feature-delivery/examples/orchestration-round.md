@@ -67,9 +67,9 @@ F1 is the first cell in `shared-contracts`, so the orchestrator appends that rep
 | Planner B searched the repo for F1's envelope contract surface | **3 Re-brief** | The brief omitted F1's dependency digest; send the contract surface and base ref back; Planner B keeps its drafted plan |
 | Executor A cannot locate the envelope codegen entry point | **2 Do** | The orchestrator greps for it — one bounded read — and replies with `file:line`; Executor A resumes at the failed step. A repo-wide hunt would be dispatched instead |
 | Executor A needs a serializer helper beside the planned DTOs | **Delegated** (not a rung) | Enabling, additive, same repo and ADR — approve; the planner amends `plan.md` and the delta joins the verifier brief |
-| Planner C asks to fold the ledger migration into F3 | **Escalate** | It changes F3's scope and agreed done means — ask the user with the trail, options, and a recommendation |
+| Planner C asks to fold the ledger migration into F3 | **Decide** | It widens F3's scope and agreed done means — decline with the reason, record it in `## Notes`, and report in the next update; only if F3 could not proceed without it would the cell stop **blocked** |
 
-No rung restarted a cell or re-ran a completed step; the helper was recorded as `Scope +serializer helper (delegated)` and the user was interrupted only for the epic-level scope question.
+No rung restarted a cell or re-ran a completed step; the helper was recorded as `Scope +serializer helper (delegated)` and the scope ask was declined per the no-widening mandate — no user interrupt.
 Status-changing recoveries were recorded in `## Notes` as `<cell> — <cause> → <rung>`.
 
 ## 5. Verify the gate
@@ -80,7 +80,7 @@ F1 advances to **verified** (see **examples/cell-verification-gate.md**). Never 
 
 ## 6. Push approval + merge + update index
 
-Per **delivery-layout**'s branch conventions, the executor returns the branch under `Push: batched`; the orchestrator asks once for the wave and the PR follows — a read-only query confirms the recorded head is in the merged PR, and F1 becomes **done**.
+Per **delivery-layout**'s branch conventions, the executor returns the branch under `Push: batched`; the orchestrator asks once for the wave — the only standing ask — and the PR follows; a read-only query confirms the recorded head is in the merged PR, and F1 becomes **done**.
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|

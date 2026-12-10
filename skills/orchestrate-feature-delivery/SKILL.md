@@ -1,5 +1,6 @@
 ---
 name: orchestrate-feature-delivery
+version: 2
 description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, or reworking delivered or reverted code.
 ---
 
@@ -39,10 +40,11 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
 | **plan-intake** | Six mechanical checks before **planned**; never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
 | **agent-dispatch** | Resolve the role first; dispatch only for its stated reasons; the brief is a delta within budget. | [orchestration-guide](reference/orchestration-guide.md) |
-| **agent-recovery** | Clear a stall before the user: answer, do, re-brief, retry; escalate on a trigger. | [orchestration-guide](reference/orchestration-guide.md) |
+| **agent-recovery** | Clear a stall before the user: answer, do, re-brief, retry; stop only when no rung clears it. | [orchestration-guide](reference/orchestration-guide.md) |
 | **rework-modes** | Sibling `rework.md` (post-merge dated); `plan.md` frozen; post-merge adds a feature. | [rework-modes](reference/rework-modes.md) |
 | **adr-change** | Versionless — drift from **code-analyst** (`adr-rewrite`) or the user; route governed cells by status. | [orchestration-guide](reference/orchestration-guide.md) |
 | **concise-writing** | The index is a board: **≤8,000 chars / ≤120 lines**. | [delivery-index-format](reference/delivery-index-format.md), [writing-style](reference/writing-style.md) |
+| **decide-and-report** | Take the recommendation, record it, report in the next update; the wave push/PR ask is the only approval; a no-basis gap is the only stop. | [orchestration-guide](reference/orchestration-guide.md) |
 </delivery-standards>
 <context-loading-guide>
 | Load when | Provides | Rubric (`reference/`) | Walkthrough (`examples/`) |
@@ -58,7 +60,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 
 <capabilities>
 <decompose-change-into-features>
-1. Gate per `clarify-request`; show every inference before grouping.
+1. Gate per `clarify-request`; admit every inference as `Assumption (user-accepted, unverified)` and proceed — ask only a load-bearing inference with no defensible reading.
 2. Load ADRs (required), then the solution doc when present.
 3. Group target-state changes by ADR traceability and module boundary; slice any group estimated over the review budget along a green seam (**pr-size-slicing**).
 4. Block on any ADR–solution contradiction — nothing splits on a stale decision.
@@ -77,7 +79,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 2. Write `deliveries/<epic-name>/index.md` per **reference/delivery-index-format.md**.
 3. Fill **Spike References** and one brief per cell.
 4. Create each cell's `{repo}/{feature-name}/` folder; the planner fills it. Mark cells **unplanned**.
-5. Run **Finalise**; confirm features, matrix, waves, location once.
+5. Run **Finalise**; report the ordering decision, riskiest merge edge, and location; proceed unasked.
 </produce-delivery-index>
 <update-delivery-index>
 1. After every result, record status, agent, branch, head, and PR per **reference/delivery-index-format.md**.
@@ -92,7 +94,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 3. **Plan**: dispatch the **planner** to each unplanned, develop-ready cell; run **plan-intake-check** before the cell turns **planned**. Over budget → split (**pr-size-slicing**).
 4. **Execute**: dispatch the **executor** to each planned cell whose plan passed intake, respecting gating and conflicts.
 5. Build each brief per **dispatch-briefs**.
-6. At most 3 executors per wave unless `## Notes` sets another cap. Gate merges on dependencies **done**; push and PR need the wave's approval.
+6. At most 3 executors per wave unless `## Notes` sets another cap. Gate merges on dependencies **done**; push and PR need the wave's approval — the only standing ask.
 7. Apply **verify-cell**, then **update-delivery-index**, until all cells are **done** or the user pauses.
 8. Wave boundary: re-derive state from the index (as **resume-delivery** does), then check the wave's delivered contract surfaces before the next wave dispatches.
 9. All **done** → epic integration review (**verification-gate**).
@@ -107,7 +109,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 </verify-cell>
 <resume-delivery>
 1. Load the index from the recorded base.
-2. Confirm ADR currency; changed → **handle-adr-change** first.
+2. Derive ADR currency from the record (code-analyst returns, `## Notes`); assume current and flag it in the resume report; changed → **handle-adr-change** first.
 3. Derive state from the index, the active plan or rework, and `## Execution`; resume after the last ✅.
 4. Failed → **agent-recovery**; blocked → wait; unplanned → plan; then **orchestrate-delivery**.
 </resume-delivery>
@@ -136,7 +138,8 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> Index exists → **orchestrate-delivery**, or **resume-delivery** for an interrupted epic. </rule>
 <rule> A cell's state changed → **update-delivery-index**; a read changes nothing. </rule>
 <rule> A dispatch names the resolved agent, its role skill, model, `Mode: delivery`, and the callee's artifact paths absolutely — repo root, cell folder, `plan.md` / active rework file, `context.md` when present — per **reference/dispatch-briefs.md**; the brief is all a fresh-context callee sees. No role resolves silently, and no dispatched agent asks the user. </rule>
-<rule> An agent stalls, asks, or fails → **agent-recovery**; escalate only on a listed trigger, with the attempt trail. </rule>
+<rule> An agent stalls, asks, or fails → **agent-recovery**; stop only on a listed no-basis trigger, with the attempt trail. </rule>
+<rule> Decide-and-report: a decision with a recommendation is taken and recorded in the index, never presented for approval; the wave's push/PR approval is the only standing ask, and a record that settles no choice is the only stop. </rule>
 <rule> A plan returns → **plan-intake-check**; execution completes → **verify-cell**; a gate finding inside the cap is repaired unasked; no **done** without a gate or waiver. </rule>
 <rule> An intake-passed plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>

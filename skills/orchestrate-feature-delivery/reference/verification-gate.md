@@ -90,9 +90,9 @@ All three land in one verdict. A cell with clean spec, a true receipt, and a Maj
 | Pass | Mark the cell **verified** via **update-delivery-index** |
 | All labelled **mechanical** | One **executor** dispatch with the labelled findings inline and `Fix class: mechanical` — it repairs in place and records a `Gate repair:` line per finding in `## Execution`; then a scoped re-review |
 | Any **design** finding | Dispatch the **planner** with every finding — it writes a sibling `rework.md` (mechanical ones ride along); then the **executor**; then a scoped re-review |
-| Cap (2 rounds) | Stop and escalate to the user — the cell cannot reach **verified** with an unresolved gap |
+| Cap (2 rounds) | The gap is structural — route it through **triage-issue** (L2 revision or L3 spike) and record the choice in `## Notes`; **blocked** only when the record supports no route |
 | Recurs after a mechanical round | The repair was too small — run round 2 as a design rework via the **planner**, never a repeat of the repair |
-| Recurs after a design round (or round 2) | The finding is structural — escalate immediately; do not spend another round |
+| Recurs after a design round (or round 2) | The finding is structural — same routing as the cap; do not spend another round |
 
 Never silently discard a finding.
 
@@ -111,7 +111,7 @@ Per-cell gates do not cover cross-cell interaction.
 
 ## Dispatch discipline
 
-- **Model**: choose the cheapest capable model per dispatch and state it explicitly; escalate a stuck fix round.
+- **Model**: choose the cheapest capable model per dispatch and state it explicitly; route a stuck fix round through **triage-issue**.
 - **Agent**: resolve the role per **reference/orchestration-guide.md** → *Role resolution*; name the resolved agent and its role skill in the brief. A default-agent stand-in never gets a **Sampled** gate.
 - **Gate tier**: state it in the brief; an unstated tier defaults to Full.
 - **Wait**: wait in bounded stretches; reconcile live children; chase any that finished silently.
@@ -125,5 +125,5 @@ Per-cell gates do not cover cross-cell interaction.
 - [ ] Gate tier stated and justified; Full for any protected zone or contract surface.
 - [ ] code-reviewer fetched the diff over the recorded range, and is a fresh instance.
 - [ ] All three verdicts present: spec compliance, trust, quality — with one merge recommendation.
-- [ ] Fix loop dispatched unasked, within 2 rounds; a structural or unresolved finding escalated.
+- [ ] Fix loop dispatched unasked, within 2 rounds; a structural or unresolved finding routed through **triage-issue**, or the cell stopped **blocked**.
 - [ ] Fix findings dispatched to the planner; the `rework.md` file is the record.

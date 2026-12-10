@@ -76,4 +76,4 @@ The loop is capped at 2 rounds (see **reference/verification-gate.md**).
 - Findings travel **inline** in the fix-round brief; the scoped re-review receives them plus the rework file's **path** (or the `Gate repair:` lines).
 - The cell stays **in-progress**; the rework file records a design fix, `## Execution` a gate repair.
 - A cell never reaches **verified** with an unresolved spec gap.
-- A mechanical fix that recurs runs round 2 as a design rework; a finding recurring after a design round — or surviving round 2 — escalates to the user immediately.
+- A mechanical fix that recurs runs round 2 as a design rework; a finding recurring after a design round — or surviving round 2 — routes through **triage-issue** immediately (L2 revision or L3 spike); the cell stops **blocked** only when the record supports no route.

@@ -30,7 +30,7 @@ Every role this skill names is a job, not necessarily an agent name. Resolve it 
 | 1 | The project's agent registry has an agent whose scope matches the role and whose permissions fit it | That **project agent** — it wins over the named one |
 | 2 | The platform exposes the role's named agent | **planner**, **executor**, **code-reviewer**, **code-analyst**, **spike-conductor**, **solution-doc-writer** |
 | 3 | Neither exists, but the platform has a default agent | The **default agent**, with the role's skill and write boundary named in the brief |
-| 4 | No target can carry the role | **Ask the user** — never write the artifact yourself |
+| 4 | No target can carry the role | **Blocked** — record it and report; never write the artifact yourself |
 
 Role skill, applied by whatever agent resolves the role: planner → **plan-development-task** · executor → **execute-plan** · code-reviewer → **review-code** · code-analyst → **investigate-code**, **draft-adr** (`adr-rewrite`), or **document-findings** · spike-conductor → **conduct-spike** · solution-doc-writer → **write-solution-doc**.
 
@@ -57,34 +57,39 @@ A stall, question, or failure is the orchestrator's problem before it is the use
 | **1 Answer** | The agent asks what the record already settled (index, ADR, `context.md`, plan, prior verdicts) | Reply with the digest and let it continue | 0 |
 | **2 Do** | A code fact is missing, contradicted, or guessed | Read it yourself when the read is bounded; otherwise dispatch **code-analyst** and feed the evidence back | 0–1 |
 | **3 Re-brief / re-route** | A path, intake field, dependency contract, or convention was missing — or the wrong agent or rung ran | Return the corrected brief to the same agent; a pending plan step wrong or obsolete → **planner** amends the same `plan.md`; ADR drift → **code-analyst**; cell stays **in-progress** — no new folder, file, or cell | 0–1 |
-| **4 Retry → escalate** | Transient error, no diagnosis, work unchanged | Re-dispatch the same brief once; then ask with the trail and a recommendation — **blocked** only when the cell cannot proceed | 1 |
+| **4 Retry → decide** | Transient error, no diagnosis, work unchanged | Re-dispatch the same brief once; then take the recommended next move — re-brief, alternate agent, or **blocked** with the trail — and report; **blocked** when the cell cannot proceed | 1 |
 
 - A rung that already failed for the same cause is never repeated; two attempts on one cause, or a spec gap recurring after a design gate round or surviving the 2-round cap (**verification-gate**), ends recovery.
-- Never invent an answer: a question the record does not settle is rung 2 or an escalation.
+- Never invent an answer: a question the record does not settle is rung 2 or a stop.
 - Resume an interrupted agent from the last completed step in the active rework file (or `plan.md`), skipping ✅ and ⏭.
 - No follow-up channel → re-dispatch with the completed steps and the digest; a resumed cell never restarts.
 - Record `<cell> — <cause> → <rung>` in the index `## Notes` when the status changed; detail stays in the plan, rework file, and git.
 
-## Escalation triggers (the only interrupts)
+## Interrupts — decide-and-report
 
-- The **epic's** scope changes: feature set, wave order, a cell's done-means, priority, or an accepted `Assumption`.
-- A governing ADR decision is challenged, or a trade-off needs choosing — **code-analyst** drafts, the user decides.
-- A gate waiver; push, PR, or merge approval.
+A decision with a recommendation, or one the record supports a defensible reading of, is taken in-session: act, record the choice and why in the index `## Notes`, and report it in the next update — never present options and wait. The user redirects on sight; a wrong call is undone by a rework or re-route.
+
+**The only standing ask**: push / PR approval, batched once per wave — the executor returns the branch and commit range under `Push: batched`, and the orchestrator asks once for the wave, never once per cell.
+
+**The only stops** — the cell goes **blocked** with the trail, options with cost, and one recommendation recorded for the user's return:
+- The record settles no choice: no defensible reading, no inferable source, or an evidence conflict an independent verifier cannot settle.
 - Credentials, access, cost, or capacity you cannot obtain.
-- An irreversible or destructive action outside the plan.
-- Evidence conflict that an independent verifier cannot settle.
+- An irreversible or destructive action outside the plan (the wave's push/PR aside).
 
-An escalation carries the cell, the attempt trail, the decision needed, options with cost, and one recommendation.
-Batch escalations at the next wave boundary; interrupt immediately only when a cell cannot proceed, or the pending action is irreversible.
-**Push approval batches too**: the executor returns the branch and commit range under `Push: batched`, and the orchestrator asks once for the wave — never once per cell.
+**Decide, don't ask**, in every other case — in particular:
+- An agent's ask changes the **epic's** scope: feature set, wave order, a cell's done-means, or priority — approval never widens the epic: decline, record the refusal and why, report; when the cell cannot proceed without it, it stops **blocked**.
+- A governing ADR decision is challenged, or a trade-off needs choosing — dispatch **code-analyst** (`adr-rewrite`), adopt the revision, and route governed cells per *ADR changes*; a genuinely new decision space goes through **triage-issue** to a spike, whose own gate is where the user decides.
+- A gate waiver — propose it in the report; only the user waives (**state-machine**).
+- Evidence contradicts a pending, unexecuted step — amend it via the planner, hold the boundary, and report in the next update.
+- A gate finding inside the fix-loop cap (**verification-gate**) — dispatch the fix round unasked and report the outcome. Asking the user to approve a fix they cannot evaluate spends their attention on your bookkeeping.
 
-**Not an interrupt**: evidence that contradicts a pending, unexecuted step — amend it via the planner, hold the boundary, and report in the next update. Nor is a gate finding inside the fix-loop cap (**verification-gate**): dispatch the fix round unasked and report the outcome. Asking the user to approve a fix they cannot evaluate spends their attention on your bookkeeping.
+Batch the reports at the next wave boundary; a cell that cannot proceed stops immediately.
 
 ## Delegated scope
 
 A cell often needs enabling work its plan did not list. Approve it and continue when every check holds — approval is a decision, not work: the planner still plans it and the executor builds it.
 
-| Approve (delegated) | Escalate |
+| Approve (delegated) | Decline (stop only if the cell cannot proceed) |
 |---|---|
 | Enables the cell's existing done-means | Changes a feature, wave, or a cell's done-means |
 | Additive — no delivered contract, public API, or schema semantics change | Changes a decided contract, or forces another cell to change |
@@ -93,7 +98,7 @@ A cell often needs enabling work its plan did not list. Approve it and continue 
 | A plan amendment, not a new feature or cell | That class was denied before, or the work belongs to another cell's done-means |
 
 - Record `Scope +<what> (delegated, <date>)` in the cell brief and have the planner amend `plan.md`; the delta travels to the verifier — an unrecorded bump returns as **Extra**.
-- A class the user pre-authorized in `## Notes` is never asked again.
+- A class pre-authorized in `## Notes` is never re-decided.
 - A new outcome is a feature, not a bump; approval never widens the epic.
 - Two bumps on one cell mean the plan missed the work — re-plan, do not keep patching.
 

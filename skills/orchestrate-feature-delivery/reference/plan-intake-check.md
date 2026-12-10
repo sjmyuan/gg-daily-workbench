@@ -24,7 +24,7 @@ Backs the **planned** transition — the orchestrator's gate between a planner's
 |---|---|
 | **Pass** | Record **planned**; dispatch the executor |
 | **Fail** | Return the failed rows to the **planner** as an amendment of the same file; never dispatch |
-| **Fail twice on one plan** | Escalate to the user with both rows and the attempt trail |
+| **Fail twice on one plan** | Recovery rung 3: re-brief with both row sets and the corrected intake field, recorded in `## Notes`; a third fail → **blocked** with the trail |
 
 - A missing file is **failed**, never **planned**.
 - A gate narrowed, invented, or unratified is a row-2 fail — never a waiver.

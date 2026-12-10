@@ -20,7 +20,7 @@ Its plan is not a TDD change and never regenerates equivalent code.
 | "do what billing-service does", "reuse that module" | mechanical — `Source: copy` |
 | the result must *behave* differently | behavioral — a normal bug/feature rework |
 
-Ask for the ref when the request names no source; never infer the baseline.
+Name the ref from the record when the request does not — git history or the index supports exactly one baseline → use it and record `Assumption (user-accepted, unverified)`; none or several equally → stop **blocked**. Never guess a baseline.
 Prefer reverting commits over restoring a path when unrelated commits touched it.
 
 ## Source enum

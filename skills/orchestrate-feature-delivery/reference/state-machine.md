@@ -13,7 +13,7 @@ The delivery index is the single source of truth; **update-delivery-index** and 
 | **verified** | Independent verification gate passed; awaits merge |
 | **done** | PR merged (recorded head commit included) or user-confirmed |
 | **failed** | Agent error (reason recorded) |
-| **blocked** | Cannot proceed — an escalated decision, or a blocker with no next step; never a dependency or merge wait, never a cause the recovery ladder can clear |
+| **blocked** | Cannot proceed — a gap the record cannot settle, or a blocker with no next step; never a dependency or merge wait, never a cause the recovery ladder can clear |
 | **superseded** | Replaced by another cell's outcome, or a delivered cell the user declines to merge |
 
 ## Transitions
@@ -21,7 +21,7 @@ The delivery index is the single source of truth; **update-delivery-index** and 
 `unplanned → planned → in-progress → verified → done`, plus recoverable `failed` / `blocked`.
 
 - **in-progress** covers execution running or complete, not yet verified.
-- A recovered **failed** cell returns to **in-progress** on the recovery dispatch; escalation is what makes it **blocked**.
+- A recovered **failed** cell returns to **in-progress** on the recovery dispatch; a stop — a gap the record cannot settle — is what makes it **blocked**.
 - A cell waiting on a dependency's plan or merge keeps its own status — **blocked** is never a wait state.
 - **verified** requires the independent verification gate (**verify-cell**) to pass.
 - A **verified** cell that takes a pre-merge rework returns to **in-progress** and re-passes the gate.

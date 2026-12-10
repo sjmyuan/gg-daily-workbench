@@ -12,7 +12,7 @@ The user says: "We found an issue in the delivered checkout work — investigate
 - Affected cell: `order-service/F2` (done) · governing decision: `adr-wallet-01-payment-failure-handling.md` (payment failure handling)
 - **Triage (L3)**: the gateway assumption is invalid and compensating-failure **options must be compared** — one of the L3 triggers. A single decision tweak would be L2.
 - Focused spike scope: `adr-wallet-01-payment-failure-handling.md` only — the rest of the epic is not re-opened.
-- Skill-routing suggestion presented to the user before dispatch:
+- Skill routing decided and recorded, then dispatched — reported in the next update:
 
 | Step | Agent | Skill |
 |---|---|---|

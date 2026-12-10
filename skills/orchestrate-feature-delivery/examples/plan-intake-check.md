@@ -56,7 +56,7 @@ All six rows pass → record **planned** with the agent, branch, and plan locati
 | No file at the recorded path | **failed**, never **planned** — re-dispatch the planner |
 | Gate narrowed, invented, or unratified | Row-2 fail — never a waiver |
 | Row 6 contradicts the ADR | Blocks: nothing runs on a stale decision |
-| Two fails on the same plan | Escalate with both rows and the attempt trail — never a third round |
+| Two fails on the same plan | Recovery rung 3: re-brief with both row sets and the corrected intake field — never a third round on the same brief; a third fail stops **blocked** |
 
 ## 6. What the gate is not
 

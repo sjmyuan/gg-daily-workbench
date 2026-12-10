@@ -41,27 +41,19 @@ A sibling `rework-<date>.md` is planned and executed by the normal planner/execu
 
 ## Issue 4 — "Maybe our whole failure-handling approach is wrong across payment and wallet"
 
-**Intake gate — `clarify-request`, round 1.** Restatement: "In your words: the failure-handling decision may be wrong across payment and wallet.
+**Intake gate — `clarify-request`, admit-and-proceed.** Restatement: "In your words: the failure-handling decision may be wrong across payment and wallet.
 Inferred: (i) both services are in scope; (ii) a recorded decision is suspect, not the code."
+Both inferences have defensible readings, so each is admitted and carried, not asked:
 
-**Q1 · Scope · blocking** — "across payment and wallet" is one service or two.
-  A) Wallet only — one ADR, one rework
-  B) Both — two governed ADRs, a two-area delta spike
-Recommendation: B — the retry ADR governs wallet and the payment failure-handling ADR governs payment, and both share the same gap.
-Default if unanswered: none — blocking.
+- (i) Scope → **B — both services**: the retry ADR governs wallet and the payment failure-handling ADR governs payment, and both share the gap → `Assumption (user-accepted, unverified): both services in scope`
+- (ii) Goal → **A — incident-driven**: the retry miss surfaced the question; a design-only comparison follows if the evidence is thin → `Assumption (user-accepted, unverified): incident-driven`
 
-**Q2 · Goal · non-blocking** — an incident or a design concern.
-  A) Incident-driven — investigate the last failure first
-  B) Design-driven — compare approaches with no incident
-Recommendation: A — the retry miss surfaced the question; B follows if the evidence is thin.
-Default if unanswered: A.
-
-User: "Q2: A. Both services — yes."
-Gate state `ACCEPTED`; no assumption recorded.
+Gate state `ACCEPTED`; both assumptions travel in the spike brief and the next update.
+A reading the record could not support would stop (**blocked**) instead of asking.
 
 **Rung L3 — Spike, with a stated trigger.**
 
-Trigger: the gate confirmed **two decisions/areas** (payment failure handling and wallet retry) and the ask needs option evaluation.
+Trigger: the admitted scope assumption names **two decisions/areas** (payment failure handling and wallet retry) and the ask needs option evaluation.
 The orchestrator dispatches **spike-conductor** with a delta brief — original `scope.md`, both evidence docs, and the governing ADRs by path.
 
 **Answer**: The spike investigates only the delta and updates the affected ADR and solution section; unaffected findings are reused, not rebuilt.
@@ -75,5 +67,5 @@ The orchestrator dispatches **spike-conductor** with a delta brief — original 
 | 3 | L2 Decision | 1 | ADR update; rework cell follows |
 | 4 | L3 Spike | ≥3 | delta spike artifacts |
 
-**Checks**: Issue 4 was gated and its inference list shown before a rung was chosen.
+**Checks**: Issue 4 was gated and its inferences admitted before a rung was chosen.
 Its L3 trigger came from the answered scope, not the wording; every rung was stated with its justification; no artifact was written at L0/L1.

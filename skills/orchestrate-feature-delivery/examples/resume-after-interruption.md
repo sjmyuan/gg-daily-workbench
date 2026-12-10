@@ -11,7 +11,7 @@
 - `api-gateway/F3` — **failed** (compile errors; reason recorded)
 - `order-service/F4` — **unplanned** (wave 2, waits F2 + F3)
 - `api-gateway/F4` — **unplanned** (wave 2, waits F2 + F3)
-- **ADR currency**: confirmed with the user — no governing ADR changed since the last run.
+- **ADR currency**: assumed current from the record — no **code-analyst** return and no user report of drift; flagged in the resume report.
 
 ## 2. Resume decisions
 
@@ -48,4 +48,4 @@ F2 resumes at step 4; F3's execution follows the amendment under executor-B.
 
 ## 5. Reported to the user
 
-Resumed F2 from step 4 · skipped F1 (done) · amended F3's existing plan in place (no new plan file) · both F4 cells wait for F2 + F3. Completed work was never redone.
+Resumed F2 from step 4 · skipped F1 (done) · amended F3's existing plan in place (no new plan file) · both F4 cells wait for F2 + F3. Completed work was never redone; ADR currency assumed current — flag any changed decision.
