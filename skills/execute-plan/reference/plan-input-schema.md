@@ -21,6 +21,6 @@ A plan that arrives without the full `plan.md` header is completed before Step 1
 - **Exit gate step**: appended as the last step — every gate command runs locally, and its `Status` carries the receipt (commands, exit codes, counts).
 - **Scope Boundary**: absent → derive a minimal **May change** from the steps' objectives (per **check-scope-boundary**); a plan-level boundary is written when the request names one. The inferred boundary is shown to the user for one confirmation before Step 1; `Mode: delivery` records it under `## Open concerns` as `Assumption (user-accepted, unverified)` instead of asking.
 - **Goal**: the materialized `plan.md` title states the request's outcome — the goal every goal-triage judges against (see `run-validation-checkpoints`); a delivery cell's verifiable goal travels as `context.md` `## Done means`, passed by path.
-- **Baseline**: the gate commands run on the base before Step 1 (**verify-prerequisites**) — green, or red with named failures raised to the user.
+- **Baseline**: the plan's `**Baseline**` line carries a receipt (`green @ <sha>`, or inherited) or `pending`. A pending or stale receipt is proven before Step 1 per **verify-prerequisites** — green, or red with named failures raised to the user.
 
 A summarized plan that already carries its gate and boundary is materialized unchanged.

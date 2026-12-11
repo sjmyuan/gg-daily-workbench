@@ -4,6 +4,7 @@ Used by **amend-plan**, **plan-file-format**, and **plan-rubric**.
 
 ## Rule
 Change what has **not run** → amend the plan. Change what **has run** → sibling rework file.
+An amendment never adds a Prepare Environment step: the existing Step 1 and its `Baseline` receipt stand.
 
 ## Amend vs rework
 

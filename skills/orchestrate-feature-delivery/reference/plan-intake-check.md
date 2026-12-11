@@ -12,10 +12,10 @@ Backs the **planned** transition — the orchestrator's gate between a planner's
 | # | Check | A fail means |
 |---|---|---|
 | 1 | The file exists at the recorded path | There is no plan |
-| 2 | Header complete: `Type` (or `Mode` on a rework), `Branch`, `Test strategy`, `Gate` (three commands), `Autonomy` | The executor guesses commands or cadence |
+| 2 | Header complete: `Type` (or `Mode` on a rework), `Branch`, `Test strategy`, `Gate` (three commands), `Baseline`, `Autonomy` | The executor guesses commands or cadence |
 | 3 | `## Scope Boundary` carries `May change` + `Must not change`, behavior-based; `Protected zones` stated | The boundary is unenforceable |
 | 4 | `## Risk` names an assumption with the step that tests it, plus `Expected to break first` | Risk is unfalsifiable |
-| 5 | Step 1 = environment + baseline; last step = Exit gate; every step carries its six fields | The gate cannot go green |
+| 5 | Step 1 = environment with a `Baseline` receipt or its proof; last step = Exit gate; every step carries its six fields | The gate cannot go green |
 | 6 | The plan answers the brief's done-means and cites the governing ADR without contradicting it | Right work, wrong outcome |
 
 ## Verdicts

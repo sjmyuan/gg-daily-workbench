@@ -1,6 +1,6 @@
 ---
 name: execute-plan
-version: 3
+version: 5
 description: Execute structured development plans with progress tracking, validation, and recovery. Prefer the project's own equivalent when one exists. Use when executing, resuming, recovering, or reviewing an executed plan, a delivery cell, or a rework plan.
 ---
 
@@ -65,7 +65,7 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 1. Gate per **request-intake** before step 1.
 2. Locate or create the feature folder, resuming an existing plan or its active `rework.md`; ask resume-or-fresh only for ❌/🚫 steps, never a second folder. A 🔄 step at resume re-enters per **reference/step-tracking-format.md** — restore to the last checkpoint and re-run, or continue with a `Deviation:` note.
 3. Materialize steps and derive `context.md` per **plan-format** and **execution-conventions**; an ad-hoc plan gains its Gate line, gate step, and boundary per **reference/plan-input-schema.md** — the inferred boundary is confirmed with the user once before Step 1.
-4. Report one line per step — files, `Source`, validation; print the full list only at completion, a block, or on request. Only statuses, notes, and approved `⏭` change in `plan.md`.
+4. Report one line per step — files, `Source`, validation; print the full list only at completion, a block, or on request. Only statuses, notes, approved `⏭`, and a `pending` `Baseline` receipt change in `plan.md`.
 </track-plan>
 <execute-step>
 1. Mark 🔄, state the approach, and apply **check-scope-boundary**.
@@ -91,9 +91,9 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 Every plan carries a **green-only exit gate** — the plan is the contract, not the executor's discretion. Mirrors `plan-development-task`'s `reference/exit-gate.md`; rule changes sync both (pair inventory: its `reference/mirror-pairs.md`).
 1. **Autonomy**: tests per the plan's `**Autonomy**` line — `checkpoint` default; lint and type after changes.
 2. **Gate line**: `build=` · `test=` · `lint-type=`, evidence-backed, one per module — never narrowed; a request-named performance/security goal adds `bench=`/`audit=`; an ad-hoc plan's line is discovered per **plan-input-schema**; no evidence → ask.
-3. **Baseline** in Step 1: those commands on the base — green, or red with named failures fixed by a restore step or a ratified exclusion; failures named by the plan's `Excluded (goal-irrelevant)` line proceed and stay excluded at the gate.
-4. **Exit Gate step** last: commands run **locally** and exit 0 with zero failures beyond the plan's recorded exclusions; the receipt records commands, exit codes, counts. A red repaired in place commits as a follow-up bound to the failing step; the gate step stays `no-op`.
-5. **Red** → repair twice, then `❌`/`🚫` and ask; never `✅`. One verbatim re-run, both results recorded — still red is red; flaky exclusion via waiver only. **A subset, a skip, or a stale receipt is not a pass** — only a whole green gate counts.
+3. **Baseline** in Step 1: adopt the plan's `**Baseline**` receipt while its four keys hold — repo/module set, base sha, gate set, dependency/toolchain — else run those commands on the base. Green, or red with named failures fixed by a restore step or a ratified exclusion; failures named by the plan's `Excluded (goal-irrelevant)` line proceed and stay excluded at the gate.
+4. **Exit Gate step** last: adopt a full-gate receipt from an earlier step only on the same tree, command set, and full scope; otherwise commands run **locally** and exit 0 with zero failures beyond the plan's recorded exclusions. The receipt records commands, exit codes, counts — or `adopted from Step N` with the tree. A red repaired in place commits as a follow-up bound to the failing step; the gate step stays `no-op`.
+5. **Red** → repair twice, then `❌`/`🚫` and ask; never `✅`. One verbatim re-run, both results recorded — still red is red; flaky exclusion via waiver only. **A subset, a skip, a stale receipt, or an adoption whose tree moved is not a pass** — only a whole green gate counts.
 6. **Waiver** is the only escape: scope- and item-named, user-ratified, dated. Never abandon or defer the gate.
 </run-validation-checkpoints>
 <place-tests>
@@ -101,9 +101,9 @@ Every plan carries a **green-only exit gate** — the plan is the contract, not 
 2. Record the placement in `Status` and run the affected tests.
 </place-tests>
 <verify-prerequisites>
-1. Verify the feature branch — created only if the plan requires it and the user confirms name and base — then dependencies, toolchain, and the affected baseline.
+1. Verify the feature branch — created only if the plan requires it and the user confirms name and base — then dependencies and toolchain; resolve the baseline per **run-validation-checkpoints** step 3.
 2. Detect the comment style and record the policy plus one exemplar in the plan note.
-3. A failed check → stop and raise it. Record ready or blocked before step 1.
+3. A failed check → stop and raise it. Record ready or blocked before step 1; fill a `pending` `**Baseline**` receipt with the proven value.
 </verify-prerequisites>
 <commit-step>
 1. Identify this step's files with `git status` and `git diff`, verify the `Source` receipt, and stage only those files.
@@ -114,10 +114,10 @@ Every plan carries a **green-only exit gate** — the plan is the contract, not 
 1. Sweep your own diff against the plan's objectives and Scope Boundary — bounded to the changed files, no spec re-derivation.
 2. Run the full **review-code** pass only when standalone — no `Mode: delivery` in the brief. `Mode: delivery` means the independent **verify-cell** gate always follows, whatever the tier line says; a missing gate tier is reported back, never self-reviewed. Both is a duplicated cost.
 3. Per Blocker/Major: **check-scope-boundary** — inside the step's objective, fix and log the deviation; outside it, return `NEEDS_CONTEXT` for an amendment. Log 🟡/🟢 only.
-4. Re-run the **Exit gate** after the last fix; keep `plan.md` + `context.md` as the record.
+4. After the last fix the prior receipt is stale — re-run the **Exit gate** (adoption is unavailable once the tree changes); keep `plan.md` + `context.md` as the record.
 </review-post-execution>
 <request-push-approval>
-1. Confirm the **Exit gate** receipt matches the current head; stale or red → re-run or stop.
+1. Confirm the **Exit gate** receipt matches the current tree; stale or red → re-run or stop.
 2. Summarize branch, commits, and distance from base; past a few commits, brief first — a route over the 2–3 riskiest commits, one prediction, one check.
 3. Ask "Push branch [name] to remote?" and wait; a decline leaves it local. `Mode: delivery` with `Push: batched` returns the branch and commits without asking; the orchestrator batches approval. A PR request → apply **reference/open-pull-request.md** after the push; its reference goes in `## Execution`.
 </request-push-approval>

@@ -15,6 +15,7 @@ Request: *"CSV export drops the last row when the file has no trailing newline."
 **Branch**: `fix-csv-export` off `main`
 **Test strategy**: test-first — a correctness bug needs a test.
 **Gate**: build=`mvn -q compile` · test=`mvn test` · lint-type=`mvn checkstyle:check`
+**Baseline**: pending — Step 1 proves it
 **Autonomy**: stepwise — run the whole suite after every step (over-testing; the strong variant below is cheaper).
 
 ## Scope Boundary
@@ -60,6 +61,7 @@ Request: *"CSV export drops the last row when the file has no trailing newline."
 **Branch**: `fix-csv-export` off `main`
 **Test strategy**: test-first — the break is a data-loss assertion on a plain string input; no benchmark needed.
 **Gate**: build=`mvn -q compile` · test=`mvn test` · lint-type=`mvn checkstyle:check` — `pom.xml:112`
+**Baseline**: pending — Step 1 proves it
 **Autonomy**: checkpoint — affected tests per step; the full suite at the exit gate.
 
 ## Scope Boundary

@@ -22,6 +22,7 @@ The single-repo workspace has no docs home or convention, so **resolve-artifact-
 **Branch**: `fix-null-pointer` off `main`
 **Test strategy**: test-first — a crash path needs a reproducing failing test.
 **Gate**: build=`./mvnw compile` · test=`./mvnw test` · lint-type=`./mvnw checkstyle:check` — `pom.xml:41`
+**Baseline**: pending — Step 1 proves it
 **Autonomy**: checkpoint — the suite is cheap at milestones; the build runs after each change.
 
 ## Scope Boundary
@@ -56,7 +57,7 @@ The single-repo workspace has no docs home or convention, so **resolve-artifact-
 **Objective**: Prove the build, full suite, and static checks are green.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
 **Validation**: `./mvnw compile` && `./mvnw test` && `./mvnw checkstyle:check` — all exit 0, zero failures.
 **Status**: ⏳ Pending
 ```

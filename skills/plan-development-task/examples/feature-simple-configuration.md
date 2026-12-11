@@ -29,6 +29,7 @@ Keywords "add", "configurable" → **Feature** (new configuration capability). *
 **Branch**: `configurable-retry-settings` off `main`
 **Test strategy**: type/config-only — configuration-only change; the suite plus a startup check is the proof.
 **Gate**: build=`./mvnw compile` · test=`./mvnw test` · lint-type=`./mvnw checkstyle:check` — `pom.xml:53`
+**Baseline**: pending — Step 1 proves it
 **Autonomy**: auto — config-only; the startup check is cheap enough at every step.
 
 ## Scope Boundary
@@ -63,7 +64,7 @@ Keywords "add", "configurable" → **Feature** (new configuration capability). *
 **Objective**: Prove the build, full suite, and static checks are green.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
 **Validation**: `./mvnw compile` && `./mvnw test` && `./mvnw checkstyle:check` — all exit 0, zero failures.
 **Status**: ⏳ Pending
 ```

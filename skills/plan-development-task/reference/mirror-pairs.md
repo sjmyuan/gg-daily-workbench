@@ -8,7 +8,7 @@ Inventory of doctrine mirrored between `plan-development-task` and `execute-plan
 |---|---|---|---|
 | Provenance | `provenance-first.md` | `provenance-proof.md` | Source table, ladder, proof commands, defaults |
 | Scope boundary | `scope-boundary.md` | `scope-boundary-check.md` | Materiality test, incidental list, zone semantics |
-| Exit gate | `exit-gate.md` | `run-validation-checkpoints` (SKILL.md) | Gate line, baseline, no-narrowing, waiver, flaky re-run, repair-commit rule |
+| Exit gate | `exit-gate.md` | `run-validation-checkpoints` (SKILL.md) | Gate line, baseline receipt and invalidation, same-tree adoption, no-narrowing, waiver, flaky re-run, repair-commit rule |
 | Step format | `plan-file-format.md` | `step-tracking-format.md` | Six fields, order, status semantics, frozen `Implementation` |
 | TDD loop | `tdd-guardrails.md` (Iron Law section) | `execute-step` (SKILL.md) | Three-beat loop, fold-not-drop, skip justification, behavior change → new unit |
 | Writing style | `writing-style.md` | `writing-style.md` | BLUF rule, core caps, banned phrases |

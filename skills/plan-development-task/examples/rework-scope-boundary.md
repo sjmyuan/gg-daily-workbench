@@ -42,6 +42,7 @@ The original `plan.md` is never modified; the rework inherits the original bound
 **Test strategy**: test-first — a wrong-credential retry needs a failing test that pins it.
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
 **Gate**: inherited from `plan.md` — build=`./mvnw -q compile` · test=`./mvnw test` · lint-type=`./mvnw spotless:check`
+**Baseline**: green @ `9c1e40a` (inherited from `plan.md`)
 **Autonomy**: inherited `checkpoint` — the delta's test per step; the full suite before merge.
 
 ## Scope Boundary
@@ -90,7 +91,7 @@ The original `plan.md` is never modified; the rework inherits the original bound
 **Objective**: Prove the build, full suite, and static checks are green.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
 **Validation**: `./mvnw -q compile` && `./mvnw test` && `./mvnw spotless:check` — all exit 0, zero failures.
 **Status**: ⏳ Pending
 ```
@@ -102,4 +103,5 @@ The original `plan.md` is never modified; the rework inherits the original bound
 - [x] Material change detected against the original **Must not change**
 - [x] User ratified the boundary extension before the file was written
 - [x] Rework uses the same step block as a plan, numbered from 1
+- [x] No Prepare Environment step — the baseline receipt is inherited
 - [x] `plan.md` untouched; one manifest row added

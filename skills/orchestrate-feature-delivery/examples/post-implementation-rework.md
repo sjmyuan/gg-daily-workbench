@@ -51,6 +51,7 @@ New **Wave 3**: `F2-r1` (after F2 merged). The rework traces to the revised `adr
 **Test strategy**: inherited from `plan.md` — test-first for the delta.
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
 **Gate**: inherited from `plan.md`
+**Baseline**: pending — proved before Step 1 (post-merge base)
 **Autonomy**: inherited `checkpoint`
 
 ## Scope Boundary
@@ -106,7 +107,7 @@ New **Wave 3**: `F2-r1` (after F2 merged). The rework traces to the revised `adr
 **Objective**: Prove the build, full suite, and static checks are green.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
 **Validation**: Every gate command exits 0, zero failures.
 **Status**: ⏳ Pending
 ```

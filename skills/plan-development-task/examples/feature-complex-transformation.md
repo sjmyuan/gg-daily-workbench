@@ -31,6 +31,7 @@ Keywords "transform", "reject invalid" → **Feature** (new behavior). *User con
 **Branch**: `localized-attributes` off `main`
 **Test strategy**: test-first — transformer and resolver share fixtures, so one unit can cover both.
 **Gate**: build=`mvn -q compile` · test=`mvn test` · lint-type=`mvn spotless:check checkstyle:check` — `pom.xml:88`
+**Baseline**: pending — Step 1 proves it
 **Autonomy**: checkpoint — affected tests per step; the full suite at the exit gate.
 
 ## Scope Boundary
@@ -84,7 +85,7 @@ Keywords "transform", "reject invalid" → **Feature** (new behavior). *User con
 **Objective**: Prove the build, full suite, and static checks are green.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
 **Validation**: `mvn -q compile` && `mvn test` && `mvn spotless:check checkstyle:check` — all exit 0, zero failures.
 **Status**: ⏳ Pending
 ```

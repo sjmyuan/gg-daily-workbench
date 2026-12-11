@@ -30,6 +30,7 @@ Keywords "split", "too big" → **Refactor** (internal restructuring, no new beh
 **Branch**: `split-data-imported-handler` off `main`
 **Test strategy**: characterization-first — existing tests prove behavior is preserved; add characterization only where coverage is missing.
 **Gate**: build=`mvn -q compile` · test=`mvn test` · lint-type=`mvn spotless:check checkstyle:check` — `pom.xml:88`
+**Baseline**: pending — Step 1 proves it
 **Autonomy**: checkpoint — characterization at each step; the full suite at the exit gate.
 
 ## Scope Boundary
@@ -96,7 +97,7 @@ Keywords "split", "too big" → **Refactor** (internal restructuring, no new beh
 **Objective**: Prove the build, full suite, and static checks are green.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
 **Validation**: `mvn -q compile` && `mvn test` && `mvn spotless:check checkstyle:check` — all exit 0, zero failures.
 **Status**: ⏳ Pending
 ```

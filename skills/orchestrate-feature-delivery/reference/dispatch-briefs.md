@@ -58,7 +58,7 @@ An item enters only if it can change this unit's next action. In order:
 ## Self-locating brief
 
 - **Absolute paths** for every artifact the callee must open: the feature folder, `plan.md`, the active `rework.md` (post-merge: `rework-<date>.md`), `context.md` when present, governing ADR, solution-doc section, the index when cited.
-- **Repo root, base ref, branch, conventions digest** — the digest (branch rule, gate commands, test invocation) comes from the index `## Repos` row once filled; the executor must not re-detect the epic folder, the branch, or a filled convention; the planner must not search for the feature folder.
+- **Repo root, base ref, branch, conventions digest** — the digest (branch rule, gate commands, test invocation, baseline receipt) comes from the index `## Repos` row once filled; the executor must not re-detect the epic folder, the branch, or a filled convention; the planner must not search for the feature folder.
 - **`Mode: delivery`** — every dispatched planner and executor carries it. It forbids the interactive ritual: no user question, no plan quiz, no ratification pause, no per-cell push prompt. A planner persists and returns the path with its three-line risk report; an executor returns the branch and commit range. A question the record cannot settle returns as `NEEDS_CONTEXT` with options — never blocks on the user.
 - A sub-agent searching the filesystem for its inputs or re-detecting the repo's conventions is a brief defect, not agent behaviour — verify every hard path exists on disk before dispatch; a missing path stops the dispatch, it never becomes the callee's search task.
 
@@ -80,6 +80,7 @@ A brief carrying these fields **is** the gate result: the agent adopts them, ask
 - **Dependencies travel as contract surface**: interfaces, exported types, endpoints, PR reference, merge state — as a digest. Never the dependency's implementation.
 - **Same-wave siblings** receive the agreed stubs and interface names (contract-first), not each other's code.
 - **A rework** receives the charter by path plus the prior findings **inline**; implemented steps are never re-read.
+- **A same-repo cell on the same base sha** receives the repo row's baseline receipt; a different base sha receives `none` — never a receipt with a foreign key.
 - **A resumed cell** receives the index state, the active plan/rework path, and what was completed — never a from-scratch brief.
 
 ## Completeness check before dispatch
@@ -95,3 +96,4 @@ Run on every brief; a failed hard field stops the dispatch:
 - A repair dispatch states `Fix class: mechanical` and carries the labelled findings inline; a design round names the `rework.md` path.
 - The resolved agent, its role skill, and the model are named — a default agent standing in for a role never arrives unlabeled.
 - Any dependency that is planned or done carries its contract surface.
+- A planner or executor brief states `Baseline: <receipt>` when the base sha matches the repo row, else `Baseline: none` — an absent field becomes the planner's guess.

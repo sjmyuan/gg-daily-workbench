@@ -10,10 +10,10 @@ Planner D returns `deliveries/wallet-migration/order-service/order-wallet-integr
 | # | Check | Verdict | Evidence |
 |---|---|---|---|
 | 1 | File exists at the recorded path | pass | `.../order-wallet-integration/plan.md` |
-| 2 | Header complete: `Type`, `Branch`, `Test strategy`, `Gate` (three commands), `Autonomy` | **fail** | `Gate` names build and test only — `lint-type` is missing |
+| 2 | Header complete: `Type`, `Branch`, `Test strategy`, `Gate` (three commands), `Baseline`, `Autonomy` | **fail** | `Gate` names build and test only — `lint-type` is missing |
 | 3 | `## Scope Boundary` carries `May change` + `Must not change`; `Protected zones` stated | pass | `Protected zones: none added` |
 | 4 | `## Risk` names an assumption with the step that tests it, plus `Expected to break first` | pass | "F3's route table may drop the wallet header → step 4" |
-| 5 | Step 1 = environment + baseline; last step = Exit gate; six fields per step | **fail** | step 3 has no `Source`; the last step is titled `Step 6: Final review` |
+| 5 | Step 1 = environment with a `Baseline` receipt or proof; last step = Exit gate; six fields per step | **fail** | step 3 has no `Source`; the last step is titled `Step 6: Final review` |
 | 6 | Answers the brief's done-means and cites the governing ADR without contradicting it | pass | cites `adr-wallet-01`; no contract change proposed |
 
 The approach — unit shape, order, how the client is stubbed — is the planner's. This read only asks whether the contract is complete.

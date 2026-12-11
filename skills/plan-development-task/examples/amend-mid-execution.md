@@ -77,3 +77,4 @@ Step 4 remains visible as `⏭` so the decision is auditable.
 - [x] New step inserted with a letter suffix; nothing renumbered
 - [x] Obsolete step marked `⏭` with a reason, not deleted
 - [x] One `## Amendments` row recorded; boundary tightened only
+- [x] No Prepare Environment step added; the `Baseline` receipt stands

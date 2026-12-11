@@ -124,7 +124,7 @@ Applying **commit-step**: committed `docs: describe the validation layer`.
 **Objective**: Prove the build, full suite, and static checks are green.
 **Files**: none
 **Source**: no-op · n/a · n/a
-**Implementation**: Run every gate command on the final tree; repair reds in place.
+**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
 **Validation**: `mvn -q compile` && `mvn test` && `mvn checkstyle:check` — all exit 0, zero failures.
 **Status**: ✅ Completed — `build=0 · test=202 passed, 0 failed · lint=0`
 

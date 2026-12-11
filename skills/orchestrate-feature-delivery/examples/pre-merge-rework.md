@@ -29,6 +29,7 @@ Same shape as `examples/post-implementation-rework.md` §4, with these differenc
 **Test strategy**: inherited from `plan.md`
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
 **Gate**: inherited from `plan.md`
+**Baseline**: inherited — green @ `9c1e40a` from `plan.md`
 **Autonomy**: inherited from `plan.md`
 **Gate findings**: F-1 design — timeout maps to the wrong error code
 

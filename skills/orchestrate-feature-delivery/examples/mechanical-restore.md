@@ -34,6 +34,7 @@ Post-merge, so a new sibling `rework-2026-09-02.md`; `plan.md` stays frozen. `So
 **Test strategy**: none (mechanical) — equality, not new behavior
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
 **Gate**: inherited from `plan.md`
+**Baseline**: pending — proved before Step 1 (post-merge base)
 **Autonomy**: `checkpoint`
 
 ## Scope Boundary
@@ -50,15 +51,14 @@ Post-merge, so a new sibling `rework-2026-09-02.md`; `plan.md` stays frozen. `So
 
 ## Risk
 - A retry commit may also carry a ledger fix → split the revert per commit
-- **Expected to break first**: step 2 — a conflict in `RetryPolicy.java`
+- **Expected to break first**: step 1 — a conflict in `RetryPolicy.java`
 
 ## Steps
-1. Prepare environment — branch off `main`, confirm a clean tree.
-2. Revert the retry commits — `git revert -n c9a1f20 d4e5f6a`, then the equality diff (port · `b7e2c10` · path-limited equality).
-3. Exit gate — every gate command exits 0.
+1. Revert the retry commits — `git revert -n c9a1f20 d4e5f6a`, then the equality diff (port · `b7e2c10` · path-limited equality).
+2. Exit gate — every gate command exits 0.
 ```
 
-*(Steps abridged — each becomes a full six-field block per **plan-file-format**.)*
+*(Steps abridged — each becomes a full six-field block per **plan-file-format**. Branch and baseline are not steps: `verify-prerequisites` creates the branch off `main`, confirms a clean tree, and fills the pending receipt.)*
 
 - `Ref` is the pinned SHA `b7e2c10` (F2's base in `plan.md`), never `main`: a branch moves, so the target state would drift.
 - The equality diff is **path-limited**, so reverting the retry commits leaves the ledger F2 delivered intact.
