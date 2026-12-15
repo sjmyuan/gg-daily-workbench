@@ -40,7 +40,7 @@ Never incidental: a behavior change, a protected-zone edit, a deleted test, a de
 ## Defensive changes
 A guard, validation, retry, timeout, or fallback is a behavior change: it makes something fail, block, or retry that previously did not. It sits under **May change** like any other change.
 
-- **Baseline = the surrounding code's rigor.** Raise it only when the request names the case.
+- **Rigor baseline = the surrounding code's rigor.** Raise it only when the request names the case.
 - **Name the trigger.** Each new branch names the production input or event that reaches it. No reachable trigger → no branch, no test.
 - **Inherited gaps stay open.** A case the current code never handled and the request does not name is one line under `## Risk` as an accepted gap — never a step.
 

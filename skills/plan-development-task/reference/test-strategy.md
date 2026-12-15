@@ -40,4 +40,4 @@ No template fixes the step count; the plan decides.
 | "Write tests" is the plan's only test statement | No proof is named | Name the test that catches the break, per **test-quality** |
 | A step restates its own phase ("confirm RED") | The step buys no verdict | Fold it into the test or implement step's `Validation` |
 | Test-first claimed, but no step watches a failure | The law was waived silently | Restore the failing run, or record why not |
-| Ten steps for a one-line change | Phase-shaped planning | Three units at most: prove, fix, gate |
+| Ten steps for a one-line change | Phase-shaped planning | Three units at most: prove, fix, clean up |

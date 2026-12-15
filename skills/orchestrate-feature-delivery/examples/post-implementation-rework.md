@@ -32,7 +32,7 @@ The user says: "We found an issue in the delivered checkout work — investigate
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| order-service/F2 | 1234-f2-wallet | #42 (merged) | d4e5f6a | done | code-reviewer-A | deliveries/wallet-migration/order-service/wallet-service/ |
+| order-service/F2 | 1234-f2-wallet | #42 (merged) | d4e5f6a | done | executor-B | deliveries/wallet-migration/order-service/wallet-service/ |
 | order-service/F2-r1 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/wallet-service/rework-2026-08-08.md |
 
 The index records state + pointers: F2 stays **done** with its branch and merged PR, and the Features table records `Rework of: F2` for `F2-r1`.
@@ -50,8 +50,6 @@ New **Wave 3**: `F2-r1` (after F2 merged). The rework traces to the revised `adr
 **Branch**: `rework-f2r1-compensating-transactions` off `main`
 **Test strategy**: inherited from `plan.md` — test-first for the delta.
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
-**Gate**: inherited from `plan.md`
-**Baseline**: pending — proved before Step 1 (post-merge base)
 **Autonomy**: inherited `checkpoint`
 
 ## Scope Boundary
@@ -102,17 +100,9 @@ New **Wave 3**: `F2-r1` (after F2 merged). The rework traces to the revised `adr
 **Implementation**: Classify partial failures as compensable instead of retryable.
 **Validation**: Gateway test passes; existing gateway tests green.
 **Status**: ⏳ Pending
-
-### Step 5: Exit gate ⏳
-**Objective**: Prove the build, full suite, and static checks are green.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
-**Validation**: Every gate command exits 0, zero failures.
-**Status**: ⏳ Pending
 ```
 
-The rework file carries only the delta and opens per **plan-development-task**'s rework convention — mode, cell, branch, ADR focus, inherited gate, Scope Boundary, Done means, Risk, then the delta steps.
+The rework file carries only the delta and opens per **plan-development-task**'s rework convention — mode, cell, branch, ADR focus, test strategy, Scope Boundary, Done means, Risk, then the delta steps.
 It inherits the cell's charter (`Why`, `Must hold`, `Pointers`) by reference and never creates a second `context.md`.
 
 `context.md` gains a `## Reworks` manifest row:

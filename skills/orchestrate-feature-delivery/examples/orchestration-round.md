@@ -12,7 +12,7 @@
 
 ## 2. Dispatch — Phase 1 (planners only)
 
-> **Roles resolved once**: planner → `planner`, executor → `executor`, verifier → `code-reviewer`. No project agent matches these roles in this epic; one that did would win and carry the role skill in its brief.
+> **Roles resolved once**: planner → `planner`, executor → `executor`. No project agent matches these roles in this epic; one that did would win and carry the role skill in its brief.
 > Labels like **Planner A** are sessions of the resolved agent, not separate agents.
 
 - **Planner A** → plan `shared-contracts/F1` (plan-development-task)
@@ -30,7 +30,7 @@
       consumer call sites in order-service · done criteria: solution §3 contract satisfied
     Branch convention (inline): <ticket>-<slug> in this repo · base: main
     Gating (inline): wave 1 cells wait on F1's contract; no conflict constraint
-    Mode: delivery · Gate tier: Full (delivers a contract) · Push: batched
+    Mode: delivery · Push: batched
     ```
   - The planner starts from the decided contract instead of re-reading the ADR, the evidence doc, and the repo.
 
@@ -38,7 +38,7 @@
 
 > **Plan-first gate**: no executor may touch `F1` until Planner A's `plan.md` exists and passes **plan-intake-check**. The gate forbids the reverse order — never implement first and back-fill a plan.
 
-## 3. Verify the gate + update index
+## 3. Verify the plan intake + update index
 
 - Planner A returns: `deliveries/wallet-migration/shared-contracts/wallet-contracts/plan.md` exists and passes **plan-intake-check** (six rows) → `F1` turns **planned**.
 
@@ -66,17 +66,16 @@ F1 is the first cell in `shared-contracts`, so the orchestrator appends that rep
 | Executor A asks whether the envelope version may bump | **1 Answer** | Solution-doc §3 fixes the contract as additive; reply with the digest and let it continue — no re-plan, no user |
 | Planner B searched the repo for F1's envelope contract surface | **3 Re-brief** | The brief omitted F1's dependency digest; send the contract surface and base ref back; Planner B keeps its drafted plan |
 | Executor A cannot locate the envelope codegen entry point | **2 Do** | The orchestrator greps for it — one bounded read — and replies with `file:line`; Executor A resumes at the failed step. A repo-wide hunt would be dispatched instead |
-| Executor A needs a serializer helper beside the planned DTOs | **Delegated** (not a rung) | Enabling, additive, same repo and ADR — approve; the planner amends `plan.md` and the delta joins the verifier brief |
+| Executor A needs a serializer helper beside the planned DTOs | **Delegated** (not a rung) | Enabling, additive, same repo and ADR — approve; the planner amends `plan.md` and the delta joins the executor's brief |
 | Planner C asks to fold the ledger migration into F3 | **Decide** | It widens F3's scope and agreed done means — decline with the reason, record it in `## Notes`, and report in the next update; only if F3 could not proceed without it would the cell stop **blocked** |
 
 No rung restarted a cell or re-ran a completed step; the helper was recorded as `Scope +serializer helper (delegated)` and the scope ask was declined per the no-widening mandate — no user interrupt.
 Status-changing recoveries were recorded in `## Notes` as `<cell> — <cause> → <rung>`.
 
-## 5. Verify the gate
+## 5. Execution completes → record the handoff
 
-F1's execution completes → the orchestrator applies **verify-cell**: F1 delivers a contract, so the tier is **Full**. A fresh **code-reviewer** gets the recorded range, `plan.md`, `context.md`, the governing ADR, the cell digest, and the tier.
-It returns spec, trust, and quality verdicts with one merge recommendation.
-F1 advances to **verified** (see **examples/cell-verification-gate.md**). Never mark a cell **done** without this gate.
+Executor A returns F1: every step ✅ or ⏭, `context.md` `## Execution` carries the latest handoff — status, commit range, PR reference, one-line validation summary, one-line self-check.
+The index records the head commit and PR; F1 stays **in-progress** until the PR merges. There is no separate review stage.
 
 ## 6. Push approval + merge + update index
 
@@ -84,7 +83,7 @@ Per **delivery-layout**'s branch conventions, the executor returns the branch un
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| shared-contracts/F1 | 1234-f1-contracts | #1 | a1b2c3d | **done** | code-reviewer-A | deliveries/wallet-migration/shared-contracts/wallet-contracts/ |
+| shared-contracts/F1 | 1234-f1-contracts | #1 | a1b2c3d | **done** | executor-A | deliveries/wallet-migration/shared-contracts/wallet-contracts/ |
 | order-service/F2 | 1234-f2-wallet | — | — | **planned** | planner-B | deliveries/wallet-migration/order-service/wallet-service/ |
 | api-gateway/F3 | 1234-f3-gateway | — | — | **planned** | planner-C | deliveries/wallet-migration/api-gateway/wallet-api-gateway/ |
 | order-service/F4 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/order-wallet-integration/ |
@@ -92,5 +91,5 @@ Per **delivery-layout**'s branch conventions, the executor returns the branch un
 
 ## 7. Next actions
 
-Verify F2 + F3 plan files, then execute both in parallel (develop-ready, no conflict); apply **verify-cell** to each on completion. With F1 **done**, F2 and F3 are no longer merge-blocked — each becomes merge-ready on passing **verify-cell**.
+Verify F2 + F3 plan files, then execute both in parallel (develop-ready, no conflict); record each handoff as it returns. With F1 **done**, F2 and F3 are no longer merge-blocked — each becomes merge-ready once its handoff is recorded.
 F4 cells remain wave-2 until F2 + F3 merge. All status changes landed in the index before the next round was dispatched.

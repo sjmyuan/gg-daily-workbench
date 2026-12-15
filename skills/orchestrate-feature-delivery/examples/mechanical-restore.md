@@ -33,8 +33,6 @@ Post-merge, so a new sibling `rework-2026-09-02.md`; `plan.md` stays frozen. `So
 **Branch**: `1234-f2r2-revert-retries` off `main`
 **Test strategy**: none (mechanical) — equality, not new behavior
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
-**Gate**: inherited from `plan.md`
-**Baseline**: pending — proved before Step 1 (post-merge base)
 **Autonomy**: `checkpoint`
 
 ## Scope Boundary
@@ -47,7 +45,6 @@ Post-merge, so a new sibling `rework-2026-09-02.md`; `plan.md` stays frozen. `So
 | Criterion | Verification | Pass rule |
 |---|---|---|
 | Retry paths equal `b7e2c10` | `git diff --exit-code b7e2c10 -- <paths>` | empty |
-| Build, suite, static checks green | Exit gate | every command exits 0 |
 
 ## Risk
 - A retry commit may also carry a ledger fix → split the revert per commit
@@ -55,23 +52,22 @@ Post-merge, so a new sibling `rework-2026-09-02.md`; `plan.md` stays frozen. `So
 
 ## Steps
 1. Revert the retry commits — `git revert -n c9a1f20 d4e5f6a`, then the equality diff (port · `b7e2c10` · path-limited equality).
-2. Exit gate — every gate command exits 0.
 ```
 
-*(Steps abridged — each becomes a full six-field block per **plan-file-format**. Branch and baseline are not steps: `verify-prerequisites` creates the branch off `main`, confirms a clean tree, and fills the pending receipt.)*
+*(Steps abridged — each becomes a full six-field block per **plan-file-format**. Branch is not a step: `verify-prerequisites` creates the branch off `main` and confirms a clean tree.)*
 
 - `Ref` is the pinned SHA `b7e2c10` (F2's base in `plan.md`), never `main`: a branch moves, so the target state would drift.
 - The equality diff is **path-limited**, so reverting the retry commits leaves the ledger F2 delivered intact.
 
-## 4. Execute, gate, record
+## 4. Execute and record
 
-- **Executor** runs only `rework-2026-09-02.md` on `1234-f2r2-revert-retries`, records the equality proof and the receipt in `## Execution`; original steps are never re-run.
-- **verify-cell** still runs — tier **Full**, because the diff restores a contract F4 consumes. "It is only a revert" is not a waiver.
+- **Executor** runs only `rework-2026-09-02.md` on `1234-f2r2-revert-retries`, records the equality proof and validation summary in `## Execution`; original steps are never re-run.
+- The rework PR carries the restored contract F4 consumes — "it is only a revert" does not shorten its review or its validation.
 - Index: `F2-r2` in a new wave with `Rework of: F2-r1`; `F2` stays **done**.
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| order-service/F2 | 1234-f2-wallet | #42 (merged) | d4e5f6a | done | code-reviewer-A | deliveries/wallet-migration/order-service/wallet-service/ |
+| order-service/F2 | 1234-f2-wallet | #42 (merged) | d4e5f6a | done | executor-B | deliveries/wallet-migration/order-service/wallet-service/ |
 | order-service/F2-r2 | 1234-f2r2-revert-retries | — | — | unplanned | — | deliveries/wallet-migration/order-service/wallet-service/rework-2026-09-02.md |
 
 ## 5. What keeps it mechanical
@@ -79,4 +75,4 @@ Post-merge, so a new sibling `rework-2026-09-02.md`; `plan.md` stays frozen. `So
 - **No regenerated code**: the plan names a git operation and an equality proof, never "re-implement the old retry".
 - **No refactor after restore**: the result must equal the ref; tidying it leaves the ref and becomes behavioral work.
 - **No moving ref**: `main` is rejected as `Ref`; the pinned SHA is the contract.
-- **No skipped validation for `no-op`**: "leave the ledger alone" still runs the receipt and the tests.
+- **No skipped validation for `no-op`**: "leave the ledger alone" still runs the step's validation and the tests.

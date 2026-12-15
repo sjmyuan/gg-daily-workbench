@@ -12,7 +12,7 @@
 3. Add integration test
 4. Update error handling documentation
 
-The request is ad-hoc, so the plan is materialized per **plan-input-schema**: gate line discovered from `pom.xml`, and `### Step 5: Exit gate` appended as the last step.
+The request is ad-hoc, so the plan is materialized per **plan-input-schema**: step blocks and a derived Scope Boundary; no environment or exit-gate step.
 
 ```markdown
 ## Scope Boundary
@@ -95,20 +95,11 @@ import com.example.application.domain.exceptions.InvalidDataEventException;
 **Validation**: Documentation is clear and accurate
 **Status**: ✅ Completed · commit `m2n3o4p5`
 
-### Step 5: Exit gate ✅
-
-**Objective**: Prove the build, full suite, and static checks are green.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
-**Validation**: `mvn -q compile` && `mvn test` && `mvn checkstyle:check` — all exit 0, zero failures.
-**Status**: ✅ Completed — `build=0 · test=172 passed, 0 failed · lint=0`
-
 ## Final Plan Status
-**Status**: Step 1 ✅ · Step 2 ✅ (recovered) · Step 3 ✅ · Step 4 ✅ · Step 5 ✅
+**Status**: Step 1 ✅ · Step 2 ✅ (recovered) · Step 3 ✅ · Step 4 ✅
 
 ## Completion Summary
-✅ All 5 steps completed successfully. Step 2 failed ❌ (missing exception class), root cause analyzed, recovery fix applied within scope, step retried ✅; the Exit gate receipt is green.
+✅ All 4 steps completed successfully. Step 2 failed ❌ (missing exception class), root cause analyzed, recovery fix applied within scope, step retried ✅; each step's local validation is recorded.
 
 **Files Changed**:
 - Created: 2 (`InvalidDataEventException.java`, `DataTransformationIntegrationTest.java`)

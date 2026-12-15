@@ -9,14 +9,14 @@ The index records **state only** — the rework cell + plan pointer; details liv
 | Mode | When | Handling |
 |---|---|---|
 | **Post-merge** | cell **done** (merged) | focused spike (**conduct-spike**) + ADR / solution-doc updates; new rework feature (e.g. `F2-r1`) in a new wave |
-| **Pre-merge** | cell **in-progress** or **verified**, unmerged | spike + ADR / solution-doc updates only if the issue challenges the ADR decision; rework stays on the same cell — rework steps merge with the original work |
+| **Pre-merge** | cell **in-progress**, unmerged | spike + ADR / solution-doc updates only if the issue challenges the ADR decision; rework stays on the same cell — rework steps merge with the original work |
 
-- **Rework scope**: the file carries only the delta and opens per **plan-development-task**'s rework convention — mode, cell, branch, ADR focus, inherited gate,
+- **Rework scope**: the file carries only the delta and opens per **plan-development-task**'s rework convention — mode, cell, branch, ADR focus, inherited test strategy,
   then its own Scope Boundary, Done means, and delta steps.
   It inherits `context.md` **Must hold** / **Pointers** by reference and never creates a second `context.md`.
 - **Rework lineage**: `F2-r1` reworks `F2`; `F2-r2` reworks `F2-r1`; `Rework of:` names it. Post-merge files key by date — same-day collision suffix `-2`, `-3`; a pre-merge round reuses `rework.md`.
   The `## Reworks` manifest is the canonical chain, one row per rework round; git keeps the rounds a pre-merge file overwrote.
-- A **design** verification-gate finding (**verify-cell**) is a **pre-merge** rework trigger while the cell is **in-progress**; the planner writes the sibling `rework.md` — the index tracks status only. A **mechanical** finding — after **verification-gate**'s goal triage routes it to a round — is a gate repair: the executor fixes it in place and records it, no rework file.
+- An issue in an unmerged cell — from the user or a review — is a **pre-merge** rework trigger while the cell is **in-progress**; the planner writes the sibling `rework.md` — the index tracks status only. A trivial fix inside the boundary still goes through the planner's rework file or an amendment, never an unrecorded executor edit.
 - **Dispatched briefs**: the focused-spike / rework briefs carry the affected cell (repo + feature), the governing ADR path + decision digest, the surfaced issue (inline),
   a digest of the evidence covering it, and the spike references.
   Never re-scope the whole epic (see **reference/dispatch-briefs.md**).

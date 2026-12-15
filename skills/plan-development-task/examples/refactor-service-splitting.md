@@ -29,9 +29,7 @@ Keywords "split", "too big" → **Refactor** (internal restructuring, no new beh
 **Type**: refactor
 **Branch**: `split-data-imported-handler` off `main`
 **Test strategy**: characterization-first — existing tests prove behavior is preserved; add characterization only where coverage is missing.
-**Gate**: build=`mvn -q compile` · test=`mvn test` · lint-type=`mvn spotless:check checkstyle:check` — `pom.xml:88`
-**Baseline**: pending — Step 1 proves it
-**Autonomy**: checkpoint — characterization at each step; the full suite at the exit gate.
+**Autonomy**: checkpoint — characterization at each step.
 
 ## Scope Boundary
 **May change**: internal structure of `DataImportedHandler` (decomposition into two services)
@@ -40,20 +38,12 @@ Keywords "split", "too big" → **Refactor** (internal restructuring, no new beh
 **Protected zones**: none added
 
 ## Risk
-- Category mapping holds no hidden state → Step 2 pins it by characterization; fallback: extract the state first.
-- **Expected to break first**: Step 3 — the split may move a transaction boundary.
+- Category mapping holds no hidden state → Step 1 pins it by characterization; fallback: extract the state first.
+- **Expected to break first**: Step 2 — the split may move a transaction boundary.
 
 ## Steps
 
-### Step 1: Prepare environment ⏳
-**Objective**: Confirm the branch and a known gate baseline.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Branch off `main`; no overlapping dirt; dependencies resolve; gate commands confirmed against `pom.xml`.
-**Validation**: Gate commands on `main` — `baseline: green` (compile=0 · 168 passed · static=0).
-**Status**: ⏳ Pending
-
-### Step 2: Confirm coverage for category mapping ⏳
+### Step 1: Confirm coverage for category mapping ⏳
 **Objective**: Prove category-mapping behavior is pinned by tests.
 **Files**: `DataImportedHandlerTest.java`
 **Source**: edit · n/a · behavior-equal
@@ -61,7 +51,7 @@ Keywords "split", "too big" → **Refactor** (internal restructuring, no new beh
 **Validation**: Suite green; every mapping branch asserted.
 **Status**: ⏳ Pending
 
-### Step 3: Extract CategoryMappingService ⏳
+### Step 2: Extract CategoryMappingService ⏳
 **Objective**: Move category mapping into an injected service.
 **Files**: `CategoryMappingService.java`, `DataImportedHandler.java`
 **Source**: copy · `DataImportedHandler.java:48-71` · ast-equal
@@ -69,7 +59,7 @@ Keywords "split", "too big" → **Refactor** (internal restructuring, no new beh
 **Validation**: All handler tests stay green.
 **Status**: ⏳ Pending
 
-### Step 4: Confirm coverage for price transformation ⏳
+### Step 3: Confirm coverage for price transformation ⏳
 **Objective**: Prove price-transformation behavior is pinned by tests.
 **Files**: `DataImportedHandlerTest.java`
 **Source**: edit · n/a · behavior-equal
@@ -77,7 +67,7 @@ Keywords "split", "too big" → **Refactor** (internal restructuring, no new beh
 **Validation**: Suite green; rounding and currency branches asserted.
 **Status**: ⏳ Pending
 
-### Step 5: Extract PriceTransformationService ⏳
+### Step 4: Extract PriceTransformationService ⏳
 **Objective**: Move price transformation into an injected service.
 **Files**: `PriceTransformationService.java`, `DataImportedHandler.java`
 **Source**: copy · `DataImportedHandler.java:73-96` · ast-equal
@@ -85,20 +75,12 @@ Keywords "split", "too big" → **Refactor** (internal restructuring, no new beh
 **Validation**: All handler tests stay green.
 **Status**: ⏳ Pending
 
-### Step 6: Clean up ⏳
+### Step 5: Clean up ⏳
 **Objective**: Remove code and tests left obsolete by the extraction.
 **Files**: `DataImportedHandler.java`, test suites
 **Source**: edit · n/a · behavior-equal
 **Implementation**: Delete the leftover private helpers and tests that asserted the pre-split structure.
 **Validation**: Affected-area suite green.
-**Status**: ⏳ Pending
-
-### Step 7: Exit gate ⏳
-**Objective**: Prove the build, full suite, and static checks are green.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
-**Validation**: `mvn -q compile` && `mvn test` && `mvn spotless:check checkstyle:check` — all exit 0, zero failures.
 **Status**: ⏳ Pending
 ```
 

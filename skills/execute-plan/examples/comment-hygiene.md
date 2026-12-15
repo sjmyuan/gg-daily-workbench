@@ -22,7 +22,7 @@
 
 ## Prerequisites Check (verify-prerequisites)
 
-Applying **verify-prerequisites** — branch `1234-add-retry-handler` checked out from `main`, working tree clean, baseline green. Comment style sampled from recently modified files:
+Applying **verify-prerequisites** — branch `1234-add-retry-handler` checked out from `main`, working tree clean, dependencies resolve. Comment style sampled from recently modified files:
 
 ```
 src/client/PaymentClient.java      → no inline comments

@@ -39,12 +39,12 @@ Prefer the order that lets downstream cells merge right after, minimizing blocki
 
 ## Contract-first re-verification
 
-A contract-first consumer is verified against stubs, so its verdict expires when the provider merges.
+A contract-first consumer builds against stubs, so its proof is refreshed when the provider merges.
 
 - When A merges, each contract-first consumer B rebases onto the new base before B's merge.
-- B runs a scoped re-verify limited to the contract surface A delivered; A's real implementation replaces the stubs.
+- B re-checks the contract surface A delivered; A's real implementation replaces the stubs.
 - Consumer-side contract tests written during stubbing must pass on A's real implementation before B merges.
-- A failed re-verify returns B to **in-progress** via a pre-merge rework.
+- A failed re-check keeps B **in-progress** and routes a pre-merge rework.
 
 ## Conflict resolution
 

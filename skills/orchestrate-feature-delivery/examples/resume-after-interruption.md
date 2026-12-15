@@ -37,7 +37,7 @@
 
 | Cell | Branch | PR | Commit | Status | Agent | Plan location |
 |---|---|---|---|---|---|---|
-| shared-contracts/F1 | 1234-f1-contracts | #1 | a1b2c3d | done | code-reviewer-A | deliveries/wallet-migration/shared-contracts/wallet-contracts/ |
+| shared-contracts/F1 | 1234-f1-contracts | #1 | a1b2c3d | done | executor-B | deliveries/wallet-migration/shared-contracts/wallet-contracts/ |
 | order-service/F2 | 1234-f2-wallet | — | d4e5f6a | in-progress | executor-A | deliveries/wallet-migration/order-service/wallet-service/ |
 | api-gateway/F3 | 1234-f3-gateway | — | — | in-progress | planner-B | deliveries/wallet-migration/api-gateway/wallet-api-gateway/ |
 | order-service/F4 | — | — | — | unplanned | — | deliveries/wallet-migration/order-service/order-wallet-integration/ |

@@ -55,28 +55,24 @@ A **sliced** feature gets one row per slice — `F3.1`, `F3.2` — in wave order
 |---|---|---|---|---|---|---|
 | repo-a/F1 | 1234-f1-api | — | — | planned | planner-A | deliveries/<epic-name>/repo-a/wallet-contracts/ |
 | repo-b/F2 | f2-schema | #42 | e5f6a7b | in-progress | executor-B | deliveries/<epic-name>/repo-b/wallet-service/ |
-| repo-c/F3 | 1234-f3-gateway | #43 | c7d8e9f | verified | code-reviewer-A | deliveries/<epic-name>/repo-c/wallet-api-gateway/ |
+| repo-c/F3 | 1234-f3-gateway | #43 | c7d8e9f | in-progress | executor-A | deliveries/<epic-name>/repo-c/wallet-api-gateway/ |
 | repo-c/F4 | — | — | — | unplanned | — | deliveries/<epic-name>/repo-c/wallet-rollout/ |
 
 ## Notes
 - [current decision or blocker + date; ≤5 lines]
-- Waiver <cell> — <reason> — <who, date>
 ```
 
-A **gate waiver** is a `## Notes` line in that exact form; it is the only place the index records one.
 A **recovery** is a `## Notes` line — `<cell> — <cause> → <rung>` — only when it changed the cell's status; detail stays in the plan, rework file, and git.
 
-A **conventions digest** rides a `## Repos` row: once the first cell in a repo turns **planned**, append that repo's row with `· conventions: <branch rule> · gate: <three commands> · tests: <command>` (from the plan header).
-Once that cell's **Step 1** passes, append `· baseline: <receipt>` from its `plan.md` header.
+A **conventions digest** rides a `## Repos` row: once the first cell in a repo turns **planned**, append that repo's row with `· conventions: <branch rule> · tests: <command>` (from the repo conventions detected by the planner).
 Later briefs for that repo read the digest from the row; a brief that re-detects a filled convention is a brief defect.
-Later cells whose base sha matches inherit the receipt; a different base sha gets `none` and proves once.
 
 Plan locations use the feature's **kebab-case name** (`wallet-contracts`), never its ID (`F1`); they are relative to the artifact base in the header, and every brief resolves them absolute.
 **Branch**, **PR**, and **Commit** are pointers, always tracked and easy to verify; work history stays in `plan.md` / git.
 The branch is recorded when the cell is planned, the head **Commit** from the first execution handoff, the **PR** reference once opened — `—` until then.
-**Agent** is the cell's latest dispatch — `planner-A`, `executor-B`, `code-reviewer-A`; the letter numbers that agent's session.
+**Agent** is the cell's latest dispatch — `planner-A`, `executor-B`, `executor-C`; the letter numbers that agent's session.
 
-The index tracks **status only**: verification findings go straight to the planner/executor and the `rework.md` file is their record (see **verify-cell**).
+The index tracks **status only**: issues and findings go straight to the planner/executor and the `rework.md` file is their record.
 Statuses, transitions, and readiness predicates: **reference/state-machine.md**.
 
 ## Per-cell scope brief
@@ -94,9 +90,8 @@ Each cell carries a brief that seeds **plan-development-task** and every later d
 - **Ruled out**: rungs already failed, options already rejected, questions already answered for this cell
 - **Assumptions**: `Assumption (user-accepted, unverified)` — one line each, never in `context.md`
 - **Constraints**: one PR per cell — a slice is a cell (`F3.1`), never a sub-PR; may merge with other features when convenient
-- **Delegated scope**: enabling-work bumps approved during delivery — `Scope +<what> (delegated, <date>)`; passed to the planner and the verifier
-- **Branch**: the branch name for this cell, from the repo's conventions row once filled (the first cell fills it — **delivery-layout**); created during the agent's Prepare Environment step, pushed only after user confirmation
-- **Baseline**: the repo row's receipt (`green @ <sha>`) when this cell's base sha matches; else `none` — the planner writes it inherited or pending, and Step 1 proves a `none` once
+- **Delegated scope**: enabling-work bumps approved during delivery — `Scope +<what> (delegated, <date>)`; passed to the planner and executor
+- **Branch**: the branch name for this cell, from the repo's conventions row once filled (the first cell fills it — **delivery-layout**); created by the executor's **verify-prerequisites**, pushed only after user confirmation
 - **Integration**: return the branch and commits under `Push: batched`; push and open the PR after the wave's approval; return the PR reference in the executor handoff
 - **PR / Commit**: recorded **after** work, from the handoff — never dispatch context
 
@@ -107,7 +102,7 @@ Routing by status: **reference/orchestration-guide.md** (ADR changes); record ea
 
 Rework adds no work history.
 **Post-merge** (cell **done**) adds a rework feature `F2-r1` in a new wave with its `Rework of` column set to `F2` and its plan location pointing at `rework-<date>.md`; the original stays **done**.
-**Pre-merge** (cell **in-progress** or **verified**) changes no index row; a **verified** cell returns to **in-progress** until it re-passes the gate.
+**Pre-merge** (cell **in-progress**) changes no index row; the cell stays **in-progress** until the PR merges.
 Modes and lineage: **reference/rework-modes.md**.
 
 ## Finalise

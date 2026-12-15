@@ -1,14 +1,13 @@
 ---
 name: orchestrate-feature-delivery
-version: 6
-description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute/verify agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, slicing an oversized feature, sequencing or resuming cells, verifying a cell, answering an issue, or reworking delivered or reverted code.
+version: 7
+description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, slicing an oversized feature, sequencing or resuming cells, answering an issue, or reworking delivered or reverted code.
 ---
 
 <when-to-use-this-skill>
 - User reports an issue or asks about a delivered feature — answer from the record
 - User finished a spike and wants features sequenced or sliced
 - User wants the index updated or delivery resumed
-- User wants a cell verified before **done**
 - An ADR decision changed mid-delivery
 - User asks to revert, restore, or keep the base
 - Do NOT load before a spike's ADRs exist
@@ -26,7 +25,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 - **Plan-first, no exemption** — no executor before the plan exists; never back-fill one; plan and execute stay separate.
 </orchestrator-role>
 <capability-regimes>
-**Judgment** — decompose, order, triage, issue/ADR change. **Contractual** — index and verify: fields and statuses.
+**Judgment** — decompose, order, triage, issue/ADR change. **Contractual** — index: fields and statuses.
 </capability-regimes>
 <delivery-standards>
 | Standard | Rule | Details |
@@ -35,9 +34,8 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | **feature-definition** | Coherent, **mergeable alone**: one PR per cell, ≤40 files; slice above. `F1…`/`F3.1`. | [pr-size-slicing](reference/pr-size-slicing.md) |
 | **delivery-layout** | `deliveries/<epic-name>/index.md` + one `<repo>/<feature-name>/` per cell; one branch per cell. | [delivery-layout](reference/delivery-layout.md), [artifact-map](reference/artifact-map.md) |
 | **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
-| **delivery-state-machine** | `unplanned → planned → in-progress → verified → done`, plus `failed`, `blocked`, `superseded`. | [state-machine](reference/state-machine.md) |
-| **verification-gate** | One gate owns spec **and** quality; Full for protected surfaces, else Sampled. | [verification-gate](reference/verification-gate.md) |
-| **goal-priority** | Findings, issues, and dispatches rank by contribution to the goal — the epic's decisions and the cell's done means; goal-irrelevant, non-blocking work defers or drops, never jumps the queue. | [verification-gate](reference/verification-gate.md), [investigation-triage](reference/investigation-triage.md) |
+| **delivery-state-machine** | `unplanned → planned → in-progress → done`, plus `failed`, `blocked`, `superseded`. | [state-machine](reference/state-machine.md) |
+| **goal-priority** | Findings, issues, and dispatches rank by contribution to the goal — the epic's decisions and the cell's done means; goal-irrelevant, non-blocking work defers or drops, never jumps the queue. | [investigation-triage](reference/investigation-triage.md) |
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
 | **plan-intake** | Six mechanical checks; a goal-blocking fail holds the executor, a non-blocking defect is recorded and execution proceeds (**goal-priority**); never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
 | **agent-dispatch** | Resolve the role first; dispatch only for its stated reasons; the brief is a delta within budget. | [orchestration-guide](reference/orchestration-guide.md) |
@@ -53,7 +51,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | Layout · slice | schema, waves | delivery-index-format · dependency-ordering-guide | multi-repo-feature-decomposition · parallel-vs-sequential-waves · oversized-feature-slicing |
 | Index write | prose caps | writing-style | concise-rewrite |
 | A delivery round | brief contract | dispatch-briefs · orchestration-guide | orchestration-round |
-| Intake · gate | intake rows, tiers | plan-intake-check · verification-gate | plan-intake-check · cell-verification-gate |
+| Plan intake | intake rows | plan-intake-check | plan-intake-check |
 | Issue · rework · revert | triage, rework | investigation-triage · rework-modes · mechanical-restore | issue-triage · pre-merge-rework · post-implementation-rework · mechanical-restore |
 | Resume · ADR | statuses, ADR routes | state-machine | resume-after-interruption · adr-change-mid-delivery |
 </context-loading-guide>
@@ -85,7 +83,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <update-delivery-index>
 1. After every result, record status, agent, branch, head, and PR per **reference/delivery-index-format.md**.
 2. Mark **planned** only when the plan passes **plan-intake-check**; a missing file is **failed**.
-3. On merge, confirm the recorded head is in the PR with a green or waived receipt by read-only query; a contract-first dependent re-verifies per **dependency-ordering-guide**.
+3. On merge, confirm by read-only query that the recorded head is in the merged PR; a contract-first dependent rebases and re-checks per **dependency-ordering-guide**.
 4. A cell the user declines to merge, or one replaced by another cell's outcome → **superseded**, with the reason in `## Notes`.
 5. Verify a doubtful result per `question-everything`; run **Finalise**.
 </update-delivery-index>
@@ -96,18 +94,10 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 4. **Execute**: dispatch the **executor** to each planned cell whose plan passed intake, respecting gating and conflicts.
 5. Build each brief per **dispatch-briefs**.
 6. At most 3 executors per wave unless `## Notes` sets another cap. Gate merges on dependencies **done**; push and PR need the wave's approval — the only standing ask.
-7. Apply **verify-cell**, then **update-delivery-index**, until all cells are **done** or the user pauses.
+7. On each execution return, apply **update-delivery-index** — record the handoff, commit, and PR; on merge or user confirmation the index advances the cell to **done**, until all cells are **done** or the user pauses.
 8. Wave boundary: re-derive state from the index (as **resume-delivery** does), then check the wave's delivered contract surfaces before the next wave dispatches.
-9. All **done** → epic integration review (**verification-gate**).
+9. All **done** → epic integration review (**orchestration-guide**).
 </orchestrate-delivery>
-<verify-cell>
-**Objective**: One independent review decides spec compliance, trust, and engineering quality before **verified**.
-1. Require the handoff and a ✅/⏭ plan or rework ending in **Exit gate**.
-2. Size the gate per **reference/verification-gate.md** — Full when a mechanical condition holds.
-3. Dispatch a fresh **code-reviewer**, never the executor; its brief carries the verdict skeleton from **reference/verification-gate.md**.
-4. Pass → mark **verified** via **update-delivery-index**.
-5. Triage findings per **reference/verification-gate.md**: goal-relevant → the fix loop runs unasked; goal-irrelevant (taste, formatting, whitespace) → defer to `## Open concerns`, never a fix round on its own; stay **in-progress**.
-</verify-cell>
 <resume-delivery>
 1. Load the index from the recorded base.
 2. Derive ADR currency from the record (code-analyst returns, `## Notes`); assume current and flag it in the resume report; changed → **handle-adr-change** first.
@@ -141,7 +131,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> A dispatch names the resolved agent, its role skill, model, `Mode: delivery`, and the callee's artifact paths absolutely — repo root, cell folder, `plan.md` / active rework file, `context.md` when present — per **reference/dispatch-briefs.md**; the brief is all a fresh-context callee sees. No role resolves silently, and no dispatched agent asks the user. </rule>
 <rule> An agent stalls, asks, or fails → **agent-recovery**; stop only on a listed no-basis trigger, with the attempt trail. </rule>
 <rule> Decide-and-report: a decision with a recommendation is taken and recorded in the index, never presented for approval; the wave's push/PR approval is the only standing ask, and a record that settles no choice is the only stop. </rule>
-<rule> A plan returns → **plan-intake-check**; execution completes → **verify-cell**; a goal-relevant gate finding inside the cap is repaired unasked, a goal-irrelevant one deferred; no **done** without a gate or waiver. </rule>
+<rule> A plan returns → **plan-intake-check**; execution completes → record the handoff and commit in **update-delivery-index**; no **done** without a merged PR including the recorded head or the user's confirmation. </rule>
 <rule> An intake-passed plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>

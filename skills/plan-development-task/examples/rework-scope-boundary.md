@@ -41,9 +41,7 @@ The original `plan.md` is never modified; the rework inherits the original bound
 **Branch**: `rework-f2r1-rollback-credentials` off `main`
 **Test strategy**: test-first — a wrong-credential retry needs a failing test that pins it.
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
-**Gate**: inherited from `plan.md` — build=`./mvnw -q compile` · test=`./mvnw test` · lint-type=`./mvnw spotless:check`
-**Baseline**: green @ `9c1e40a` (inherited from `plan.md`)
-**Autonomy**: inherited `checkpoint` — the delta's test per step; the full suite before merge.
+**Autonomy**: inherited `checkpoint` — the delta's test per step.
 
 ## Scope Boundary
 **May change**: original **May change** + `payment-gateway/` credential-retry behavior (user-approved extension)
@@ -86,14 +84,6 @@ The original `plan.md` is never modified; the rework inherits the original bound
 **Implementation**: Add cases for rotated credentials and a second failed attempt.
 **Validation**: All new cases pass against the fix.
 **Status**: ⏳ Pending
-
-### Step 4: Exit gate ⏳
-**Objective**: Prove the build, full suite, and static checks are green.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
-**Validation**: `./mvnw -q compile` && `./mvnw test` && `./mvnw spotless:check` — all exit 0, zero failures.
-**Status**: ⏳ Pending
 ```
 
 `context.md` gains a `## Reworks` manifest row for this file; the rework carries only the delta and inherits the charter by reference. Original `plan.md` steps 1–N remain byte-for-byte unchanged.
@@ -103,5 +93,5 @@ The original `plan.md` is never modified; the rework inherits the original bound
 - [x] Material change detected against the original **Must not change**
 - [x] User ratified the boundary extension before the file was written
 - [x] Rework uses the same step block as a plan, numbered from 1
-- [x] No Prepare Environment step — the baseline receipt is inherited
+- [x] No Prepare Environment or Exit gate step
 - [x] `plan.md` untouched; one manifest row added

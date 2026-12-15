@@ -57,7 +57,6 @@ is the differentiator. Option 3 adopted 2026-10-16 — do not re-litigate.
 | Uninstalled stay absent | `skill.list` | both absent |
 | No native shadowed | `uniq -d` | empty |
 | Model-visible | `<available_skills>` | both announced |
-| Build, suite, static checks green | `plan.md` Exit gate (last step) | every gate command exit 0 |
 
 ## Pointers
 - ADRs: `adr-plugin-port-01`, `adr-plugin-port-02`
@@ -78,13 +77,13 @@ is the differentiator. Option 3 adopted 2026-10-16 — do not re-litigate.
 | Status | `DONE_WITH_CONCERNS` |
 | Range | `7ce6c4f..136a9b5` |
 | PR | pending approval |
-| Gate receipt | `node --test` 11/11; `tsc --noEmit` 0 |
+| Validation | `node --test` 11/11; `tsc --noEmit` 0 |
 | Self-check | `fixed:2` |
 
 ## Reworks
 | Date | Mode | Cell | Trigger | File | Status |
 |---|---|---|---|---|---|
-| 2026-10-16 | pre-merge | F2 | gate round 2: F-1, F-2 | rework.md | done |
+| 2026-10-16 | pre-merge | F2 | review round 2: F-1, F-2 | rework.md | done |
 ```
 
 ## 3. What changed
@@ -109,7 +108,7 @@ unknowns, done criteria, pointers, concerns, and state.
 | `context.md` | Why, what must hold, what is unknown, how done is judged | charter + latest handoff |
 | `plan.md` | How, in what order | scope, TDD, decisions, steps |
 | `rework.md` | What changed after delivery | delta steps + fix criteria |
-| Git / PR / CI | What happened, and can it be reproduced? | commits, diff, test logs |
+| Git / PR | What happened, and can it be reproduced? | commits, diff, test logs |
 
 ## 5. Validation
 

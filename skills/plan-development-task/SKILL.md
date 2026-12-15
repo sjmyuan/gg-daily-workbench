@@ -1,6 +1,6 @@
 ---
 name: plan-development-task
-version: 5
+version: 6
 description: Plan development work — diagnose the change, choose the evidence that proves it, shape units an executor can run, and amend in-flight plans. Prefer the project's own equivalent when one exists. Use when fixing a bug, adding a feature, refactoring, restoring, porting, copying, keeping, reworking, or amending a plan.
 ---
 
@@ -28,11 +28,10 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 | **test-strategy** | One evidence strategy per plan; unit granularity is yours; `test-first` never waived. | **reference/test-strategy.md** |
 | **test-quality** | Each planned test names the production change it catches and exercises real behavior, never mocks. | **reference/test-quality.md** |
 | **tdd-guardrails** | Three-beat loop — failing test first, green, in-unit refactor while green; skipping a beat needs a recorded justification. Hard to test → refactor only when the requested behavior needs it. | **reference/tdd-guardrails.md** |
-| **plan-prerequisites** | Step 1 covers branch, dirt, toolchain, gate commands, and the baseline receipt. | **reference/plan-prerequisites.md** |
 | **scope-boundary** | Gates on behavior, never paths — a new guard included: **May change** · **Must not change** · **Protected zones** · **Must match**; stop only on material change. | **reference/scope-boundary.md** |
+| **scoped-validation** | No environment or exit-gate step, no local full-suite gate or baseline; each step's `Validation` is local and scoped. | **reference/plan-file-format.md**, **reference/plan-rubric.md** |
 | **plan-amendment** | Amend in place: ✅ frozen, letter suffixes for insertions, `⏭ abandoned — <reason>`, never renumber. | **reference/plan-amendment.md** |
 | **rework-plan-convention** | A sibling rework file holds only the delta; `plan.md` stays frozen. | **reference/rework-plan-convention.md** |
-| **exit-gate** | Green-only: evidence-backed `**Gate**` line, baseline in Step 1, final local run; red → `❌`/`🚫`, never `✅`; only a ratified waiver escapes; a goal-irrelevant red is a recorded exclusion, not a stop. | **reference/exit-gate.md** |
 | **plan-quality** | Grade every plan against the rubric: rows 1 and 7 pass/fail, the rest graded. | **reference/plan-rubric.md** |
 | **concise-writing** | BLUF and hard caps; `context.md` is a 40–60-line charter, never steps or logs. | **reference/doc-budgets.md**, **reference/writing-style.md** |
 </named-standards>
@@ -67,7 +66,7 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 1. Record the trigger verbatim, the pinned `Ref`, and `Source`/`Equality` per path; ask for the ref when none is named.
 2. List every restored path under `Must match` with its ref.
 3. Skip RED/GREEN and record the non-behavioral justification per **tdd-guardrails**.
-4. Write six-field steps per **reference/plan-file-format.md**: prepare environment → per-path restore naming the git operation → equality proof → exit gate.
+4. Write six-field steps per **reference/plan-file-format.md**: per-path restore naming the git operation → equality proof.
 5. Validate against the restore checks in **reference/provenance-first.md**.
 </plan-mechanical-restore>
 <define-scope>
@@ -92,7 +91,7 @@ Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 </define-scope-boundary>
 <amend-plan>
 1. Read the plan, its statuses, and `context.md` `## Amendments`; confirm the defect sits in pending steps, else **rework-plan-convention**.
-2. Freeze every ✅ step byte-for-byte. Insert steps where needed — never after the Exit gate — letter-suffixed on the neighbouring step (`3a`); mark obsolete pending steps `⏭ abandoned — <reason>`; never renumber or delete.
+2. Freeze every ✅ step byte-for-byte. Insert steps where needed, letter-suffixed on the neighbouring step (`3a`); mark obsolete pending steps `⏭ abandoned — <reason>`; never renumber or delete.
 3. Tighten the boundary; widen it only with user ratification.
 4. Record one `## Amendments` row, keep `context.md` within **doc-budgets**, re-grade per **reference/plan-rubric.md**, and show the step diff.
 </amend-plan>
@@ -100,7 +99,7 @@ Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 1. A feature folder already holding `plan.md` → apply **amend-plan** instead of a second plan.
 2. Persist for **execute-plan**; `Mode: delivery` skips the question, interactive mode asks.
 3. A delivery cell uses `deliveries/<epic-name>/{repo}/{feature-name}/`; else **resolve-artifact-location** gives `{base}/feature-implementations/`.
-4. Write `plan.md` per **reference/plan-file-format.md** and `context.md` per **doc-budgets** — a standalone plan creates no `index.md` (delivery-side state only); refuse a plan whose gate is missing, narrowed, or unratified.
+4. Write `plan.md` per **reference/plan-file-format.md** and `context.md` per **doc-budgets** — a standalone plan creates no `index.md` (delivery-side state only).
 5. Curate `context.md` to the charter: the **admission test** turns pre-flight evidence into a decision or an Unknown, never a paste; over budget → cut duplication with `plan.md`.
 6. Grade the plan per **plan-rubric** — no goal-blocking Fail row, and rows 1 and 7 pass — then report the saved location so the user can invoke **execute-plan**.
 </export-plan>
@@ -111,9 +110,8 @@ Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 <rule> When the request is to revert, restore, port, copy, or keep code, apply **plan-mechanical-restore** — never regenerate equivalent code. </rule>
 <rule> When a step touches existing code, declare its `Source` per **change-provenance**; `generate` needs a justification and ratification. </rule>
 <rule> When both restructuring and new behavior are needed, apply **plan-refactor** before **plan-feature-implementation**. </rule>
-<rule> When generating any plan, apply **plan-prerequisites** and **define-scope-boundary**. </rule>
-<rule> When generating or grading any plan, apply **exit-gate** — evidence-backed `Gate` commands, a baseline receipt or Step 1 proof, a green-only Exit Gate never abandoned, deferred, or met by a subset. </rule>
-<rule> A known red baseline: failures the goal cannot mask → a recorded exclusion per **exit-gate** and export; unnamed, goal-relevant, or unratified-waiver red → stop and ask — never export that plan. </rule>
+<rule> When generating any plan, apply **define-scope-boundary**. </rule>
+<rule> Plans carry no Prepare environment step, Exit gate step, `Gate` line, `Baseline` line, or local full-suite run; each step's `Validation` is local and scoped. </rule>
 <rule> When planning a rework for an implemented feature, apply **rework-plan-convention** and **export-plan** — never overwrite implemented steps. </rule>
 <rule> When a rework would materially change the original **Must not change** behavior or touch a protected zone, refuse and ask — never write silently. </rule>
 <rule> When an in-flight plan has a defect in steps that have not run, apply **amend-plan** — never a second plan file or folder. </rule>

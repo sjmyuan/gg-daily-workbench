@@ -24,8 +24,8 @@ Written into `## Execution` when the plan runs inside a dispatched agent:
 Status: DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
 Range:  <base7>..<head7>   (base = branch point on first run, previous head for a rework)
 PR:     <reference | none>
-Gate:   build=0 · test=<N> passed · lint=0   (or the ratified waiver)
-Self-check: clean | fixed:<n>   (never a review-code pass in Mode: delivery)
+Validation: <one-line summary of the per-step local validations>
+Self-check: clean | fixed:<n>   (bounded to the changed files; a full review is user-invoked)
 Needs:  <amendment request, only when NEEDS_CONTEXT>
 ```
 

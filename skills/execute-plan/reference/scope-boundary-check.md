@@ -28,7 +28,7 @@ Stop and ask only for:
 - material behavior change outside **May change**
 - protected-zone touch
 - `Must match` drift on a declared path
-- necessary environment blocker (branch, dependency, affected-area baseline)
+- necessary environment blocker (branch, dependency, toolchain)
 - objective unverified after two attempts
 - irreversible or destructive command
 - ambiguity that changes *what* is built
@@ -54,8 +54,8 @@ A new guard, validation, retry, or fallback alters behavior — it fails, blocks
 
 ## Environment
 
-- Required: correct branch, dependencies resolve for the plan's commands, affected-area baseline green.
-- Not required: pristine tree, green full suite, an identical commit graph.
+- Required: correct branch, dependencies resolve for the plan's work, affected tests runnable.
+- Not required: pristine tree, green full suite before Step 1, an identical commit graph.
 - Leave the user's unrelated changes untouched; never stash, revert, or commit them.
 
 ## Rationalizations to reject

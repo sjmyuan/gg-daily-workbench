@@ -48,9 +48,7 @@ Keywords "wrong", "incorrect", "instead of original" → **Bug Fix**. *User conf
 **Type**: bug-fix
 **Branch**: `fix-publisher-id` off `main`
 **Test strategy**: test-first — a data-correctness bug needs proof of the break.
-**Gate**: build=`mvn -q compile` · test=`mvn test` · lint-type=`mvn spotless:check checkstyle:check` — `pom.xml:88`
-**Baseline**: pending — Step 1 proves it
-**Autonomy**: checkpoint — affected tests per step; the full suite at the exit gate.
+**Autonomy**: checkpoint — affected tests per step.
 
 ## Scope Boundary
 **May change**: `DataImportedHandler` ID-passing behavior
@@ -59,33 +57,17 @@ Keywords "wrong", "incorrect", "instead of original" → **Bug Fix**. *User conf
 **Protected zones**: none added
 
 ## Risk
-- The transformer has one consumer → Step 2 greps for others; fallback: keep the old assertion with a recorded exception.
-- **Expected to break first**: Step 2 — another handler may rely on the transformed ID.
+- The transformer has one consumer → Step 1 greps for others; fallback: keep the old assertion with a recorded exception.
+- **Expected to break first**: Step 1 — another handler may rely on the transformed ID.
 
 ## Steps
 
-### Step 1: Prepare environment ⏳
-**Objective**: Confirm the branch and a known gate baseline.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Create `fix-publisher-id` off `main`; no overlapping dirt; toolchain resolves; gate commands confirmed against `pom.xml`.
-**Validation**: Gate commands on `main` — `baseline: green` (build=0 · 168 passed · lint=0).
-**Status**: ⏳ Pending
-
-### Step 2: Publish the source ID ⏳
+### Step 1: Publish the source ID ⏳
 **Objective**: Outgoing events carry the record's own ID.
 **Files**: `DataImportedHandler.java`, `DataImportedHandlerTest.java`
 **Source**: edit · n/a · behavior-equal
 **Implementation**: Add the ID assertion to the existing handler test (it feeds a record whose transformation changes the ID and captures the payload); replace `transformedData.getId()` with `record.getId()` in the outgoing message; drop the now-unused ID-mapping helper.
 **Validation**: New assertion fails on the source ID before the change and passes after; handler suite green.
-**Status**: ⏳ Pending
-
-### Step 3: Exit gate ⏳
-**Objective**: Prove the build, full suite, and static checks are green.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
-**Validation**: `mvn -q compile` && `mvn test` && `mvn spotless:check checkstyle:check` — all exit 0, zero failures.
 **Status**: ⏳ Pending
 ```
 
@@ -93,6 +75,6 @@ Keywords "wrong", "incorrect", "instead of original" → **Bug Fix**. *User conf
 
 - [x] Type classified before planning; root cause confirmed by the user
 - [x] Boundary names behavior, not just files; protected zones explicit
-- [x] One unit (Step 2) carries the test, the fix, and the cleanup — one verdict, so one step
-- [x] The failing run is recorded inside Step 2's `Validation`, not as a step of its own
-- [x] 3 steps: prepare, unit, gate — nothing was added to meet a count
+- [x] One unit (Step 1) carries the test, the fix, and the cleanup — one verdict, so one step
+- [x] The failing run is recorded inside Step 1's `Validation`, not as a step of its own
+- [x] 1 step: the unit carries its proof — nothing was added to meet a count

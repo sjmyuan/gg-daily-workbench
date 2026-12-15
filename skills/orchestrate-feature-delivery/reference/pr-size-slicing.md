@@ -18,7 +18,7 @@ A cell ships as one PR; this file decides when a feature must become several cel
 
 ## Green slice
 
-A slice is a **cell** — a PR-sized part of one feature, with its own branch, plan, gate, and index row.
+A slice is a **cell** — a PR-sized part of one feature, with its own branch, plan, and index row.
 - Every slice leaves the repo green — build, tests, and a working product.
 - A slice that cannot be green is not a slice: find another seam, or keep the cell whole and say so.
 - Never merge a slice that opens a broken window for the next one.
@@ -62,8 +62,8 @@ The only legal re-decomposition. It runs when all three hold:
 - Once execution starts the window closes: finish the cell, record the oversize in `## Notes`, and route any remainder as a new feature — never re-split an open PR.
 - A rework is not a slice; an issue is not a slice.
 
-## Gate per slice
+## Merge per slice
 
-- Each slice gets its own **verify-cell** gate; the smaller diff keeps **Sampled** viable.
-- A Full-tier protected surface stays **Full** on every slice that touches it.
+- Each slice is its own PR; a slice merges after its dependencies are **done**.
+- A contract surface stays on every slice that touches it — a review of that slice sees the full contract.
 - Every dispatch carries the slice order, this slice's green rule, the consumed and delivered contract surfaces, and the exact slice a dependency names — never the series.

@@ -8,5 +8,5 @@ A rework plan (an implemented or delivered cell needs a scoped change) is a sibl
 - Treat the rework steps as a fresh step sequence with the **step-tracking-format.md** statuses (⏳ → 🔄 → ✅) and the same six-field block.
 - When resuming, find the active rework file via the `## Reworks` manifest in `context.md` (the latest file with incomplete steps).
 - **verify-prerequisites** still applies — the rework runs on its own branch per the repo's branch convention (the original branch/PR may already be merged).
-- Commit conventions, **request-push-approval**, and **review-post-execution** apply exactly as for a normal plan.
+- Commit conventions, **request-push-approval**, and **self-check** apply exactly as for a normal plan.
 

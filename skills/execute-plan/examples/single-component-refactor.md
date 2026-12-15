@@ -20,7 +20,6 @@
 
 The request is ad-hoc, so the plan is completed before Step 1:
 
-- Gate line discovered from `pom.xml`: build=`mvn -q compile` · test=`mvn test` · lint-type=`mvn checkstyle:check`.
 - Minimal boundary derived from the step objectives:
 
 ```markdown
@@ -31,7 +30,8 @@ The request is ad-hoc, so the plan is completed before Step 1:
 **Protected zones**: none added
 ```
 
-- `### Step 8: Exit gate` appended as the last step.
+
+No environment or exit-gate step.
 
 ## Prerequisites Check (verify-prerequisites)
 
@@ -40,7 +40,7 @@ git status        → working tree clean
 git branch        → on main; feature branch missing
 ```
 
-Branch `refactor-extract-validator` off `main` confirmed with the user and created; dependencies resolve; gate commands on `main` — `baseline: green` (build=0 · 168 passed · lint=0). Recorded in Step 1's **Validation** line; **ready**.
+Branch `refactor-extract-validator` off `main` confirmed with the user and created; dependencies resolve; **ready**.
 
 ### Step 1: Create DataValidator Class ✅
 
@@ -48,7 +48,7 @@ Branch `refactor-extract-validator` off `main` confirmed with the user and creat
 **Files**: `domain/validation/DataValidator.java`
 **Source**: generate · n/a · behavior-equal
 **Implementation**: `DataValidator` with one `validate(DataRecord)` entry point and a private null, id, name, and value check each; no prior source.
-**Validation**: Class compiles successfully; baseline green before the change
+**Validation**: Class compiles successfully
 **Status**: ✅ Completed · commit `a1b2c3d`
 
 Applying **commit-step**: `git add domain/validation/DataValidator.java` → `git commit -m "refactor(validation): add DataValidator"` — 1 file, staged diff scanned clean.
@@ -119,22 +119,13 @@ Applying **commit-step**: committed `test(handler): verify validator delegation`
 
 Applying **commit-step**: committed `docs: describe the validation layer`.
 
-### Step 8: Exit gate ✅
-
-**Objective**: Prove the build, full suite, and static checks are green.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
-**Validation**: `mvn -q compile` && `mvn test` && `mvn checkstyle:check` — all exit 0, zero failures.
-**Status**: ✅ Completed — `build=0 · test=202 passed, 0 failed · lint=0`
-
 ## Final Plan Status
 
-**Status**: Steps 1–8 ✅
+**Status**: Steps 1–7 ✅
 
 ## Completion Summary
 
-✅ All 8 steps completed; one commit per step (7 commits + gate); Exit gate receipt green.
+✅ All 7 steps completed; one commit per step (7 commits); each step's local validation is recorded.
 
 **Refactoring Metrics**:
 - Files created: 2 · Files modified: 3 · Test coverage: 85% → 95% · Cyclomatic complexity: 12 → 6

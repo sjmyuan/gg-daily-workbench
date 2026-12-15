@@ -12,7 +12,7 @@ Spike artifacts and their owners are out of scope here; a decision-changing fact
 - **context = charter.** It holds invariants; it never holds steps.
 - **plan = execution.** It holds steps; it never explains the background.
 - **rework = delta.** It holds only changed steps; it inherits the charter by reference.
-- **git / PR / CI = record.** History and reproducible proof — never copied into a doc.
+- **git / PR = record.** History and reproducible proof — never copied into a doc.
 
 Flow: `index` → dispatch brief → `context` + `plan` → execute → step `Status` lines + latest `## Execution` → git/PR → `rework` (plan stays frozen).
 
@@ -23,11 +23,11 @@ There is **no `evidence-raw.md`**. Every piece of evidence has a consumer and a 
 | Evidence | Home | Consumed by |
 |---|---|---|
 | Current-state fact | `spikes/<spike>/docs/evidence-<area>.md` (claim ID, `file:line`, confidence) | ADRs, solution doc, planner |
-| Decision | `adrs/adr-*.md` | Planner, executor, gate |
-| Target state | `solution.md` | Planner, gate |
-| Execution proof | The step's `Validation` line + the local gate receipt in `context.md` + commit | Executor, gate, human |
-| History | Git commits, PR, the rework file | Human, auditor |
-| Deferred concern | `context.md` `## Open concerns` | Gate, integration review |
+| Decision | `adrs/adr-*.md` | Planner, executor |
+| Target state | `solution.md` | Planner |
+| Execution proof | The step's `Validation` line + the validation summary in `context.md` + commit | Executor, human |
+| History | Git commits, PR | Human, auditor |
+| Deferred concern | `context.md` `## Open concerns` | Integration review |
 
 - A reproducible test/build result is never transcribed — cite the command and the commit.
 - A new fact that changes a decision goes through the owning spike artifact (`document-findings` update → `draft-adr` → solution doc). Never a parallel raw file.
@@ -54,7 +54,7 @@ Apply to every line in `context.md`:
 | **Survival** | Will this still matter after step 5? | It is a plan step or history. |
 | **Uniqueness** | Is it already in `plan.md`, `index.md`, the ADR, or git? | Link it; never restate. |
 | **Action** | If deleted, what would an agent do wrong? | Nothing → delete. |
-| **Reader** | Which reader needs it: planner, executor, verifier, L0, human? | No reader → delete. |
+| **Reader** | Which reader needs it: planner, executor, L0, human? | No reader → delete. |
 
 **Pre-flight findings are not context.** A resolved finding becomes a plan decision.
 An unresolved one becomes an **Unknown**. The raw investigation is not persisted.
@@ -127,8 +127,8 @@ Context must **shrink**, not only stop growing:
 | Status | `DONE` · `DONE_WITH_CONCERNS` · `BLOCKED` · `NEEDS_CONTEXT` |
 | Range | `base7..head7` |
 | PR | number/URL, or `pending approval` |
-| Gate receipt | 1 line: commands + exit codes + counts (`build=0 · test=412 passed · lint=0`) |
-| Self-check | 1 line: `clean | fixed:<n>` — never a review-code pass in `Mode: delivery` |
+| Validation | 1 line: the per-step local validation summary (tests/scoped checks run) |
+| Self-check | 1 line: `clean | fixed:<n>` — bounded to the changed files |
 
 Deferred concerns go to `## Open concerns` — they persist across rounds and are deleted when resolved.
 Never append a round to `context.md`.
@@ -143,7 +143,7 @@ Never append a round to `context.md`.
 - [ ] `index.md` ≤8,000 chars / ≤120 lines; state only.
 - [ ] `plan.md` holds steps, TDD rationale, and decisions — context does not repeat them.
 - [ ] The rework file holds only the delta; the original plan is untouched.
-- [ ] No log file exists; execution proof is a plan `Validation` line + the local gate receipt + commit.
+- [ ] No log file exists; execution proof is a plan `Validation` line + the validation summary + commit.
 - [ ] `## Execution` holds the latest round only; concerns persist in `## Open concerns`.
 - [ ] Resolved unknowns and concerns are deleted, not archived.
 - [ ] Completed waves archived; pointer line present.

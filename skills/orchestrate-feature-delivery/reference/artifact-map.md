@@ -9,7 +9,7 @@ internal ownership belong to the spike skill; this copy carries only what delive
 |---|---|---|
 | **Spike — knowledge** | `scope.md` · ADRs · optional `solution.md` | Why, what was decided, what exists, what is the target? |
 | **Delivery — execution** | `index.md` · `context.md` · `plan.md` · `rework.md` / `rework-<date>.md` | Where is the epic, why this cell, how is it executed? |
-| **Record** | git / PR / CI | What happened, and can it be reproduced? |
+| **Record** | git / PR | What happened, and can it be reproduced? |
 
 `index` = state · `context` = charter · `plan` = execution · `rework` = delta · git/PR = record.
 
@@ -54,7 +54,7 @@ Never copy a spike artifact into `index.md`, `context.md`, or `plan.md` — link
 3. Why, invariants, unknowns, done criteria for one cell? → `context.md`.
 4. How and in what order for one cell? → `plan.md`.
 5. Post-delivery delta? → the rework file (`rework.md` pre-merge, `rework-<date>.md` post-merge).
-6. Reproducible history? → git / PR / CI.
+6. Reproducible history? → git / PR.
 
 ## Do-not list
 

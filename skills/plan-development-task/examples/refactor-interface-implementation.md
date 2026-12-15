@@ -28,9 +28,7 @@ Keywords "extract interface", "easier to mock" → **Refactor** (structural chan
 **Type**: refactor
 **Branch**: `extract-event-publisher-interface` off `main`
 **Test strategy**: characterization-first — interface extraction changes no behavior; existing tests are the proof.
-**Gate**: build=`mvn -q compile` · test=`mvn test` · lint-type=`mvn spotless:check checkstyle:check` — `pom.xml:88`
-**Baseline**: pending — Step 1 proves it
-**Autonomy**: checkpoint — characterization at each step; the full suite at the exit gate.
+**Autonomy**: checkpoint — characterization at each step.
 
 ## Scope Boundary
 **May change**: internal structure of event publishing (interface extraction, injection)
@@ -39,20 +37,12 @@ Keywords "extract interface", "easier to mock" → **Refactor** (structural chan
 **Protected zones**: none added
 
 ## Risk
-- One caller depends on the concrete type → Step 2 confirms every call site; fallback: extend the interface rather than cast.
-- **Expected to break first**: Step 4 — a test double may pin the old signature.
+- One caller depends on the concrete type → Step 3's swap confirms every call site; fallback: extend the interface rather than cast.
+- **Expected to break first**: Step 3 — a test double may pin the old signature.
 
 ## Steps
 
-### Step 1: Prepare environment ⏳
-**Objective**: Confirm the branch and a known gate baseline.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Branch off `main`; no overlapping dirt; dependencies resolve; gate commands confirmed against `pom.xml`.
-**Validation**: Gate commands on `main` — `baseline: green` (build=0 · 168 passed · lint=0).
-**Status**: ⏳ Pending
-
-### Step 2: Create the interface ⏳
+### Step 1: Create the interface ⏳
 **Objective**: Declare the publisher contract with all current public methods.
 **Files**: `EventPublisher.java`
 **Source**: copy · `EventPublisherImpl.java:18-52` · ast-equal
@@ -60,7 +50,7 @@ Keywords "extract interface", "easier to mock" → **Refactor** (structural chan
 **Validation**: Interface compiles; signatures match `EventPublisherImpl`.
 **Status**: ⏳ Pending
 
-### Step 3: Implement the interface ⏳
+### Step 2: Implement the interface ⏳
 **Objective**: Make the existing publisher satisfy the contract.
 **Files**: `EventPublisherImpl.java`
 **Source**: edit · n/a · behavior-equal
@@ -68,28 +58,20 @@ Keywords "extract interface", "easier to mock" → **Refactor** (structural chan
 **Validation**: Publisher tests stay green.
 **Status**: ⏳ Pending
 
-### Step 4: Inject the abstraction ⏳
+### Step 3: Inject the abstraction ⏳
 **Objective**: Make the handler depend on the interface.
 **Files**: `DataImportedHandler.java`, Spring configuration
 **Source**: edit · n/a · behavior-equal
 **Implementation**: Swap the concrete type for `EventPublisher` in the constructor and bean wiring.
-**Validation**: Handler tests stay green.
+**Validation**: Handler tests stay green; no production call site references `EventPublisherImpl`.
 **Status**: ⏳ Pending
 
-### Step 5: Add the test fake ⏳
+### Step 4: Add the test fake ⏳
 **Objective**: Provide a recording fake for handler tests.
 **Files**: `FakeEventPublisher.java`
 **Source**: generate · n/a · behavior-equal
 **Implementation**: New test double that records published messages.
 **Validation**: At least one handler test uses the fake and passes.
-**Status**: ⏳ Pending
-
-### Step 6: Exit gate ⏳
-**Objective**: Prove the build, full suite, and static checks are green with no behavior drift.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Run every gate command; grep production call sites for the implementation type.
-**Validation**: All gate commands exit 0; no production call site references `EventPublisherImpl`.
 **Status**: ⏳ Pending
 ```
 
@@ -98,4 +80,4 @@ Keywords "extract interface", "easier to mock" → **Refactor** (structural chan
 - [x] No failing test is introduced — the change is behavior-neutral
 - [x] Every step is one six-field block with a `⏳` status
 - [x] Structural moves and their proof share steps; no step exists only to re-verify
-- [x] The final gate proves no call site still depends on the implementation
+- [x] Step 3's validation proves no production call site still depends on the implementation

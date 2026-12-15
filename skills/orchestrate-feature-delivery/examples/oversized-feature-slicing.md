@@ -23,7 +23,7 @@ Slices in shape order, each green on its own:
 | **F6.3 invoice-backfill** | Wire | Historic invoices through the job, flag off | 12 |
 | **F6.4 invoice-export-endpoint** | Flip + Cleanup | New endpoint becomes the default; old export deleted | 10 |
 
-- F6.4 touches a public API → **Full** tier at its gate; the additive slices stay **Sampled**.
+- F6.4 touches a public API → its brief carries the contract surface.
 - F6.4 is not sliced further: switching the endpoint and deleting the old export must land together, or the product serves two formats.
 
 ## 3. Rewrite the index
@@ -46,7 +46,7 @@ Replace the single F6 row; the slices are cells, so no new columns.
 1. The orchestrator delineates the seam and records the four IDs and waves in the index in one pass, reporting them in the next update.
 2. The **planner** retires the original `plan.md` and writes one plan per slice into `billing-service/invoice-csv/`, `.../invoice-export-job/`, and so on; the four rows stay **unplanned** until each plan passes **plan-intake-check**.
 3. The index is rewritten and passed through **Finalise**.
-4. **orchestrate-delivery** runs from F6.1; each slice executes, verifies, and merges before the next.
+4. **orchestrate-delivery** runs from F6.1; each slice executes, returns its handoff, and merges before the next.
 
 ## 5. What keeps it honest
 

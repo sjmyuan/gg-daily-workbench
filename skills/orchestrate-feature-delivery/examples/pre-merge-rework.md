@@ -28,10 +28,7 @@ Same shape as `examples/post-implementation-rework.md` §4, with these differenc
 **Branch**: `1234-f4` (existing cell branch)
 **Test strategy**: inherited from `plan.md`
 **ADR focus**: `adr-wallet-01-payment-failure-handling.md`
-**Gate**: inherited from `plan.md`
-**Baseline**: inherited — green @ `9c1e40a` from `plan.md`
 **Autonomy**: inherited from `plan.md`
-**Gate findings**: F-1 design — timeout maps to the wrong error code
 
 ## Scope Boundary
 **May change**: checkout timeout → error-code mapping behavior in the unmerged F4 work
@@ -49,7 +46,6 @@ Same shape as `examples/post-implementation-rework.md` §4, with these differenc
 ## Steps
 1. Write the failing timeout test (generate) — reproduce the wrong error code.
 2. Fix the mapping (edit) — `CheckoutErrorMapper.java`.
-3. Exit gate (no-op) — every gate command exits 0.
 ```
 
 *(Steps abridged — each becomes a full six-field block per **plan-file-format**.)*

@@ -10,14 +10,14 @@ Backs the **write-boundary** knowledge entry and the delivery write-boundary che
 
 The delivery folder always carries a `deliveries/` path segment (`<base>/deliveries/<epic-name>/`), which anchors the boundary.
 The plan, context, and rework files inside it are owned by the dispatched **planner** and **executor** — the orchestrator never writes them.
-Gate findings go straight to the planner; the index tracks status only.
+Findings go straight to the planner; the index tracks status only.
 
 ## Enforcement layers
 
 | Layer | Where | Strength |
 |---|---|---|
 | `edit` permission — `"*": "deny"`, `"**/deliveries/**": "allow"` | Orchestrator agent | Hard block |
-| `task` allowlist — code-analyst / planner / executor / code-reviewer / spike-conductor / solution-doc-writer | Orchestrator agent | Blocks unexpected agents |
+| `task` allowlist — code-analyst / planner / executor / spike-conductor / solution-doc-writer | Orchestrator agent | Blocks unexpected agents |
 | Write-boundary doctrine + rules | Skill and agent files (all platforms) | Intent |
 | Boundary check (own-writes snapshot delta) | After each index write | Detection |
 

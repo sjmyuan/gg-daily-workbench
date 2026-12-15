@@ -11,9 +11,9 @@
 
 Ad-hoc, 15 steps: domain models (User, Role, Permission) → auth service interface → JWT generation → JWT validation → user/role repositories → registration → login → BCrypt → authorization filter → endpoints → unit tests ×2 → integration tests → security config.
 
-Materialized per **plan-input-schema**: Gate line discovered from `pom.xml` (`mvn -q compile` · `mvn test` · `mvn checkstyle:check`); minimal boundary derived — **May change**: authentication and authorization behavior and its configuration; **Must not change**: endpoints outside `/api/auth`, other modules' persistence schema; `### Step 16: Exit gate` appended last.
+Materialized per **plan-input-schema**: minimal boundary derived — **May change**: authentication and authorization behavior and its configuration; **Must not change**: endpoints outside `/api/auth`, other modules' persistence schema. No environment or exit-gate step.
 
-**verify-prerequisites**: branch `feature-user-auth` off `main` confirmed and created; dependencies resolve; baseline on `main` green (build=0 · 156 passed · lint=0). Each ✅ step commits per **commit-step** — one logical change, hash in the step's `Status`.
+**verify-prerequisites**: branch `feature-user-auth` off `main` confirmed and created; dependencies resolve. Each ✅ step commits per **commit-step** — one logical change, hash in the step's `Status`.
 
 ### Step 1: Create Domain Models ✅
 **Objective**: Create domain entities User, Role, Permission
@@ -135,14 +135,6 @@ Materialized per **plan-input-schema**: Gate line discovered from `pom.xml` (`mv
 **Validation**: protected endpoints require authentication
 **Status**: ✅ Completed · commit `e6f7g8h9`
 
-### Step 16: Exit gate ✅
-**Objective**: Prove the build, full suite, and static checks are green.
-**Files**: none
-**Source**: no-op · n/a · n/a
-**Implementation**: Adopt a same-tree full-gate receipt when one exists; otherwise run every gate command on the final tree; repair reds in place.
-**Validation**: `mvn -q compile` && `mvn test` && `mvn checkstyle:check` — all exit 0, zero failures.
-**Status**: ✅ Completed — `build=0 · test=194 passed, 0 failed · lint=0`
-
-All 16 steps completed ✅ — 15 commits plus the gate step; Exit gate receipt green (`build=0 · test=194 passed · lint=0`).
+All 15 steps completed ✅ — 15 commits; each step's local validation is recorded.
 The step list was kept current after every step, so the run resumes cleanly if interrupted.
 The plan file and context file are kept as the permanent record; git and the PR carry the history.

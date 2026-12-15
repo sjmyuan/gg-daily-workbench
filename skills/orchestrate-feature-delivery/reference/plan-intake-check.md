@@ -5,22 +5,22 @@ Backs the **planned** transition — the orchestrator's gate between a planner's
 ## What it is, and is not
 
 - **Is**: a mechanical contract read of one plan file (≤120 lines), six rows, one verdict.
-- **Is not**: a design review. The approach belongs to the planner (**plan-rubric**); the outcome belongs to **verify-cell**. Never re-derive the spec, never rewrite the plan.
+- **Is not**: a design review. The approach belongs to the planner (**plan-rubric**); the outcome belongs to the user's merge decision. Never re-derive the spec, never rewrite the plan.
 
 ## The six checks
 
 | # | Check | A fail means |
 |---|---|---|
 | 1 | The file exists at the recorded path | There is no plan |
-| 2 | Header complete: `Type` (or `Mode` on a rework), `Branch`, `Test strategy`, `Gate` (three commands), `Baseline`, `Autonomy` | The executor guesses commands or cadence |
+| 2 | Header complete: `Type` (or `Mode` on a rework), `Branch`, `Test strategy`, `Autonomy` | The executor guesses cadence or branch |
 | 3 | `## Scope Boundary` carries `May change` + `Must not change`, behavior-based; `Protected zones` stated | The boundary is unenforceable |
 | 4 | `## Risk` names an assumption with the step that tests it, plus `Expected to break first` | Risk is unfalsifiable |
-| 5 | Step 1 = environment with a `Baseline` receipt or its proof; last step = Exit gate; every step carries its six fields | The gate cannot go green |
+| 5 | Every step carries its six fields with a local, scoped `Validation`; no Prepare environment or Exit gate step | The executor guesses proof or runs a phase placeholder |
 | 6 | The plan answers the brief's done-means and cites the governing ADR without contradicting it | Right work, wrong outcome |
 
 ## Verdicts
 
-**goal-priority applies**: a failing row blocks only when the executor cannot run, or the goal cannot be verified, without it — no plan, no gate commands or exit step to prove it, no boundary at all, done-means unanswered, or a stale ADR. Any other fail is a **recorded defect**, never a queue jump.
+**goal-priority applies**: a failing row blocks only when the executor cannot run, or the goal cannot be verified, without it — no plan, no boundary at all, done-means unanswered, or a stale ADR. Any other fail is a **recorded defect**, never a queue jump.
 
 | Verdict | Action |
 |---|---|
@@ -30,9 +30,8 @@ Backs the **planned** transition — the orchestrator's gate between a planner's
 | **Fail twice on one plan** | Recovery rung 3: re-brief with both row sets and the corrected intake field, recorded in `## Notes`; a third fail → **blocked** with the trail |
 
 - A missing file is **failed**, never **planned**.
-- A gate narrowed, invented, or unratified is a row-2 fail — never a waiver.
 - A row-6 contradiction blocks: nothing runs on a stale decision.
 - Record `plan-intake: pass` in the cell's `## Notes` only when a row was arguable.
-- A pass is not an endorsement: the plan's quality is graded by the planner's rubric, and the diff by the gate.
+- A pass is not an endorsement: the plan's quality is graded by the planner's rubric.
 
 Worked example: **examples/plan-intake-check.md** — a returning plan with non-blocking defects on rows 2 and 5: recorded, executor dispatched, defects amended at the planner's next touch.
