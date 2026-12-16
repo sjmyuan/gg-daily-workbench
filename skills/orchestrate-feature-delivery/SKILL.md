@@ -1,12 +1,12 @@
 ---
 name: orchestrate-feature-delivery
-version: 7
-description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, slicing an oversized feature, sequencing or resuming cells, answering an issue, or reworking delivered or reverted code.
+version: 8
+description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, sequencing or resuming cells, answering an issue, or reworking delivered or reverted code.
 ---
 
 <when-to-use-this-skill>
 - User reports an issue or asks about a delivered feature — answer from the record
-- User finished a spike and wants features sequenced or sliced
+- User finished a spike and wants features sequenced
 - User wants the index updated or delivery resumed
 - An ADR decision changed mid-delivery
 - User asks to revert, restore, or keep the base
@@ -31,7 +31,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | Standard | Rule | Details |
 |---|---|---|
 | **write-boundary** | Only `index.md` inside `**/deliveries/**`. | [write-boundary-guide](reference/write-boundary-guide.md) |
-| **feature-definition** | Coherent, **mergeable alone**: one PR per cell, ≤40 files; slice above. `F1…`/`F3.1`. | [pr-size-slicing](reference/pr-size-slicing.md) |
+| **feature-definition** | Coherent, **mergeable alone**: one PR per cell — never sliced. `F1…`. | — |
 | **delivery-layout** | `deliveries/<epic-name>/index.md` + one `<repo>/<feature-name>/` per cell; one branch per cell. | [delivery-layout](reference/delivery-layout.md), [artifact-map](reference/artifact-map.md) |
 | **dependency-edge-types** | Per pair A → B: **merge-blocked** (develop on A's contract) · **contract-first** (parallel on stubs) · **conflict** (serialize) · **independent**. | [dependency-ordering-guide](reference/dependency-ordering-guide.md) |
 | **delivery-state-machine** | `unplanned → planned → in-progress → done`, plus `failed`, `blocked`, `superseded`. | [state-machine](reference/state-machine.md) |
@@ -48,7 +48,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <context-loading-guide>
 | Load when | Provides | Rubric (`reference/`) | Walkthrough (`examples/`) |
 |---|---|---|---|
-| Layout · slice | schema, waves | delivery-index-format · dependency-ordering-guide | multi-repo-feature-decomposition · parallel-vs-sequential-waves · oversized-feature-slicing |
+| Layout · waves | schema, waves | delivery-index-format · dependency-ordering-guide | multi-repo-feature-decomposition · parallel-vs-sequential-waves |
 | Index write | prose caps | writing-style | concise-rewrite |
 | A delivery round | brief contract | dispatch-briefs · orchestration-guide | orchestration-round |
 | Plan intake | intake rows | plan-intake-check | plan-intake-check |
@@ -61,7 +61,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <decompose-change-into-features>
 1. Gate per `clarify-request`; admit every inference as `Assumption (user-accepted, unverified)` and proceed — ask only a load-bearing inference with no defensible reading.
 2. Load ADRs (required), then the solution doc when present.
-3. Group target-state changes by ADR traceability and module boundary; slice any group estimated over the review budget along a green seam (**pr-size-slicing**).
+3. Group target-state changes by ADR traceability and module boundary. A feature stays whole — never sliced by size.
 4. Block on any ADR–solution contradiction — nothing splits on a stale decision.
 5. Assign `F1…`, a kebab-case name, and a one-line description.
 </decompose-change-into-features>
@@ -90,7 +90,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <orchestrate-delivery>
 1. Load the index, or create it per **decompose-change-into-features**.
 2. Assess waves, ready cells, and blockers; dispatch goal-critical cells first within a wave (**goal-priority**).
-3. **Plan**: dispatch the **planner** to each unplanned, develop-ready cell; run **plan-intake-check** before the cell turns **planned**. Over budget → split (**pr-size-slicing**).
+3. **Plan**: dispatch the **planner** to each unplanned, develop-ready cell; run **plan-intake-check** before the cell turns **planned**.
 4. **Execute**: dispatch the **executor** to each planned cell whose plan passed intake, respecting gating and conflicts.
 5. Build each brief per **dispatch-briefs**.
 6. At most 3 executors per wave unless `## Notes` sets another cap. Gate merges on dependencies **done**; push and PR need the wave's approval — the only standing ask.
@@ -132,7 +132,6 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> An agent stalls, asks, or fails → **agent-recovery**; stop only on a listed no-basis trigger, with the attempt trail. </rule>
 <rule> Decide-and-report: a decision with a recommendation is taken and recorded in the index, never presented for approval; the wave's push/PR approval is the only standing ask, and a record that settles no choice is the only stop. </rule>
 <rule> A plan returns → **plan-intake-check**; execution completes → record the handoff and commit in **update-delivery-index**; no **done** without a merged PR including the recorded head or the user's confirmation. </rule>
-<rule> An intake-passed plan over budget, no PR yet → split; once execution starts, record the oversize. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>
 <rule> A revert, restore, copy, or keep → a mechanical rework with a `Source`. </rule>
 <rule> Any investigation starts at **triage-issue** — answer from the record and read a bounded file yourself; dispatch when it spans areas or needs isolation; a goal-irrelevant, non-blocking issue defers there, recorded in `## Notes`, never preempting goal work. </rule>

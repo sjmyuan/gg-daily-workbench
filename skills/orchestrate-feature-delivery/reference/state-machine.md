@@ -26,7 +26,6 @@ The delivery index is the single source of truth; **update-delivery-index** and 
 - A cell that takes a pre-merge rework stays **in-progress** and re-enters execution on the rework file.
 - A cell the user declines to merge becomes **superseded**, with the reason in `## Notes`.
 - A replaced cell is **superseded**.
-- A plan-time split replaces a **planned** cell with its slices; each slice starts **unplanned** and turns **planned** only when its own plan passes **plan-intake-check** (see **reference/pr-size-slicing.md**).
 
 ## Readiness predicates
 

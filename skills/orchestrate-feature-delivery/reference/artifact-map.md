@@ -30,7 +30,7 @@ Never copy a spike artifact into `index.md`, `context.md`, or `plan.md` — link
 
 | Spike | Delivery |
 |---|---|
-| Areas × problems (decisions) | Features × repos (deliverable slices) |
+| Areas × problems (decisions) | Features × repos (deliverable cells) |
 | A problem is a "How to …?" decision | A feature is a coherent, independently valuable unit |
 
 - One feature may span several ADRs/areas; one ADR may drive several features/cells.

@@ -42,8 +42,6 @@ Artifact base: `[<base>]` · [one-line epic scope]
 | F1 | wallet-contracts | 0 | repo-a | — | adr-wallet-01 | — | Wallet DTOs + envelope |
 | F2 | wallet-service | 1 | repo-b | F1 (merge-blocked) | adr-wallet-01 | — | Wallet service + ledger |
 
-A **sliced** feature gets one row per slice — `F3.1`, `F3.2` — in wave order; `Dependencies` names the slice. No new columns (**reference/pr-size-slicing.md**).
-
 ## Waves
 | Wave | Features | Merge gate |
 |---|---|---|
@@ -89,7 +87,7 @@ Each cell carries a brief that seeds **plan-development-task** and every later d
 - **Known locations**: `file:line` and symbols already located for this cell — never re-searched by the agent
 - **Ruled out**: rungs already failed, options already rejected, questions already answered for this cell
 - **Assumptions**: `Assumption (user-accepted, unverified)` — one line each, never in `context.md`
-- **Constraints**: one PR per cell — a slice is a cell (`F3.1`), never a sub-PR; may merge with other features when convenient
+- **Constraints**: one PR per cell — never sliced; may merge with other features when convenient
 - **Delegated scope**: enabling-work bumps approved during delivery — `Scope +<what> (delegated, <date>)`; passed to the planner and executor
 - **Branch**: the branch name for this cell, from the repo's conventions row once filled (the first cell fills it — **delivery-layout**); created by the executor's **verify-prerequisites**, pushed only after user confirmation
 - **Integration**: return the branch and commits under `Push: batched`; push and open the PR after the wave's approval; return the PR reference in the executor handoff

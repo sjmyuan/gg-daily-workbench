@@ -47,7 +47,7 @@ An item enters only if it can change this unit's next action. In order:
 
 | Target | Beyond the cell brief | Mode |
 |---|---|---|
-| **planner** | Drivers and constraints, dependency contract surface, known locations, acceptance assumptions, the review budget | Digest + inline |
+| **planner** | Drivers and constraints, dependency contract surface, known locations, acceptance assumptions | Digest + inline |
 | **executor** | Plan path, base ref, active `rework.md`, branch, prior-round findings, push mode | Path + inline |
 | **L1 investigator** | The question, what the record already established, known locations, already-searched | Digest |
 | **spike conductor (L3)** | Delta scope, the trigger that chose L3, prior artifacts and the findings they cover | Path + digest |
