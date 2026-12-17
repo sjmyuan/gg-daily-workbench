@@ -7,7 +7,7 @@ Inventory of doctrine mirrored between `plan-development-task` and `execute-plan
 | Pair | Planner side | Executor side | Stays identical |
 |---|---|---|---|
 | Provenance | `provenance-first.md` | `provenance-proof.md` | Source table, ladder, proof commands, defaults |
-| Scope boundary | `scope-boundary.md` | `scope-boundary-check.md` | Materiality test, incidental list, zone semantics |
+| Scope boundary | `scope-boundary.md` | `scope-boundary-check.md` | Materiality test, incidental list, zone semantics, pattern-first risk rule |
 | Step format | `plan-file-format.md` | `step-tracking-format.md` | Six fields, order, status semantics, frozen `Implementation`, no environment or exit-gate step |
 | TDD loop | `tdd-guardrails.md` (Iron Law section) | `execute-step` (SKILL.md) | Three-beat loop, fold-not-drop, skip justification, behavior change → new unit |
 | Writing style | `writing-style.md` | `writing-style.md` | BLUF rule, core caps, banned phrases |

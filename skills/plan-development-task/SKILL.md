@@ -1,6 +1,6 @@
 ---
 name: plan-development-task
-version: 6
+version: 7
 description: Plan development work — diagnose the change, choose the evidence that proves it, shape units an executor can run, and amend in-flight plans. Prefer the project's own equivalent when one exists. Use when fixing a bug, adding a feature, refactoring, restoring, porting, copying, keeping, reworking, or amending a plan.
 ---
 
@@ -28,7 +28,7 @@ A brief marked `Mode: delivery` ratifies scope and persistence: never ask the us
 | **test-strategy** | One evidence strategy per plan; unit granularity is yours; `test-first` never waived. | **reference/test-strategy.md** |
 | **test-quality** | Each planned test names the production change it catches and exercises real behavior, never mocks. | **reference/test-quality.md** |
 | **tdd-guardrails** | Three-beat loop — failing test first, green, in-unit refactor while green; skipping a beat needs a recorded justification. Hard to test → refactor only when the requested behavior needs it. | **reference/tdd-guardrails.md** |
-| **scope-boundary** | Gates on behavior, never paths — a new guard included: **May change** · **Must not change** · **Protected zones** · **Must match**; stop only on material change. | **reference/scope-boundary.md** |
+| **scope-boundary** | Gates on behavior, never paths; risks follow an established repo pattern, else ask: **May change** · **Must not change** · **Protected zones** · **Must match**; stop only on material change. | **reference/scope-boundary.md** |
 | **scoped-validation** | No environment or exit-gate step, no local full-suite gate or baseline; each step's `Validation` is local and scoped. | **reference/plan-file-format.md**, **reference/plan-rubric.md** |
 | **plan-amendment** | Amend in place: ✅ frozen, letter suffixes for insertions, `⏭ abandoned — <reason>`, never renumber. | **reference/plan-amendment.md** |
 | **rework-plan-convention** | A sibling rework file holds only the delta; `plan.md` stays frozen. | **reference/rework-plan-convention.md** |
@@ -86,7 +86,7 @@ Load **reference/plan-refactor.md**; shape the plan per its judgment guidance.
 <define-scope-boundary>
 1. Derive the zones from the classified type, the confirmed scope, and — for a delivery cell — the governing ADR.
 2. Name **May change** and **Must not change** by observable behavior, not by path; add `Must match` per restored path, **Expected files** as advisory, and any **Protected zone**.
-3. Apply the materiality test (see **scope-boundary**) to every exclusion; keep stop triggers material-only.
+3. Resolve each risk pattern-first per **scope-boundary** — follow an established repo pattern, ask when none — then apply the materiality test to every exclusion.
 4. Present the zones; `Mode: delivery` ratifies them by default. Hand the boundary to the plan and **export-plan**.
 </define-scope-boundary>
 <amend-plan>

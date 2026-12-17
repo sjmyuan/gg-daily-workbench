@@ -1,6 +1,6 @@
 ---
 name: execute-plan
-version: 6
+version: 7
 description: Execute structured development plans with progress tracking, validation, and recovery. Prefer the project's own equivalent when one exists. Use when executing, resuming, recovering, or reviewing an executed plan, a delivery cell, or a rework plan.
 ---
 
@@ -26,7 +26,7 @@ Each feature owns a folder holding `plan.md` (live step tracking) and `context.m
 Steps are `### Step N: [Title] [emoji]` blocks — Objective / Files / Source / Implementation / Validation / Status: **reference/step-tracking-format.md**.
 </plan-format>
 <scope-boundary-check>
-The `## Scope Boundary` gates on **behavior**, not paths: **Must not change** is the gate, **Protected zones** stop unless **May change** names them, **Expected files** is advisory: **reference/scope-boundary-check.md**.
+`## Scope Boundary` gates by behavior, not paths: **Must not change** gates; **Protected zones** stop unless **May change** names them with a repo pattern; **Expected files** advisory: **reference/scope-boundary-check.md**.
 </scope-boundary-check>
 <change-provenance>
 Every step carries a `Source` from `no-op` · `base` · `port` · `copy` · `edit` · `generate`, cheapest first; a revert, keep, copy, or port is proven by diff against its ref: **reference/provenance-proof.md**.
@@ -81,7 +81,7 @@ A rework is a sibling `rework.md` — only its steps: **reference/execution-mode
 </handle-errors>
 <check-scope-boundary>
 1. Read the **Scope Boundary** — absent → infer **May change** — then classify the change by the behavior it alters.
-2. Incidental or in-boundary → proceed with a one-line `Deviation:` note. Material (a new guard or validation included), `Must match` drift, or an unnamed protected zone → hold and ask once; ambiguity → batch at the step end.
+2. Incidental, in-boundary, or a repo-pattern match → log `Deviation:` and proceed; a new guard with no pattern, `Must match` drift, or uncovered protected zone → hold and ask once; batch step-end ambiguities.
 </check-scope-boundary>
 <guard-destructive-operation>
 1. Split the command into segments and classify each with its resolved target paths per **destructive-operation-policy**.
@@ -95,7 +95,7 @@ Validation is **local and scoped per step**; the plan is the contract, not the e
 4. **No test runs locally at all** → ask; a plan whose Validation cannot be checked locally gets a recorded `Validation:` note, never a guessed pass.
 </run-validation-checkpoints>
 <place-tests>
-1. Locate existing tests for the changed code — same class, same level — then apply **execution-conventions**: covered → add nothing, a home → extend, none → mirror the class.
+1. Locate tests for the changed code — same class, level — apply **execution-conventions**: covered → add nothing, a home → extend, none → mirror a test pattern; no precedent → ask.
 2. Record the placement in `Status` and run the affected tests.
 </place-tests>
 <verify-prerequisites>

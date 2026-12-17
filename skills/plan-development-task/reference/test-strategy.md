@@ -31,6 +31,7 @@ No template fixes the step count; the plan decides.
 ## The Iron Law still applies
 
 `test-first` means the test is written and watched to fail before the code changes. Strategy selection chooses the **evidence**; it never waives it (see **[tdd-guardrails.md](tdd-guardrails.md)**).
+When the repo has no test precedent at the change's level and the request names no tests, ask the user before creating test infrastructure; a confirmed exception is recorded in `context.md`.
 
 ## Failure modes
 

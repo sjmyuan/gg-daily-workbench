@@ -13,7 +13,7 @@ An opt-in **Must match** zone adds reference equality for paths that must be res
 |---|---|---|
 | **Behavior gate** | **May change** / **Must not change** behaviors, contracts, and ADR decisions | Change outside **May change** → stop and ask |
 | **Must match** (opt-in) | Paths that must equal a pinned ref — `Must match: <path> @ <ref>` | Diff against the ref non-empty → stop and ask |
-| **Protected zones** | Schema and migrations, infrastructure, secrets and credentials, public API, other ADRs | Any touch → stop and ask; material unless **May change** names it |
+| **Protected zones** | Schema and migrations, infrastructure, secrets and credentials, public API, other ADRs | Any touch → stop and ask, unless **May change** names it and an established repo pattern covers it |
 | **Expected files** | Files likely to change — advisory only | Unlisted file that changes no behavior → proceed and log |
 
 Default protected zones apply to every plan unless **May change** names them; list additions only.
@@ -24,7 +24,7 @@ Zone order in a plan: **May change** · **Must match** · **Expected files** · 
 Stop and ask only when a change answers **yes** to any question:
 
 1. Alters observable behavior outside **May change**?
-2. Touches a protected zone?
+2. Touches a protected zone outside an established repo pattern named in **May change**?
 3. Leaves a **Must match** path unequal to its ref?
 4. Leaves the step's objective unverified after two attempts?
 5. Requires an irreversible or destructive action?
@@ -37,12 +37,16 @@ Formatting, whitespace, indentation, import order, line endings, lockfiles, gene
 
 Never incidental: a behavior change, a protected-zone edit, a deleted test, a dependency swap with runtime effect.
 
-## Defensive changes
+## Pattern-first risk handling
 A guard, validation, retry, timeout, or fallback is a behavior change: it makes something fail, block, or retry that previously did not. It sits under **May change** like any other change.
+Before adding one for a spotted risk, search the repo for an established same-class, same-level pattern.
 
+- **Found** → follow the pattern and accept its residual risk; record one accepted-gap line under `## Risk` — no extra guard, step, or question.
+- **None** → ask the user with options and a recommended default; act only after confirmation — never invent a pattern.
+- **Still ask** when the pattern would accept a security, data-loss, or irreversible risk; pattern-first accepts the repo's risk level, not a harmful practice.
 - **Rigor baseline = the surrounding code's rigor.** Raise it only when the request names the case.
 - **Name the trigger.** Each new branch names the production input or event that reaches it. No reachable trigger → no branch, no test.
-- **Inherited gaps stay open.** A case the current code never handled and the request does not name is one line under `## Risk` as an accepted gap — never a step.
+- **Inherited gaps stay open.** A case the current code never handled and the request does not name is one line under `## Risk` as an accepted gap — never an unrequested step; unresolved risk with no pattern goes to the ask above.
 
 ## Writing the block
 
@@ -73,6 +77,8 @@ Never assert an unstated diff, a commit hash, or an unstated byte-identical file
 | "Whitespace differs, so the step failed" | Cosmetic; normalize the diff and proceed |
 | "The commit message differs from the plan" | Messages are illustrative; follow repo convention |
 | "Ask just in case" | Ask only on material changes; log the rest |
+| "No other code handles this, so I will add a guard" | No repo pattern → ask the user; never invent a defense |
+| "I can do safer than the repo pattern" | Follow the established pattern; its residual risk is accepted |
 | "It is only a small behavior change" | Behavior changes are material at any size |
 | "The code could crash on a null or empty input" | Only if a caller, the request, or an existing test can supply it |
 | "The refactor is equivalent, so it matches" | Only a `Must match` path is checked for equality; equivalence is `behavior-equal` |

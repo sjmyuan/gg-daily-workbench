@@ -13,7 +13,7 @@ Applies to bug fixes, features, and behavior-changing refactors.
 The loop is three beats inside the unit: **RED** (the test fails for the target reason) → **GREEN** (make it pass) → **REFACTOR** (clean in place while it stays green). The third beat is executor-owned and folds into the unit — never a standalone step; skipping it for a step whose own diff left rough edges is recorded as a justification in `context.md`. A refactor that changes behavior is a new unit with its own failing test.
 
 - Fewer, merged units are allowed when a test is still written first and watched to fail. Consolidation never means skipping the failing run.
-- Skipping test creation is allowed only for non-behavioral changes — config values with no logic, type-only additions, docs, and mechanical restores or ports (see **change-provenance**). Record the justification in `context.md`.
+- Skipping test creation is allowed only for non-behavioral changes — config values with no logic, type-only additions, docs, and mechanical restores or ports (see **change-provenance**) — or when the user confirms a no-test-precedent exception. Record the justification in `context.md`.
 
 ## Rationalizations to Reject
 
@@ -26,7 +26,7 @@ The loop is three beats inside the unit: **RED** (the test fails for the target 
 | "Deleting X hours is wasteful" | Sunk cost — the choice is a trusted rewrite vs. untrusted code |
 | "Need to explore first" | Explore, throw the exploration away, start with TDD |
 | "TDD will slow me down" | TDD catches bugs before commit; shortcuts mean debugging in production |
-| "Existing code has no tests" | Add tests for the existing code you are about to change |
+| "Existing code has no tests" | Check for a repo test pattern; none → ask before introducing tests; a pattern or confirmation → test-first still applies |
 | "Skip TDD just this once" | Stop — this is rationalization |
 | "Revert it and skip the test" | A restore needs an equality proof; a behavior change still needs its failing test |
 
