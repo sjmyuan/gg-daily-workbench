@@ -17,7 +17,7 @@ Findings go straight to the planner; the index tracks status only.
 | Layer | Where | Strength |
 |---|---|---|
 | `edit` permission — `"*": "deny"`, `"**/deliveries/**": "allow"` | Orchestrator agent | Hard block |
-| `task` allowlist — code-analyst / planner / executor / spike-conductor / solution-doc-writer | Orchestrator agent | Blocks unexpected agents |
+| `task` allowlist — code-analyst / planner / executor / spike-conductor / solution-doc-writer / blocker-resolver | Orchestrator agent | Blocks unexpected agents |
 | Write-boundary doctrine + rules | Skill and agent files (all platforms) | Intent |
 | Boundary check (own-writes snapshot delta) | After each index write | Detection |
 

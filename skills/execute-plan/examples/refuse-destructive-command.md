@@ -10,6 +10,8 @@ The executor inspects the scope boundary and sees `src` is source code, not gene
 
 ### Input
 
+Plan step excerpt (abridged — full schema in `the canonical plan-file-format template`) and its boundary:
+
 - Plan step: `rm -rf src`
 - Resolved target: `/repo/src` — 38 tracked files
 - Boundary: `Expected files: src/**` (files may change, but not be deleted wholesale)

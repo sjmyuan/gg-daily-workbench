@@ -35,6 +35,7 @@ Each agent exists in three platform copies — `claude-agents/`, `opencode-agent
 | algorithm-assistant | design-algorithm |
 | annual-review-writer | write-annual-review |
 | blog-assistant | write-blog |
+| blocker-resolver | — (own diagnose-fix-verify contract, no skill) |
 | code-analyst | investigate-code, draft-adr, document-findings |
 | code-reviewer | review-code |
 | english-corrector | correct-english |

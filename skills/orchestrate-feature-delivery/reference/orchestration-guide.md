@@ -15,6 +15,7 @@ Dispatch buys one of two things: **isolation** (bulk context stays out of yours)
 | Revise one ADR (L2) | **code-analyst** (`adr-rewrite`) | always — authorship of a decision |
 | Spike decisions (L3; incl. rework) | **spike-conductor** | on a stated trigger |
 | Update the solution doc | **solution-doc-writer** | always — authorship |
+| Clear a blocker no rung answers (rung 5) | **blocker-resolver** | once per cause — a second failure stops the cell **blocked** |
 
 - **One cell per agent**; the planner writes the feature folder's `plan.md` + `context.md`, the executor runs that plan.
 - **You never write code, a plan, or an ADR** — your writes stay inside `deliveries/**`, and only `index.md`.
@@ -27,11 +28,11 @@ Every role this skill names is a job, not necessarily an agent name. Resolve it 
 | Rung | Use when | Target |
 |---|---|---|
 | 1 | The project's agent registry has an agent whose scope matches the role and whose permissions fit it | That **project agent** — it wins over the named one |
-| 2 | The platform exposes the role's named agent | **planner**, **executor**, **code-analyst**, **spike-conductor**, **solution-doc-writer** |
+| 2 | The platform exposes the role's named agent | **planner**, **executor**, **code-analyst**, **spike-conductor**, **solution-doc-writer**, **blocker-resolver** |
 | 3 | Neither exists, but the platform has a default agent | The **default agent**, with the role's skill and write boundary named in the brief |
 | 4 | No target can carry the role | **Blocked** — record it and report; never write the artifact yourself |
 
-Role skill, applied by whatever agent resolves the role: planner → **plan-development-task** · executor → **execute-plan** · code-analyst → **investigate-code**, **draft-adr** (`adr-rewrite`), or **document-findings** · spike-conductor → **conduct-spike** · solution-doc-writer → **write-solution-doc**.
+Role skill, applied by whatever agent resolves the role: planner → **plan-development-task** · executor → **execute-plan** · code-analyst → **investigate-code**, **draft-adr** (`adr-rewrite`), or **document-findings** · spike-conductor → **conduct-spike** · solution-doc-writer → **write-solution-doc** · blocker-resolver → none (its own diagnose-fix-verify contract).
 
 - Match on **scope and permissions, not availability**: a general coding agent is a fine executor and a bad ADR author — it edits instead of deciding.
 - The **role contract travels with the dispatch**: name the role skill and what the agent may write. An unqualified dispatch lands on the default agent, which then plans and executes without the plan-first gate.
@@ -49,15 +50,20 @@ Role skill, applied by whatever agent resolves the role: planner → **plan-deve
 
 ## Recovery ladder
 
-A stall, question, or failure is the orchestrator's problem before it is the user's — it holds the record the agent needs. Four rungs; take the highest one that clears it.
+A stall, question, or failure is the orchestrator's problem before it is the user's — it holds the record the agent needs. Five rungs; take the highest one that clears it.
 
 | Rung | Signal | Action | Dispatches |
 |---|---|---|---|
 | **1 Answer** | The agent asks what the record already settled (index, ADR, `context.md`, plan, prior verdicts) | Reply with the digest and let it continue | 0 |
 | **2 Do** | A code fact is missing, contradicted, or guessed | Read it yourself when the read is bounded; otherwise dispatch **code-analyst** and feed the evidence back | 0–1 |
 | **3 Re-brief / re-route** | A path, intake field, dependency contract, or convention was missing — or the wrong agent or rung ran | Return the corrected brief to the same agent; a pending plan step wrong or obsolete → **planner** amends the same `plan.md`; ADR drift → **code-analyst**; cell stays **in-progress** — no new folder, file, or cell | 0–1 |
-| **4 Retry → decide** | Transient error, no diagnosis, work unchanged | Re-dispatch the same brief once; then take the recommended next move — re-brief, alternate agent, or **blocked** with the trail — and report; **blocked** when the cell cannot proceed | 1 |
+| **4 Retry → decide** | Transient error, no diagnosis, work unchanged | Re-dispatch the same brief once; then take the recommended next move — re-brief or **blocked** with the trail — and report; **blocked** when the cell cannot proceed | 1 |
+| **5 Blocker** | Cause unknown, or the fix needs code, config, build, test, or environment work inside the cell — no rung answers | Dispatch **blocker-resolver** once with the blocker packet | 1 |
 
+- **Blocker rung only when** — cause unknown or the fix needs code, config, build, test, or environment work inside the cell's repo and branch; the cell cannot proceed without it.
+- **Not a blocker dispatch** — a decision gap (ADR, scope, done-means) → **code-analyst** / **planner** / stop; credentials, access, cost, or capacity → stop; an irreversible or out-of-plan action → stop; another cell's branch or an epic-wide change → that cell or stop.
+- **One attempt** — record `<cell> — <cause> → blocker` in `## Notes`; a repeated cause or an `UNRESOLVABLE` return ends at **blocked** with the trail, options with cost, and one recommendation.
+- **Verify the verdict** — confirm a `RESOLVED` verdict's evidence before the cell resumes **in-progress** on the **executor**'s re-dispatch.
 - A rung that already failed for the same cause is never repeated; two attempts on one cause ends recovery.
 - Never invent an answer: a question the record does not settle is rung 2 or a stop.
 - Resume an interrupted agent from the last completed step in the active rework file (or `plan.md`), skipping ✅ and ⏭.

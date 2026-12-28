@@ -27,8 +27,8 @@ Keywords "add", "configurable" → **Feature** (new configuration capability). *
 # Plan: configurable-retry-settings — retry count and delay come from configuration
 **Type**: feature
 **Branch**: `configurable-retry-settings` off `main`
-**Test strategy**: type/config-only — configuration-only change; the suite plus a startup check is the proof.
-**Autonomy**: auto — config-only; the startup check is cheap enough at every step.
+**Test strategy**: test-first — default and override binding are behavior that needs proof.
+**Autonomy**: auto — the binding tests are cheap at every step.
 
 ## Scope Boundary
 **May change**: retry configuration behavior (max count, delay)
@@ -54,6 +54,6 @@ Keywords "add", "configurable" → **Feature** (new configuration capability). *
 ## Validation
 
 - [x] Tests cover defaults and overrides — not just the happy path
-- [x] `type/config-only` is the strategy, and the suite plus a startup check is the stated proof
+- [x] `test-first` is the strategy; defaults and overrides each have a failing test before the binding change
 - [x] Binding, consuming, and removing the constants share one verdict — so they share one step
 - [x] Each step's validation is local and scoped; no environment or exit-gate step

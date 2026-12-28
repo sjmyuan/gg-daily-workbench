@@ -27,6 +27,8 @@ Record each step in the plan file using this format (each line one fact):
 
 `[letter]` appears only for amendment insertions (`Step 3a`); file order is execution order.
 
+**Validation** carries the proof for the step's strategy: a `test-first` step records the failing run before the change and the passing run after; a `characterization-first` step records the tests staying green.
+
 When a step is abandoned by an approved amendment, keep its number and record `**Status**: ⏭ Abandoned — <reason>`; it has no commit and is skipped on resume.
 
 A 🔄 step found at resume is interrupted work with no commit: re-enter it per **track-plan** — restore to the checkpoint and re-run, or continue deliberately with a `Deviation:` note. It never becomes ✅ without its `Validation`.

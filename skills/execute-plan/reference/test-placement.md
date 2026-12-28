@@ -2,6 +2,12 @@
 
 Before writing any test code for a step, decide where tests belong — check existing coverage first, then extend existing tests when possible; create a new file only when no natural home exists.
 
+## Ordering with TDD
+
+- `test-first`: write or extend the test first, run it, confirm it fails for the target reason, then change production code until it passes; the step's `Validation` records both runs.
+- `characterization-first`: add or extend the tests against current behavior first; they pass immediately and stay green through the restructure.
+- `type/config-only` or `none (mechanical)`: use the plan's stated proof; place tests only when the behavior is covered by the plan's strategy.
+
 | Situation | Action |
 |---|---|
 | Behavior already covered by an existing test | Run it; add nothing unless an assertion is wrong or missing |

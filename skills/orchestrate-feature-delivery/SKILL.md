@@ -1,6 +1,6 @@
 ---
 name: orchestrate-feature-delivery
-version: 8
+version: 9
 description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, sequencing or resuming cells, answering an issue, or reworking delivered or reverted code.
 ---
 
@@ -39,7 +39,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
 | **plan-intake** | Six mechanical checks; a goal-blocking fail holds the executor, a non-blocking defect is recorded and execution proceeds (**goal-priority**); never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
 | **agent-dispatch** | Resolve the role first; dispatch only for its stated reasons; the brief is a delta within budget. | [orchestration-guide](reference/orchestration-guide.md) |
-| **agent-recovery** | Clear a stall before the user: answer, do, re-brief, retry; stop only when no rung clears it. | [orchestration-guide](reference/orchestration-guide.md) |
+| **agent-recovery** | Clear a stall before the user: answer, do, re-brief, retry, one **blocker-resolver**; stop only when no rung clears it. | [orchestration-guide](reference/orchestration-guide.md) |
 | **rework-modes** | Sibling `rework.md` (post-merge dated); `plan.md` frozen; post-merge adds a feature. | [rework-modes](reference/rework-modes.md) |
 | **adr-change** | Versionless — drift from **code-analyst** (`adr-rewrite`) or the user; route governed cells by status. | [orchestration-guide](reference/orchestration-guide.md) |
 | **concise-writing** | The index is a board: **≤8,000 chars / ≤120 lines**. | [delivery-index-format](reference/delivery-index-format.md), [writing-style](reference/writing-style.md) |
@@ -128,8 +128,8 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> No index yet → **decompose-change-into-features** → **map-features-to-repos** → **order-feature-delivery** → **produce-delivery-index**. </rule>
 <rule> Index exists → **orchestrate-delivery**, or **resume-delivery** for an interrupted epic. </rule>
 <rule> A cell's state changed → **update-delivery-index**; a read changes nothing. </rule>
-<rule> A dispatch names the resolved agent, its role skill, model, `Mode: delivery`, and the callee's artifact paths absolutely — repo root, cell folder, `plan.md` / active rework file, `context.md` when present — per **reference/dispatch-briefs.md**; the brief is all a fresh-context callee sees. No role resolves silently, and no dispatched agent asks the user. </rule>
-<rule> An agent stalls, asks, or fails → **agent-recovery**; stop only on a listed no-basis trigger, with the attempt trail. </rule>
+<rule> A dispatch names the resolved agent, its role skill (if any), model, `Mode: delivery`, and the callee's artifact paths absolutely — repo root, cell folder, `plan.md` / active rework file, `context.md` when present — per **reference/dispatch-briefs.md**; the brief is all a fresh-context callee sees. No role resolves silently, and no dispatched agent asks the user. </rule>
+<rule> An agent stalls, asks, or fails → **agent-recovery**; one **blocker-resolver** dispatch per cause, then **blocked** with the trail; stop only on a listed no-basis trigger. </rule>
 <rule> Decide-and-report: a decision with a recommendation is taken and recorded in the index, never presented for approval; the wave's push/PR approval is the only standing ask, and a record that settles no choice is the only stop. </rule>
 <rule> A plan returns → **plan-intake-check**; execution completes → record the handoff and commit in **update-delivery-index**; no **done** without a merged PR including the recorded head or the user's confirmation. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>

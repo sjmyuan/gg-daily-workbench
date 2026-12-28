@@ -12,7 +12,7 @@ The delivery index is the single source of truth; **update-delivery-index** and 
 | **in-progress** | Execution running or complete, awaiting PR / merge |
 | **done** | PR merged (recorded head commit included), or user-confirmed |
 | **failed** | Agent error (reason recorded) |
-| **blocked** | Cannot proceed — a gap the record cannot settle, or a blocker with no next step; never a dependency or merge wait, never a cause the recovery ladder can clear |
+| **blocked** | Cannot proceed — a gap the record cannot settle, or a blocker the one **blocker-resolver** dispatch could not clear; never a dependency or merge wait, never a cause the recovery ladder can clear |
 | **superseded** | Replaced by another cell's outcome, or a delivered cell the user declines to merge |
 
 ## Transitions
@@ -21,6 +21,7 @@ The delivery index is the single source of truth; **update-delivery-index** and 
 
 - **in-progress** covers execution running or complete, and stays until the PR merges or the user confirms.
 - A recovered **failed** cell returns to **in-progress** on the recovery dispatch; a stop — a gap the record cannot settle — is what makes it **blocked**.
+- A `RESOLVED` blocker verdict returns the cell to **in-progress** on the executor re-dispatch; an `UNRESOLVABLE` verdict or a repeated cause makes it **blocked** for the user.
 - A cell waiting on a dependency's plan or merge keeps its own status — **blocked** is never a wait state.
 - **done** requires the merged PR to include the recorded head commit, or the user's explicit confirmation. There is no separate review stage.
 - A cell that takes a pre-merge rework stays **in-progress** and re-enters execution on the rework file.

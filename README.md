@@ -117,11 +117,12 @@ Each file uses native **OpenCode V2** frontmatter per the
 | `user-story-writer.md` | **Primary** — conversational user-story writer that drafts, refines, and updates user stories (incl. Jira/Azure DevOps) | `draft-user-story` |
 | `prompt-engineer.md` | **Primary** — crafts and refines effective prompts and agent files by applying the SKR framework | `craft-prompt` |
 | `skill-creator.md` | **Primary** — creates, edits, and reviews skills (SKILL.md) by applying the create-skill / review-skill workflows | `create-skill`, `review-skill` |
+| `blocker-resolver.md` | **Subagent** — clears one blocker no role agent can: reproduce, diagnose, smallest fix, verify, RESOLVED or UNRESOLVABLE | — (own contract, no skill) |
 | `code-analyst.md` | Turn a code area into the named artifact — tagged answer, gated ADR, ADR rewrite, or findings pair — in one session | `investigate-code`, `draft-adr`, `document-findings` |
 | `code-reviewer.md` | **Primary** — read-only code review | `review-code` |
 | `executor.md` | Execute an existing plan (never plans) | `execute-plan` |
 | `learner.md` | Extract knowledge from history (self-dispatch for parallelism) | `learn-from-history` |
-| `orchestrate-delivery.md` | **Primary** — delivery orchestrator: reads and reasons in-session, dispatches the plan/execute/spike/ADR/solution-doc sub-agents, tracks the delivery index | `orchestrate-feature-delivery` |
+| `orchestrate-delivery.md` | **Primary** — delivery orchestrator: reads and reasons in-session, dispatches the plan/execute/spike/ADR/solution-doc/blocker sub-agents, tracks the delivery index | `orchestrate-feature-delivery` |
 | `planner.md` | Diagnose the change, choose its evidence, and persist a plan an executor can run (never executes) | `plan-development-task`, `investigate-code` |
 | `solution-doc-writer.md` | Compile solution documents (C4, sequence, RAID/RACI) | `write-solution-doc` |
 | `spike-conductor.md` | **Primary** — run decision-first spikes, dispatch area sessions at scale, verify results | `conduct-spike`, `question-everything` |
@@ -131,7 +132,7 @@ Each file uses native **OpenCode V2** frontmatter per the
 
 - One markdown file per agent; **the filename becomes the agent ID** (e.g. `code-reviewer.md` → `code-reviewer`). There is no `name:` field.
 - `description` explains the purpose; opencode shows it to the model choosing a subagent.
-- `mode`: `primary` | `subagent` | `all` — V2 defaults a new custom agent to `primary`. `algorithm-assistant.md`, `annual-review-writer.md`, `blog-assistant.md`, `english-corrector.md`, `orchestrate-delivery.md`, `prompt-engineer.md`, `skill-creator.md`, `translator.md`, and `user-story-writer.md` are `primary`; `code-analyst.md`, `code-reviewer.md`, and `spike-conductor.md` are `all` (usable as primary or dispatched); `executor.md`, `learner.md`, `planner.md`, `solution-doc-writer.md`, and `svg-assistant.md` are `subagent` (dispatch targets only).
+- `mode`: `primary` | `subagent` | `all` — V2 defaults a new custom agent to `primary`. `algorithm-assistant.md`, `annual-review-writer.md`, `blog-assistant.md`, `english-corrector.md`, `orchestrate-delivery.md`, `prompt-engineer.md`, `skill-creator.md`, `translator.md`, and `user-story-writer.md` are `primary`; `code-analyst.md`, `code-reviewer.md`, and `spike-conductor.md` are `all` (usable as primary or dispatched); `blocker-resolver.md`, `executor.md`, `learner.md`, `planner.md`, `solution-doc-writer.md`, and `svg-assistant.md` are `subagent` (dispatch targets only).
 - `permissions` is an **ordered list** of `{ action, resource, effect }` rules; the **last matching rule wins**, so broad rules precede exceptions.
 - Action names are V2 strings: `read`, `edit`, `glob`, `grep`, `shell`, `subagent`, `skill`, `question`, `webfetch`, `websearch`, `external_directory`, MCP tools. `bash`, `task`, `write`, `patch` are V1 names; `list`, `lsp`, and `todowrite` are not V2 permission actions.
 - The markdown body is the agent's system prompt.
@@ -148,7 +149,7 @@ Each agent declares its tool set explicitly — `read`, `glob`, `grep`, `edit`, 
 | Folder-scoped writers — `orchestrate-delivery` (`deliveries`), `spike-conductor` and `code-analyst` (`spikes`) | `edit *` deny, then `edit */deliveries/*` allow (V1 `**/deliveries/**` translated literally; same for `spikes`), plus a `deliveries/*` / `spikes/*` allow for in-project paths. `code-analyst` additionally allows `*/findings-*.md` and `*/evidence-*.md` for a findings pair written outside a spike |
 | Dispatch — every agent | no `subagent` rule: `mode` decides (`primary` cannot be dispatched, `subagent` and `all` can); an unmatched action resolves through the base `*` allow |
 | No network — **every** agent | `webfetch *` and `websearch *` deny |
-| Full access — `executor`, `learner` | every action above allowed; `learner` also dispatches its own copies, which it reaches through `mode` |
+| Full access — `executor`, `learner`, `blocker-resolver` | every action above allowed; `learner` also dispatches its own copies, which it reaches through `mode` |
 
 - Per V2's base policy, actions not listed (`question`, `external_directory`, Code Mode's `execute`, MCP tools) remain allowed.
 
@@ -197,7 +198,7 @@ Dispatching agents and their targets:
 
 | Agent | Dispatches |
 |---|---|
-| `orchestrate-delivery` | code-analyst, planner, executor, code-reviewer, spike-conductor, solution-doc-writer |
+| `orchestrate-delivery` | code-analyst, planner, executor, code-reviewer, spike-conductor, solution-doc-writer, blocker-resolver |
 | `spike-conductor` | code-analyst, solution-doc-writer |
 | `learner` | learner (self-dispatch) |
 | `code-reviewer` | code-reviewer (fan-out) |

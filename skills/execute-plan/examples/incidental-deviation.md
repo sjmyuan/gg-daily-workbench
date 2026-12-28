@@ -6,7 +6,7 @@
 
 ## Plan in Execution
 
-Excerpt of the plan file; header, metadata, and `## Steps` heading are unchanged.
+Excerpt of the plan file (abridged — full schema in `the canonical plan-file-format template`); header metadata is unchanged (`**Test strategy**: test-first`) and the `## Steps` heading is unchanged.
 
 ```markdown
 ## Scope Boundary
@@ -16,13 +16,13 @@ Excerpt of the plan file; header, metadata, and `## Steps` heading are unchanged
 **Protected zones**: none added
 ```
 
-### Step 2: Fix ID mapping logic in DataImportedHandler ✅
+### Step 1: Publish the source ID ✅
 
-**Objective**: Publish the original source ID.
-**Files**: `DataImportedHandler.java`
+**Objective**: Outgoing events carry the record's own ID.
+**Files**: `DataImportedHandler.java`, `DataImportedHandlerTest.java`
 **Source**: edit · n/a · behavior-equal
-**Implementation**: pass `record.getId()` to the publisher.
-**Validation**: `mvn test -Dtest=DataImportedHandlerTest` passes.
+**Implementation**: Add the ID assertion to the existing handler test; replace `transformedData.getId()` with `record.getId()` in the outgoing message; drop the unused ID-mapping helper.
+**Validation**: New assertion failed on the source ID before the change and passes after; handler suite green.
 **Status**: ✅ Completed
 
 Running the repo formatter rewrote `build.gradle.kts` and `docs/operations.md`:

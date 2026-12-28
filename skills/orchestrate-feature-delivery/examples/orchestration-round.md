@@ -68,8 +68,10 @@ F1 is the first cell in `shared-contracts`, so the orchestrator appends that rep
 | Executor A cannot locate the envelope codegen entry point | **2 Do** | The orchestrator greps for it — one bounded read — and replies with `file:line`; Executor A resumes at the failed step. A repo-wide hunt would be dispatched instead |
 | Executor A needs a serializer helper beside the planned DTOs | **Delegated** (not a rung) | Enabling, additive, same repo and ADR — approve; the planner amends `plan.md` and the delta joins the executor's brief |
 | Planner C asks to fold the ledger migration into F3 | **Decide** | It widens F3's scope and agreed done means — decline with the reason, record it in `## Notes`, and report in the next update; only if F3 could not proceed without it would the cell stop **blocked** |
+| Executor A reports `BLOCKED`: the pinned schema codegen CLI rejects the repo's runtime version | **5 Blocker** | Dispatch **blocker-resolver** once with the blocker packet — reproduction, error output, attempts already tried, acceptance check, boundary; a `RESOLVED` verdict (commit + passing check) re-dispatches Executor A to resume, an `UNRESOLVABLE` verdict stops the cell **blocked** with the trail — never a second agent on the same cause |
 
 No rung restarted a cell or re-ran a completed step; the helper was recorded as `Scope +serializer helper (delegated)` and the scope ask was declined per the no-widening mandate — no user interrupt.
+The blocker rung spent its one blocker-resolver dispatch: the resolver committed the fix, Executor A resumed, and `## Notes` recorded `F1 — codegen CLI runtime mismatch → blocker`.
 Status-changing recoveries were recorded in `## Notes` as `<cell> — <cause> → <rung>`.
 
 ## 5. Execution completes → record the handoff
