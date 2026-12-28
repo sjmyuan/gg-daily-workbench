@@ -45,7 +45,7 @@ Never copy a spike artifact into `index.md`, `context.md`, or `plan.md` — link
 | `index.md` | orchestrator | planner, executor, spike agents |
 | `context.md` | planner (charter); executor (`State` / `Execution` / `Open concerns`) | orchestrator, spike agents |
 | `plan.md`, `rework.md` | planner; executor updates status | orchestrator, spike agents |
-| Code | executor | spike, orchestrator, planner |
+| Code | executor; **blocker-resolver** (blocker brief only: cell repo, branch, boundary) | spike, orchestrator, planner |
 
 ## Where does this fact go?
 

@@ -60,7 +60,7 @@ Artifact base: `[<base>]` · [one-line epic scope]
 - [current decision or blocker + date; ≤5 lines]
 ```
 
-A **recovery** is a `## Notes` line — `<cell> — <cause> → <rung>` — only when it changed the cell's status; detail stays in the plan, rework file, and git.
+A **recovery** is a `## Notes` line — `<cell> — <cause> → <rung>` — on every status-changing recovery, and on every blocker dispatch and verdict (`<cell> — <cause key> → blocker: RESOLVED (<commit>)` or `UNRESOLVABLE`) whether or not the status changed; detail stays in the plan, rework file, and git.
 
 A **conventions digest** rides a `## Repos` row: once the first cell in a repo turns **planned**, append that repo's row with `· conventions: <branch rule> · tests: <command>` (from the repo conventions detected by the planner).
 Later briefs for that repo read the digest from the row; a brief that re-detects a filled convention is a brief defect.

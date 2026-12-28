@@ -11,6 +11,7 @@ Backs the **write-boundary** knowledge entry and the delivery write-boundary che
 The delivery folder always carries a `deliveries/` path segment (`<base>/deliveries/<epic-name>/`), which anchors the boundary.
 The plan, context, and rework files inside it are owned by the dispatched **planner** and **executor** — the orchestrator never writes them.
 Findings go straight to the planner; the index tracks status only.
+A dispatched **blocker-resolver** edits code only, inside its brief's repo, branch, and boundary; it never edits the plan, context, rework, or index files.
 
 ## Enforcement layers
 
@@ -39,7 +40,7 @@ The delta also catches in-window shell writes — the compensating control for `
 
 ## Implementation is delegated, never done here
 
-Code changes are produced only by the dispatched **executor** (execute-plan); planning and ADR authorship are delegated to the **planner** / **code-analyst**.
+Code changes are produced only by the dispatched **executor** (execute-plan) or by a **blocker-resolver** clearing a dispatched blocker (commit on the cell branch, never push); planning and ADR authorship are delegated to the **planner** / **code-analyst**.
 When a plan or execution surfaces a change outside the delivery docs, dispatch the owning agent per **agent-dispatch** — never write it from the orchestrator.
 
 Reads are not writes. Reading the code, running read-only commands, and reasoning across cells' contracts is orchestration, not implementation — and it is how the orchestrator stays able to judge what it receives.

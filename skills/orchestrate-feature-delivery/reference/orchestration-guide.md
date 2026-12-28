@@ -15,7 +15,7 @@ Dispatch buys one of two things: **isolation** (bulk context stays out of yours)
 | Revise one ADR (L2) | **code-analyst** (`adr-rewrite`) | always — authorship of a decision |
 | Spike decisions (L3; incl. rework) | **spike-conductor** | on a stated trigger |
 | Update the solution doc | **solution-doc-writer** | always — authorship |
-| Clear a blocker no rung answers (rung 5) | **blocker-resolver** | once per cause — a second failure stops the cell **blocked** |
+| Clear a blocker no rung answers (rung 5) | **blocker-resolver** | once per cause — a repeated cause ends **blocked** |
 
 - **One cell per agent**; the planner writes the feature folder's `plan.md` + `context.md`, the executor runs that plan.
 - **You never write code, a plan, or an ADR** — your writes stay inside `deliveries/**`, and only `index.md`.
@@ -50,25 +50,24 @@ Role skill, applied by whatever agent resolves the role: planner → **plan-deve
 
 ## Recovery ladder
 
-A stall, question, or failure is the orchestrator's problem before it is the user's — it holds the record the agent needs. Five rungs; take the highest one that clears it.
+A stall, question, or failure is the orchestrator's problem before it is the user's — it holds the record the agent needs. Five rungs; take the cheapest that clears it.
 
 | Rung | Signal | Action | Dispatches |
 |---|---|---|---|
 | **1 Answer** | The agent asks what the record already settled (index, ADR, `context.md`, plan, prior verdicts) | Reply with the digest and let it continue | 0 |
 | **2 Do** | A code fact is missing, contradicted, or guessed | Read it yourself when the read is bounded; otherwise dispatch **code-analyst** and feed the evidence back | 0–1 |
 | **3 Re-brief / re-route** | A path, intake field, dependency contract, or convention was missing — or the wrong agent or rung ran | Return the corrected brief to the same agent; a pending plan step wrong or obsolete → **planner** amends the same `plan.md`; ADR drift → **code-analyst**; cell stays **in-progress** — no new folder, file, or cell | 0–1 |
-| **4 Retry → decide** | Transient error, no diagnosis, work unchanged | Re-dispatch the same brief once; then take the recommended next move — re-brief or **blocked** with the trail — and report; **blocked** when the cell cannot proceed | 1 |
-| **5 Blocker** | Cause unknown, or the fix needs code, config, build, test, or environment work inside the cell — no rung answers | Dispatch **blocker-resolver** once with the blocker packet | 1 |
+| **4 Retry → decide** | Transient error, no diagnosis, work unchanged | Re-dispatch the same brief once; then re-brief, escalate to **rung 5**, or stop **blocked** with the trail — and report; **blocked** only when no rung clears it | 1 |
+| **5 Blocker** | Cause unknown, or the fix needs code, config, build, test, or environment work inside the cell — no rung answers | Dispatch **blocker-resolver** once with the blocker packet (**dispatch-briefs.md**) | 1 |
 
 - **Blocker rung only when** — cause unknown or the fix needs code, config, build, test, or environment work inside the cell's repo and branch; the cell cannot proceed without it.
 - **Not a blocker dispatch** — a decision gap (ADR, scope, done-means) → **code-analyst** / **planner** / stop; credentials, access, cost, or capacity → stop; an irreversible or out-of-plan action → stop; another cell's branch or an epic-wide change → that cell or stop.
-- **One attempt** — record `<cell> — <cause> → blocker` in `## Notes`; a repeated cause or an `UNRESOLVABLE` return ends at **blocked** with the trail, options with cost, and one recommendation.
-- **Verify the verdict** — confirm a `RESOLVED` verdict's evidence before the cell resumes **in-progress** on the **executor**'s re-dispatch.
-- A rung that already failed for the same cause is never repeated; two attempts on one cause ends recovery.
+- **Budget per cause** — one rung-4 retry and one **blocker-resolver** dispatch; cause key = failing command + error signature, or root-cause `file:line`; record `<cell> — <cause key> → blocker: RESOLVED (<commit>)` / `UNRESOLVABLE` in `## Notes` on dispatch and verdict; a repeated cause ends at **blocked** — never a second agent.
+- **Blocker verdict handling** — per **state-machine.md** (`Blocker recovery`).
 - Never invent an answer: a question the record does not settle is rung 2 or a stop.
 - Resume an interrupted agent from the last completed step in the active rework file (or `plan.md`), skipping ✅ and ⏭.
 - No follow-up channel → re-dispatch with the completed steps and the digest; a resumed cell never restarts.
-- Record `<cell> — <cause> → <rung>` in the index `## Notes` when the status changed; detail stays in the plan, rework file, and git.
+- Record `<cell> — <cause> → <rung>` in the index `## Notes` on every status-changing recovery; detail stays in the plan, rework file, and git.
 
 ## Interrupts — decide-and-report
 
@@ -76,7 +75,7 @@ A decision with a recommendation, or one the record supports a defensible readin
 
 **The only standing ask**: push / PR approval, batched once per wave — the executor returns the branch and commit range under `Push: batched`, and the orchestrator asks once for the wave, never once per cell.
 
-**The only stops** — the cell goes **blocked** with the trail, options with cost, and one recommendation recorded for the user's return:
+**The only stops** — the cell goes **blocked** with the trail, options with cost, one recommendation, and the cells or waves it freezes, for the user's return:
 - The record settles no choice: no defensible reading, no inferable source, or an evidence conflict the record cannot settle.
 - Credentials, access, cost, or capacity you cannot obtain.
 - An irreversible or destructive action outside the plan (the wave's push/PR aside).

@@ -1,6 +1,6 @@
 ---
 name: orchestrate-feature-delivery
-version: 9
+version: 10
 description: Orchestrate a spiked epic's delivery: decompose spike output, sequence waves, dispatch plan/execute agents, track the index, resume, rework, and route ADR changes and reverts. Prefer the project's own equivalent when one exists. Use when decomposing a spiked epic, sequencing or resuming cells, answering an issue, or reworking delivered or reverted code.
 ---
 
@@ -39,7 +39,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 | **investigation-triage** | Answer → evidence → decision → spike, first rung that answers. | [investigation-triage](reference/investigation-triage.md) |
 | **plan-intake** | Six mechanical checks; a goal-blocking fail holds the executor, a non-blocking defect is recorded and execution proceeds (**goal-priority**); never a design review. | [plan-intake-check](reference/plan-intake-check.md) |
 | **agent-dispatch** | Resolve the role first; dispatch only for its stated reasons; the brief is a delta within budget. | [orchestration-guide](reference/orchestration-guide.md) |
-| **agent-recovery** | Clear a stall before the user: answer, do, re-brief, retry, one **blocker-resolver**; stop only when no rung clears it. | [orchestration-guide](reference/orchestration-guide.md) |
+| **agent-recovery** | Clear a stall before the user: answer, do, re-brief, retry, one **blocker-resolver**; classify `UNRESOLVABLE`; stop only when no rung clears it. | [orchestration-guide](reference/orchestration-guide.md) |
 | **rework-modes** | Sibling `rework.md` (post-merge dated); `plan.md` frozen; post-merge adds a feature. | [rework-modes](reference/rework-modes.md) |
 | **adr-change** | Versionless — drift from **code-analyst** (`adr-rewrite`) or the user; route governed cells by status. | [orchestration-guide](reference/orchestration-guide.md) |
 | **concise-writing** | The index is a board: **≤8,000 chars / ≤120 lines**. | [delivery-index-format](reference/delivery-index-format.md), [writing-style](reference/writing-style.md) |
@@ -50,7 +50,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 |---|---|---|---|
 | Layout · waves | schema, waves | delivery-index-format · dependency-ordering-guide | multi-repo-feature-decomposition · parallel-vs-sequential-waves |
 | Index write | prose caps | writing-style | concise-rewrite |
-| A delivery round | brief contract | dispatch-briefs · orchestration-guide | orchestration-round |
+| A delivery round · stall · blocked | brief contract, recovery ladder, blocker packet | dispatch-briefs · orchestration-guide | orchestration-round · resume-after-interruption |
 | Plan intake | intake rows | plan-intake-check | plan-intake-check |
 | Issue · rework · revert | triage, rework | investigation-triage · rework-modes · mechanical-restore | issue-triage · pre-merge-rework · post-implementation-rework · mechanical-restore |
 | Resume · ADR | statuses, ADR routes | state-machine | resume-after-interruption · adr-change-mid-delivery |
@@ -101,8 +101,9 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <resume-delivery>
 1. Load the index from the recorded base.
 2. Derive ADR currency from the record (code-analyst returns, `## Notes`); assume current and flag it in the resume report; changed → **handle-adr-change** first.
-3. Derive state from the index, the active plan or rework, and `## Execution`; resume after the last ✅.
-4. Failed → **agent-recovery**; blocked → wait; unplanned → plan; then **orchestrate-delivery**.
+3. Derive state from the index, the active plan or rework, `## Execution`, and `## Notes` recovery lines; resume after the last ✅.
+4. Failed → **agent-recovery**; unplanned → plan; blocked → report its `## Notes` trail and route on the user's decision per **state-machine** — never a wait.
+5. Then **orchestrate-delivery**.
 </resume-delivery>
 <triage-issue>
 **Objective**: Choose the cheapest rung that answers the issue — and take it yourself when you can.
@@ -114,7 +115,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 1. Name the affected cell, its ADR, and its status; restate expected versus actual.
 2. Classify it as mechanical (revert / restore / copy / keep) per **reference/mechanical-restore.md**, or behavioral.
 3. Apply **triage-issue** to that decision and take the resulting rung unasked.
-4. Plan → **planner** (rework file), execute → **executor**, L2 → **code-analyst** (`adr-rewrite`), L3 → **spike-conductor**.
+4. Plan → **planner** (rework file), execute → **executor**, L2 → **code-analyst** (`adr-rewrite`), L3 → **spike-conductor**; a rework stall → **agent-recovery**.
 5. Apply **update-delivery-index** — post-merge adds a rework feature; pre-merge changes no row.
 </handle-post-implementation-issue>
 <handle-adr-change>
@@ -129,7 +130,7 @@ Persistent orchestrator for **one spiked epic**; the index is its source of trut
 <rule> Index exists → **orchestrate-delivery**, or **resume-delivery** for an interrupted epic. </rule>
 <rule> A cell's state changed → **update-delivery-index**; a read changes nothing. </rule>
 <rule> A dispatch names the resolved agent, its role skill (if any), model, `Mode: delivery`, and the callee's artifact paths absolutely — repo root, cell folder, `plan.md` / active rework file, `context.md` when present — per **reference/dispatch-briefs.md**; the brief is all a fresh-context callee sees. No role resolves silently, and no dispatched agent asks the user. </rule>
-<rule> An agent stalls, asks, or fails → **agent-recovery**; one **blocker-resolver** dispatch per cause, then **blocked** with the trail; stop only on a listed no-basis trigger. </rule>
+<rule> An agent stalls, asks, or fails → **agent-recovery**; per cause one retry and one **blocker-resolver**, recorded in `## Notes`; route `UNRESOLVABLE` by cause before **blocked** — stop only on a listed no-basis trigger. </rule>
 <rule> Decide-and-report: a decision with a recommendation is taken and recorded in the index, never presented for approval; the wave's push/PR approval is the only standing ask, and a record that settles no choice is the only stop. </rule>
 <rule> A plan returns → **plan-intake-check**; execution completes → record the handoff and commit in **update-delivery-index**; no **done** without a merged PR including the recorded head or the user's confirmation. </rule>
 <rule> An issue after implementation → **handle-post-implementation-issue**; never re-decompose for an issue. </rule>

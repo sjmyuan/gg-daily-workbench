@@ -15,7 +15,7 @@ The opposite failure costs the same: a brief that carries everything makes every
 | Brief | Cap | When over |
 |---|---|---|
 | Plan · execute | ≤40 lines / 2,500 chars | Move the detail into the cell's `context.md`; pass the path |
-| Blocker | ≤25 lines / 1,800 chars | Move the failure detail to a file the agent opens; pass the path |
+| Blocker | ≤25 lines / 1,800 chars | Have the executor record the failure detail in `context.md` `## Execution` before returning `BLOCKED`; pass its path |
 
 - The brief is a **delta**: the index cell row + the plan or rework path + what changed this round. `plan.md` and `context.md` are opened, never restated.
 - Compose **once per cell**; each dispatch changes only its delta.
@@ -53,7 +53,7 @@ An item enters only if it can change this unit's next action. In order:
 | **L1 investigator** | The question, what the record already established, known locations, already-searched | Digest |
 | **spike conductor (L3)** | Delta scope, the trigger that chose L3, prior artifacts and the findings they cover | Path + digest |
 | **code-analyst (`adr-rewrite` / `findings`) / solution-doc-writer** | Decision digest, affected sections, governed cells, the `Output` mode | Digest + path + mode |
-| **blocker-resolver** | Blocker statement, reproduction, expected versus actual, attempts already tried and their outcomes, acceptance check, boundary | Digest + inline |
+| **blocker-resolver** | Blocker statement, reproduction, expected versus actual, attempts already tried and their outcomes, acceptance check, boundary, pre-dispatch head, the cell's test command | Digest + inline |
 
 ## Self-locating brief
 
@@ -72,7 +72,7 @@ Dispatched skills run their own intake gate and refuse to act on a private readi
 | **executor** | Plan path, active rework file, base ref, expected outcome |
 | **code-analyst (`investigate`, L1)** | System, scope, depth, consumer |
 | **spike-conductor (L3)** | Spike goal, affected areas or delta scope, boundaries, brownfield/greenfield |
-| **blocker-resolver** | Blocker statement, reproduction, expected versus actual, already tried, acceptance check, boundary |
+| **blocker-resolver** | Blocker statement, reproduction, expected versus actual, already tried, acceptance check, boundary, test command |
 
 A brief carrying these fields **is** the gate result: the agent adopts them, asks nothing, and explores only what they leave open. An unfilled field becomes the agent's guess and an extra pass.
 

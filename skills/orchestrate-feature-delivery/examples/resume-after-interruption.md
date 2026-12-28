@@ -45,6 +45,7 @@
 
 Both F4 cells stay **unplanned** — a pending dependency merge is a wait, never **blocked**; **blocked** is reserved for a cell that cannot proceed.
 F2 resumes at step 4; F3's execution follows the amendment under executor-B.
+No cell is **blocked** here. A blocked cell would be reported with its `## Notes` trail and recorded options, never treated as a wait; it returns to **planned** or **in-progress** only after the user's decision is recorded in `## Notes` and routed — plan → planner, decision → handle-adr-change / triage-issue, execution → executor.
 
 ## 5. Reported to the user
 
